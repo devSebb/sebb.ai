@@ -1,0 +1,135 @@
+/* Goal Diggers room. The game's own look: warm paper, Instrument Serif, colour kept for robots, parcels and money. */
+#goal-diggers{color-scheme:light;
+  --b:#F7F6F2;--t:#17171B;--m:#60605E;--l:#D7D5CC;--xa:#6546C0;
+  --card:#FBFAF7;--sunk:#ECEAE4;
+  --gold:#F7EFCE;--gold-l:#D5C589;--gold-t:#745A1F;
+  --sprinter:#FF5A4E;--clerk:#2F5BFF;--gambler:#FFC21A;--kraft:#D9A066;
+  --f-mono:"Geist Mono",ui-monospace,monospace;--f-serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  font-family:"Geist",system-ui,sans-serif}
+#goal-diggers .room-name{font:400 clamp(4.25rem,10.4vw,9.375rem)/.85 var(--f-serif);letter-spacing:-.04em;white-space:nowrap}
+#goal-diggers .room-name em{font-style:italic}
+#goal-diggers .gd-face{display:block;width:100%;overflow:visible}
+#goal-diggers .gd-tile{display:grid;place-items:center;background:#17171B;border-radius:8px}
+#goal-diggers .gd-tile svg{width:56%;height:56%}
+
+/* ---------- the award: "The delivery". Base CSS is the finished picture; the animations supply the start. ---------- */
+#goal-diggers .gd-award{--robot:72px;--prize:96px;--ride:140px;--px:28px;--py:-161px;
+  position:relative;max-width:520px;margin-top:88px;padding:24px;background:var(--gold);border:1px solid var(--gold-l);border-radius:6px;transition:border-color .18s var(--ease)}
+#goal-diggers .gd-award:hover{border-color:var(--gold-t)}
+#goal-diggers .gd-award:has(a:focus-visible){outline:2px solid var(--xa);outline-offset:3px}
+#goal-diggers .gd-lane{position:absolute;left:0;right:0;bottom:100%;height:calc(var(--robot) + 24px);overflow:hidden;pointer-events:none}
+#goal-diggers .gd-lane>span{position:absolute;bottom:calc(var(--robot) * -.1);width:var(--robot);transform-origin:50% 100%}
+#goal-diggers .gd-nib{left:24px}
+#goal-diggers .gd-widget{left:calc(32px + var(--robot))}
+#goal-diggers .gd-pip{right:8px}
+#goal-diggers .gd-award-head{display:grid;grid-template-columns:minmax(0,1fr) var(--prize);gap:16px;align-items:start}
+#goal-diggers .gd-wire{font:500 13px/1.4 var(--f-mono);color:var(--gold-t)}
+#goal-diggers .gd-award-t{margin-top:8px;font:400 clamp(2rem,3.4vw,2.75rem)/1.02 var(--f-serif);letter-spacing:-.03em;transform-origin:0 50%}
+#goal-diggers .gd-award-d{margin-top:12px;font-size:16px;line-height:1.5}
+#goal-diggers .gd-award-rows{margin-top:16px}
+#goal-diggers .gd-award-rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--gold-l);font-size:14px;line-height:1.45}
+#goal-diggers .gd-award-rows dt{color:var(--gold-t)}
+#goal-diggers .gd-award-rows dd{margin:0;font-weight:600}
+#goal-diggers .gd-award-link{display:inline-block;margin-top:6px;font-size:14px;line-height:1.45;font-weight:600;color:var(--t);text-underline-offset:3px}
+#goal-diggers .gd-award-link::after{content:"";position:absolute;inset:0;border-radius:6px}
+#goal-diggers .gd-award-link:focus-visible{outline:none}
+
+/* the prize: an ink tile standing in an open kraft parcel */
+#goal-diggers .gd-prize{position:relative;width:var(--prize);height:var(--prize);transform-origin:50% 100%}
+#goal-diggers .gd-prize .gd-tile{position:absolute;left:calc(var(--prize) * .125);bottom:calc(var(--prize) * .28);width:calc(var(--prize) * .75);height:calc(var(--prize) * .75)}
+#goal-diggers .gd-prize .gd-tile svg{width:60%;height:60%}
+#goal-diggers .gd-box{position:absolute;left:6%;right:6%;bottom:0;height:34%;background:var(--kraft);border-radius:2px;box-shadow:inset 0 -3px 0 rgba(122,90,58,.22)}
+#goal-diggers .gd-box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:14%;margin-left:-7%;background:rgba(255,255,255,.28)}
+#goal-diggers .gd-box i{position:absolute;top:0;width:50%;height:10px;background:#E5B37F;border:1px solid #C98E55;border-radius:2px}
+#goal-diggers .gd-flap-l{left:0;transform-origin:0 0;transform:rotate(-120deg)}
+#goal-diggers .gd-flap-r{right:0;transform-origin:100% 0;transform:rotate(120deg)}
+#goal-diggers .gd-bits{position:absolute;left:50%;bottom:20%}
+#goal-diggers .gd-bits i{position:absolute;width:10px;height:7px;margin:-4px -5px;background:var(--c);opacity:0}
+
+#goal-diggers .gd-pip{animation:goal-diggers-drive 1.1s backwards}
+#goal-diggers .gd-prize{animation:goal-diggers-deliver 1.6s backwards,goal-diggers-appear .12s .36s backwards}
+#goal-diggers .gd-wire{animation:goal-diggers-appear .3s 1.45s backwards}
+#goal-diggers .gd-flap-l{animation:goal-diggers-flap-l .45s var(--ease) 1.6s backwards}
+#goal-diggers .gd-flap-r{animation:goal-diggers-flap-r .45s var(--ease) 1.6s backwards}
+#goal-diggers .gd-prize .gd-tile{animation:goal-diggers-rise .5s var(--ease) 1.7s backwards}
+#goal-diggers .gd-bits i{animation:goal-diggers-burst .8s cubic-bezier(.2,.6,.4,1) 1.65s backwards}
+#goal-diggers .gd-award-t{animation:goal-diggers-stamp .5s 1.8s backwards}
+#goal-diggers .gd-nib{animation:goal-diggers-hop .6s var(--ease) 2.4s}
+#goal-diggers .gd-widget{animation:goal-diggers-hop .6s var(--ease) 2.49s}
+/* Pip drives in from the right end of the edge and brakes with a nose dip */
+@keyframes goal-diggers-drive{
+  0%{transform:translateX(var(--ride));animation-timing-function:cubic-bezier(.25,.6,.35,1)}
+  82%{transform:translateX(0);animation-timing-function:ease-out}
+  91%{transform:rotate(-7deg);animation-timing-function:ease-in-out}
+  100%{transform:none}}
+/* the parcel rides on Pip, is thrown forward by the brake, and drops into the card with one squash */
+@keyframes goal-diggers-deliver{
+  0%{transform:translate(calc(var(--px) + var(--ride)),var(--py)) scale(.5);animation-timing-function:cubic-bezier(.25,.6,.35,1)}
+  56.4%{transform:translate(var(--px),var(--py)) scale(.5);animation-timing-function:ease-out}
+  62.5%{transform:translate(calc(var(--px) - 8px),calc(var(--py) - 2px)) scale(.5) rotate(-8deg);animation-timing-function:ease-out}
+  68.75%{transform:translate(calc(var(--px) - 26px),calc(var(--py) - 16px)) scale(.56) rotate(-16deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  90.6%{transform:scale(1.12,.8);animation-timing-function:ease-out}
+  96%{transform:scale(.97,1.05)}
+  100%{transform:none}}
+@keyframes goal-diggers-appear{from{opacity:0}}
+@keyframes goal-diggers-flap-l{from{transform:none}}
+@keyframes goal-diggers-flap-r{from{transform:none}}
+@keyframes goal-diggers-rise{0%{opacity:0;transform:translateY(45%) scale(.55)}60%{opacity:1;transform:translateY(-10%) scale(1.05)}100%{transform:none}}
+@keyframes goal-diggers-burst{
+  0%{opacity:1;transform:none}
+  45%{opacity:1;transform:translate(calc(var(--x) * .75),var(--y)) rotate(calc(var(--r) * .5))}
+  100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 46px)) rotate(var(--r))}}
+@keyframes goal-diggers-stamp{0%{opacity:0;transform:scale(1.18)}60%{opacity:1;transform:scale(.985)}100%{transform:none}}
+@keyframes goal-diggers-hop{0%,100%{transform:none}35%{transform:translateY(-14px)}62%{transform:scaleY(.9)}80%{transform:scaleY(1.03)}}
+
+#goal-diggers .gd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:16px}
+#goal-diggers .gd-play{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:6px;background:var(--t);color:var(--b);font:600 16px/1 "Geist",system-ui,sans-serif;text-decoration:none;transition:transform .18s var(--ease),background-color .18s var(--ease)}
+#goal-diggers .gd-play:hover{background:#363638;transform:translateY(-2px)}
+#goal-diggers .gd-src{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-underline-offset:3px}
+
+/* ---------- film: five recordings of the live game ---------- */
+#goal-diggers .stage{box-shadow:0 0 0 1px var(--l),0 3cqw 7cqw -4cqw rgba(41,39,24,.28)}
+#goal-diggers .scene{background:var(--b)}
+#goal-diggers .film-cap b{color:var(--t)}
+#goal-diggers .gd-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#goal-diggers .gd-medal{position:absolute;right:3em;bottom:7em;margin:0;display:flex;align-items:center;gap:1em;padding:1.2em 1.5em;background:var(--gold);border:.07em solid var(--gold-l);border-radius:.6em;box-shadow:0 .6em 1.6em -1em rgba(41,39,24,.4)}
+#goal-diggers .gd-medal .gd-tile{width:4.2em;height:4.2em;border-radius:.55em;flex:none}
+#goal-diggers .gd-medal b{display:block;font:400 2.8em/1 var(--f-serif);letter-spacing:-.035em}
+#goal-diggers .gd-medal small{display:block;margin-top:.3em;font-weight:500;font-size:1.3em;line-height:1.2}
+
+/* core.js advances on the chapter bar's animationend, which display:none would suppress. */
+.film-page #goal-diggers .film-ui{display:flex!important;position:absolute;width:0;height:0;margin:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.film-page #goal-diggers .gd-banner{display:none}
+
+/* ---------- play banner ---------- */
+#goal-diggers .gd-banner{display:block;margin-top:64px;padding:clamp(28px,5vw,64px);padding-bottom:0;overflow:hidden;border-radius:14px;background:var(--t);color:var(--b);text-decoration:none;container-type:inline-size}
+#goal-diggers .gd-banner-k{display:block;font-size:clamp(14px,1.9cqw,20px);line-height:1.45;font-weight:500}
+#goal-diggers .gd-banner-url{display:block;margin-top:12px;font:400 18.4cqw/.95 var(--f-serif);letter-spacing:-.04em;white-space:nowrap}
+#goal-diggers .gd-arrow{font-size:.5em;vertical-align:.55em}
+#goal-diggers .gd-crowd{display:flex;gap:clamp(12px,2.2cqw,24px);margin-top:clamp(24px,4vw,40px)}
+#goal-diggers .gd-crowd span{flex:1 1 0;min-width:0;transform-origin:50% 100%}
+#goal-diggers .gd-crowd .gd-face{margin-bottom:-11%}
+#goal-diggers .gd-crowd [fill="#33343a"]{fill:#5A5B63}
+#goal-diggers .gd-banner:hover .gd-crowd span,#goal-diggers .gd-banner:focus-visible .gd-crowd span{animation:goal-diggers-hop .5s var(--ease) calc(var(--i) * 60ms)}
+#goal-diggers .gd-foot-links{display:flex;flex-wrap:wrap;gap:20px}
+#goal-diggers .facts{grid-template-columns:repeat(6,minmax(0,1fr))}
+#goal-diggers .facts div{grid-column:span 2}
+#goal-diggers .facts div:nth-child(n+4){grid-column:span 3}
+
+@media(max-width:860px){
+  #goal-diggers .room-name{font-size:clamp(4rem,21vw,9.375rem)}
+  #goal-diggers .gd-award{margin-top:72px}
+}
+@media(max-width:620px){
+  #goal-diggers .gd-crowd span:nth-child(n+5){display:none}
+  #goal-diggers .facts div,#goal-diggers .facts div:nth-child(4){grid-column:span 3}
+  #goal-diggers .facts div:nth-child(5){grid-column:1/-1}
+}
+@media(max-width:430px){
+  #goal-diggers .gd-award{--robot:60px;--prize:80px;--ride:120px;--px:22px;--py:-134px;padding:20px}
+  #goal-diggers .gd-nib{left:20px}
+  #goal-diggers .gd-widget{left:calc(28px + var(--robot))}
+  #goal-diggers .gd-actions{flex-direction:column;align-items:stretch;gap:0}
+  #goal-diggers .gd-src{align-self:center}
+}

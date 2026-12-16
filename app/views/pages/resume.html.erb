@@ -8,6 +8,10 @@
         <h1 class="font-display font-extrabold text-display-xl text-surface-light resume-title">
           <%= @identity[:name] %>
         </h1>
+        <p class="text-body-lg text-surface-light mt-6">Sebastian Burke · <%= @identity[:role_line] %></p>
+        <p class="meta-label mt-3"><%= @identity[:location_label] %> · <%= @identity[:availability] %></p>
+        <p class="text-body-lg text-muted resume-copy leading-relaxed max-w-3xl mt-8"><%= @resume[:summary] %></p>
+        <p class="text-body text-surface-light mt-6 print:hidden">The same systems on one page, with their numbers: <a href="<%= field_record_path %>" class="text-accent hover-underline" data-turbo="false">Read the field record →</a></p>
       </div>
       <button type="button"
               class="btn-magnetic self-start md:self-auto print:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-black"
@@ -32,7 +36,35 @@
             <h3 class="font-display font-bold text-display-md text-surface-light mb-4"><%= item[:title] %></h3>
             <ul class="space-y-2">
               <% item[:bullets].each do |bullet| %>
-                <li class="text-body text-muted leading-relaxed flex gap-3">
+                <li class="text-body text-muted resume-copy leading-relaxed flex gap-3">
+                  <span class="text-accent mt-2 flex-shrink-0">&#8226;</span>
+                  <span><%= bullet %></span>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <%# Projects %>
+  <section class="section-room py-16 md:py-24 border-t border-border">
+    <span class="meta-label block mb-12">Projects</span>
+    <div class="space-y-0">
+      <% @resume[:projects].each_with_index do |item, index| %>
+        <div class="resume-item grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 <%= 'border-t border-border' unless index == 0 %>">
+          <div class="md:col-span-3">
+            <a href="<%= item[:link] %>" target="_blank" rel="noopener" class="meta-label hover:text-accent transition-colors"><%= item[:domain] %> ↗</a>
+          </div>
+          <div class="md:col-span-9">
+            <h3 class="font-display font-bold text-display-md text-surface-light mb-4"><%= item[:title] %></h3>
+            <% if item[:award] %>
+              <p class="mb-4"><a href="<%= item[:award_link] %>" target="_blank" rel="noopener" class="text-body-lg text-accent hover-underline"><%= item[:award] %> ↗</a></p>
+            <% end %>
+            <ul class="space-y-2">
+              <% item[:bullets].each do |bullet| %>
+                <li class="text-body text-muted resume-copy leading-relaxed flex gap-3">
                   <span class="text-accent mt-2 flex-shrink-0">&#8226;</span>
                   <span><%= bullet %></span>
                 </li>
@@ -56,12 +88,12 @@
           <div class="md:col-span-9">
             <h3 class="font-display font-bold text-display-md text-surface-light mb-2"><%= item[:title] %></h3>
             <% if item[:subtitle] %>
-              <p class="text-body text-muted mb-4"><%= item[:subtitle] %></p>
+              <p class="text-body text-muted resume-copy mb-4"><%= item[:subtitle] %></p>
             <% end %>
             <% if item[:bullets] %>
               <ul class="space-y-2">
                 <% item[:bullets].each do |bullet| %>
-                  <li class="text-body text-muted leading-relaxed flex gap-3">
+                  <li class="text-body text-muted resume-copy leading-relaxed flex gap-3">
                     <span class="text-accent mt-2 flex-shrink-0">&#8226;</span>
                     <span><%= bullet %></span>
                   </li>
@@ -70,24 +102,10 @@
             <% end %>
             <% if item[:details] %>
               <% item[:details].each do |detail| %>
-                <p class="text-body text-muted mt-2"><%= detail %></p>
+                <p class="text-body text-muted resume-copy mt-2"><%= detail %></p>
               <% end %>
             <% end %>
           </div>
-        </div>
-      <% end %>
-    </div>
-  </section>
-
-  <%# Certifications %>
-  <section class="section-room py-16 md:py-24 border-t border-border">
-    <span class="meta-label block mb-12">Certifications</span>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <% @resume[:certifications].each do |item| %>
-        <div class="resume-item bg-surface-dark rounded-lg p-6 border border-transparent transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5">
-          <h3 class="font-display font-bold text-body-lg text-surface-light mb-2"><%= item[:title] %></h3>
-          <span class="meta-label block"><%= item[:provider] %></span>
-          <span class="meta-label block mt-1"><%= item[:date_label] %></span>
         </div>
       <% end %>
     </div>
@@ -106,10 +124,10 @@
         </div>
       </div>
       <div>
-        <h3 class="font-display font-bold text-display-md text-surface-light mb-6">Additional</h3>
+        <h3 class="font-display font-bold text-display-md text-surface-light mb-6">AI and agents</h3>
         <ul class="space-y-3">
-          <% @resume[:additional_skills].each do |skill| %>
-            <li class="resume-item text-body text-muted flex gap-3">
+          <% @resume[:ai_skills].each do |skill| %>
+            <li class="resume-item text-body text-muted resume-copy flex gap-3">
               <span class="text-accent flex-shrink-0">&#8226;</span>
               <span><%= skill %></span>
             </li>

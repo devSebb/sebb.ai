@@ -11,9 +11,30 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "script[type='application/ld+json']"
   end
 
-  test "resume renders successfully" do
+  test "resume renders the summary, every project and the award with its proof" do
     get resume_url
     assert_response :success
+
+    resume = Portfolio::Content.resume
+    assert_select "p", text: resume[:summary]
+    assert_select ".meta-label", text: "Certifications", count: 0
+    assert_select ".meta-label", text: "Skills"
+    resume[:projects].each do |project|
+      assert_select "a[href=?]", project[:link]
+      assert_select "a[href=?]", project[:award_link], text: /#{Regexp.escape(project[:award])}/ if project[:award]
+    end
+  end
+
+  test "each room's number follows its place in the content file" do
+    Portfolio::Content.projects.each.with_index(1) do |project, position|
+      get project_url(name: project[:slug])
+      assert_select ".kicker", text: /\ANº #{format("%03d", position)} ·/
+    end
+  end
+
+  test "Goal Diggers is room 02 of 07" do
+    get project_url(name: "goal-diggers")
+    assert_select ".room-nav .where", text: "Room 02 of 07"
   end
 
   test "every project renders as a room with its own metadata" do

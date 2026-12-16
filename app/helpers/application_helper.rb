@@ -56,7 +56,7 @@ module ApplicationHelper
   DEFAULT_META = {
     title: "devSebb — Sebastian Burke, product engineer and designer",
     description: "devSebb is Sebastian Burke: I design, build and ship products end to end. " \
-                 "Six live products, shown as working rooms you can touch.",
+                 "Seven live products, shown as working rooms you can touch.",
     path: "/",
     image: "og/home.jpg",
     type: "website"

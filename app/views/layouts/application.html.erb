@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
     <%# Product names on the home page, each in its own face: one request, only the letters used %>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Golos+Text:wght@800&family=Archivo:wdth,wght@75,800&family=Raleway:wght@900&family=Fraunces:ital@1&family=Bricolage+Grotesque:wght@800&text=TwitchMeraspyoNCLIKlkHP&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Golos+Text:wght@800&family=Archivo:wdth,wght@75,800&family=Raleway:wght@900&family=Fraunces:ital@1&family=Bricolage+Grotesque:wght@800&family=Instrument+Serif&text=TwitchMeraspyoNCLIKlkHPGDg%20&display=swap" rel="stylesheet">
 
     <%# GSAP + Plugins (CDN) %>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
@@ -93,14 +93,16 @@
     <%# Menu Overlay %>
     <div class="menu-overlay" id="menu-overlay" data-menu-overlay role="dialog" aria-modal="true" aria-label="Site menu" inert>
       <div class="flex flex-col items-center gap-8">
+        <%# The field record has its own layout, so it opens as a full page load, not a Turbo visit %>
         <% [
-          ["01", "Home",     root_path],
-          ["02", "Projects", "#{root_path}#projects"],
-          ["03", "About",    "#{root_path}#about"],
-          ["04", "Resume",   resume_path],
-          ["05", "Contact",  "#{root_path}#contact"]
-        ].each do |index, name, path| %>
-          <a href="<%= path %>" class="group flex items-baseline gap-4 font-display font-extrabold text-display-md text-white hover:text-accent transition-colors" data-menu-link>
+          ["01", "Home",         root_path],
+          ["02", "Projects",     "#{root_path}#projects"],
+          ["03", "Field record", field_record_path, { turbo: false }],
+          ["04", "About",        "#{root_path}#about"],
+          ["05", "Resume",       resume_path],
+          ["06", "Contact",      "#{root_path}#contact"]
+        ].each do |index, name, path, data| %>
+          <a href="<%= path %>" class="group flex items-baseline gap-4 font-display font-extrabold text-display-md text-white hover:text-accent transition-colors" data-menu-link <%= tag.attributes(data: data) %>>
             <span class="font-mono text-meta tracking-widest text-accent/60"><%= index %></span>
             <span class="menu-roll-mask">
               <span class="menu-roll">

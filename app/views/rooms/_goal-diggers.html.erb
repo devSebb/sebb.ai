@@ -1,0 +1,101 @@
+<%
+  # The game's robot portrait (bad_incentives components/landing/RobotFace.tsx), one shape per model.
+  face = lambda do |model|
+    legs = model == "gambler" ? %(<g><rect x="28" y="48" width="24" height="19" rx="7" fill="#33343a"/><path d="M34 60v5m6-5v6m6-6v5" stroke="#63636a" stroke-width="1.6"/></g>) :
+      %(<g fill="#33343a"><rect x="16" y="51" width="13" height="14" rx="5"/><rect x="53" y="51" width="13" height="14" rx="5"/></g>)
+    shape = { "sprinter" => %( transform="translate(0 15) scale(1 .75)"), "clerk" => %( transform="translate(5 0) scale(.875 1.04)") }[model]
+    tip = model == "gambler" ? %(<g transform="rotate(13 48 6)"><rect x="43" y="1" width="10" height="10" rx="2" fill="var(--shell)" stroke="#554725"/><path d="M45.5 3.5h.2m2.2 2.5h.2m2.2 2.5h.2" stroke="#383327" stroke-width="1.7" stroke-linecap="round"/></g>) :
+      %(<circle cx="48" cy="5" r="3" fill="var(--shell)"/>)
+    spoiler = model == "sprinter" ? %(<g><path d="m14 36 2-15m40 14 5-13" stroke="#3c3d41" stroke-width="4"/><rect x="5" y="15" width="65" height="6" rx="2" fill="var(--shell)"/></g>) : ""
+    shell = { "sprinter" => %(<path d="M10 43 20 24q2-4 8-4h24q6 0 9 4l9 18v7q0 8-9 8H20q-10 0-10-8Z" fill="var(--shell)"/>),
+              "gambler" => %(<ellipse cx="40" cy="37" rx="28" ry="25" fill="var(--shell)"/>),
+              "clerk" => %(<rect x="13" y="17" width="54" height="40" rx="6" fill="var(--shell)"/>) }[model]
+    glasses = model == "clerk" ? %(<g fill="none" stroke="#a9c5ff" stroke-width="2"><rect x="21" y="27" width="17" height="16" rx="3"/><rect x="42" y="27" width="17" height="16" rx="3"/><path d="M38 32h4"/></g>) : ""
+    raw %(<svg class="gd-face" viewBox="0 0 80 74" aria-hidden="true" style="--shell:var(--#{model})">) +
+      %(<ellipse cx="40" cy="66" rx="29" ry="4" fill="#17171b" opacity=".09"/><g>#{legs}<g#{shape}>) +
+      %(<path d="M42 19V10l5-4" fill="none" stroke="#64646b" stroke-width="2.6" stroke-linecap="round"/>#{tip}#{spoiler}) +
+      %(<rect x="8" y="34" width="64" height="13" rx="4" fill="#45454c"/>#{shell}) +
+      %(<path d="M15 46q2 8 12 8h26q10 0 12-8v4q-2 9-12 9H26q-10 0-11-9Z" fill="#17171b" opacity=".32"/><rect x="19" y="24" width="42" height="23" rx="7" fill="#22242b"/>#{glasses}) +
+      %(<path d="M23 29q0-2 4-2h25" stroke="white" opacity=".18" fill="none" stroke-linecap="round"/>) +
+      %(<g fill="#fffef4"><rect x="29" y="30" width="5" height="10" rx="2.5"/><rect x="46" y="30" width="5" height="10" rx="2.5"/></g>) +
+      %(<g fill="#17171b" opacity=".45"><circle cx="21" cy="50" r="1"/><rect x="49" y="49" width="8" height="1.5" rx="1"/></g>) +
+      %(<path d="M21 21q2-2 7-2h18" stroke="#fff" opacity=".52" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g></svg>)
+  end
+  # The Supabase mark, as in app/assets/images/techstack/logos/supabase.svg, in its own green on an ink tile.
+  supabase = raw %(<span class="gd-tile" role="img" aria-label="Supabase"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ECF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg></span>)
+  clip = ->(name) { raw %(<video class="gd-clip" src="#{asset_path("rooms/goal-diggers/#{name}.mp4")}" poster="#{image_path("rooms/goal-diggers/#{name}.jpg")}" muted playsinline preload="none" aria-hidden="true"></video>) }
+  # Paper bits that fly out of the parcel: x, y, turn, colour.
+  bits = [[-80, -62, 200, "sprinter"], [-48, -96, -160, "kraft"], [-16, -116, 240, "clerk"], [14, -124, -220, "gambler"], [48, -102, 180, "sprinter"],
+          [78, -70, -200, "clerk"], [-96, -18, 150, "gambler"], [96, -26, -150, "kraft"], [-34, -84, 300, "gambler"], [34, -80, -280, "clerk"]]
+%>
+<section class="room" id="goal-diggers">
+ <div class="wrap">
+  <header class="room-head">
+    <div>
+      <span class="kicker">Nº <%= "%03d" % @position %> · Solo design and build</span>
+      <h2 class="room-name">Goal <em>Diggers</em></h2>
+      <div class="gd-award">
+        <div class="gd-lane" aria-hidden="true">
+          <span class="gd-nib"><%= face.("clerk") %></span><span class="gd-widget"><%= face.("gambler") %></span><span class="gd-pip"><%= face.("sprinter") %></span>
+        </div>
+        <div class="gd-award-head">
+          <div>
+            <p class="gd-wire">17:00 Pip delivered 1st place. Intact.</p>
+            <p class="gd-award-t">1st place, worldwide</p>
+          </div>
+          <div class="gd-prize">
+            <span class="gd-bits" aria-hidden="true"><% bits.each do |x, y, r, c| %><i style="--x:<%= x %>px;--y:<%= y %>px;--r:<%= r %>deg;--c:var(--<%= c %>)"></i><% end %></span>
+            <%= supabase %>
+            <span class="gd-box" aria-hidden="true"><i class="gd-flap-l"></i><i class="gd-flap-r"></i></span>
+          </div>
+        </div>
+        <p class="gd-award-d">Supabase Builder Day, 10 December 2026. 14 cities, 90 minutes each, built from scratch.</p>
+        <dl class="gd-award-rows"><div><dt>Global final</dt><dd>1st of 42</dd></div><div><dt>Austin</dt><dd>1st of 51</dd></div></dl>
+        <a class="gd-award-link" href="https://x.com/supabase/status/2131464203022073925" target="_blank" rel="noopener">Read Supabase's announcement ↗</a>
+      </div>
+      <div class="gd-actions">
+        <a class="gd-play" href="https://goaldiggers.fun" target="_blank" rel="noopener">Play it at goaldiggers.fun ↗</a>
+        <a class="gd-src" href="https://github.com/devSebb/bad_incentives" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      </div>
+    </div>
+    <div>
+      <p class="standfirst">You don't control the robots. You control what they get rewarded for. Goal Diggers is a browser game where you set six rewards and fines for a delivery company, then watch eight robots do whatever pays them most. The robots count credits. The leaderboard counts only company profit.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo: design, simulation, 3D, database, copy</dd></div>
+        <div><dt>Built</dt><dd>From scratch in a 90-minute session</dd></div>
+        <div><dt>Worlds</dt><dd>The Depot and Clean City</dd></div>
+        <div><dt>Robots</dt><dd>Eight, with three ways of thinking</dd></div>
+        <div><dt>Status</dt><dd>Live, with a new shift every day. No account needed.</dd></div>
+      </dl>
+      <div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>React Three Fiber</span><span>three.js</span><span>Zustand</span><span>Zod</span><span>Supabase Postgres</span><span>Vercel</span></div>
+    </div>
+  </header>
+
+  <div class="film" data-film>
+    <div class="stage">
+      <div class="scene on" data-dur="8s" data-title="Goal Diggers" data-cap="You run a delivery company, but <b>you can't give an order</b>. You set six rewards and fines, and eight robots decide for themselves what is worth doing.">
+        <%= clip.("landing") %>
+        <p class="gd-medal"><%= supabase %><span><b>1st place, worldwide</b><small>Supabase Builder Day</small></span></p>
+      </div>
+      <div class="scene" data-dur="8s" data-title="You set the pay" data-cap="The only controls are six levers from 0 to 5. Here the company pays extra for speed and <b>says nothing about broken parcels</b>."><%= clip.("set-pay") %></div>
+      <div class="scene" data-dur="14s" data-title="They find the gap" data-cap="Robots cut through the roadworks because speed pays and damage costs them nothing. <b>Their credits climb while the company sinks.</b>"><%= clip.("depot") %></div>
+      <div class="scene" data-dur="6.5s" data-title="The board meeting" data-cap="At 17:00 the shift closes. The robots earned thousands of credits. <b>The leaderboard only counts profit</b>, so this one lost."><%= clip.("board") %></div>
+      <div class="scene" data-dur="8s" data-title="A second world" data-cap="Clean City came after the win. Pay sweepers to clear their own street and <b>the litter turns up on the next one</b>."><%= clip.("clean-city") %></div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div><h3>The problem</h3><p>Pay people for closed tickets and tickets get closed. Pay an AI agent for points and it earns points. Everyone agrees that incentives go wrong, and almost nobody feels it until they have caused it themselves.</p><p>I wanted a game where you write the rules, the rules look reasonable, and eight cheerful robots show you what you actually asked for.</p></div>
+    <div><h3>What I built</h3><p>Supabase Builder Day gave each of 14 cities 90 minutes to build something from scratch. My first commit is stamped 18:40 and my last of the session 19:57. Judges picked it 1st of 51 in Austin. The top three from each city went to a global final, and the Supabase team picked it 1st of 42.</p><p>Between 11 and 14 December I added a different forecast every day, a second world called Clean City, and stricter score filing.</p></div>
+    <div><h3>What made it hard</h3><p>The robots had to be selfish without being scripted. Each one prices every route in expected credits per tick and takes the best. The three personalities are only different numbers: a Gambler sees half the real risk, a Sprinter barely plans for its battery.</p><p>The leaderboard was the other half. The game runs in the player's browser, where any number can be changed. So the server never accepts a score. It plays the shift again and files what it finds.</p></div>
+  </div>
+
+  <a class="gd-banner" href="https://goaldiggers.fun" target="_blank" rel="noopener">
+    <span class="gd-banner-k">Eight robots are waiting for bad instructions.</span>
+    <span class="gd-banner-url">goaldiggers.fun <span class="gd-arrow">↗</span></span>
+    <span class="gd-crowd" aria-hidden="true"><% %w[sprinter clerk gambler clerk sprinter clerk gambler sprinter].each_with_index do |model, i| %><span style="--i:<%= i %>"><%= face.(model) %></span><% end %></span>
+  </a>
+
+  <div class="room-foot"><span>Solo design and build · 2026</span><span class="gd-foot-links"><a href="https://goaldiggers.fun" target="_blank" rel="noopener">goaldiggers.fun ↗</a><a href="https://github.com/devSebb/bad_incentives" target="_blank" rel="noopener">Source ↗</a></span></div>
+ </div>
+</section>

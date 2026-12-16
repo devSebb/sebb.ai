@@ -66,7 +66,7 @@
     <span class="meta-label">&copy; <%= @identity[:footer_copyright_year] %> <%= @identity[:name] %></span>
     <span class="meta-label flex items-center gap-2.5">
       <span class="availability-dot"></span>
-      Open for work
+      <%= @identity[:availability] %>
     </span>
     <span class="meta-label">
       <%= @identity[:location_label].presence || "The real world" %> — <span data-local-time <%= tag.attributes("data-timezone": @identity[:timezone]) if @identity[:timezone].present? %>>--:--</span>

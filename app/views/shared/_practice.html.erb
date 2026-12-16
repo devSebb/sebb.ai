@@ -36,6 +36,15 @@
         </div>
       </article>
     <% end %>
+
+    <%# For the reader who runs an operation: the one-page record, opened in its own grey %>
+    <div class="exp-item md:col-span-3 bg-surface-black p-8 md:p-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+      <div>
+        <span class="meta-label text-accent">For operators</span>
+        <p class="text-body-lg text-surface-light max-w-2xl mt-4">Run a floor or a back office? I keep a one-page record of what I've put into production and how an engagement runs.</p>
+      </div>
+      <a href="<%= field_record_path %>" class="btn-magnetic self-start md:self-auto shrink-0" data-door data-turbo="false" data-door-color="#D6D6D2">Read the field record</a>
+    </div>
   </div>
 
   <%# The tools, as one quiet moving line %>

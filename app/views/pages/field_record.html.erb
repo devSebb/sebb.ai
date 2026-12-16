@@ -1,0 +1,389 @@
+<%# The field record: one sheet that says what I do, proves it, and gets the reader to write.
+    Everything here is the finished page without a script; field_record.js only adds the copy
+    control, the Release button, the phone action bar and the entry motion. %>
+<%
+  book_url = "https://www.noria-tech.com/en/book-demo"
+  go = lambda do |text, href|
+    outside = href.start_with?("http")
+    link_to text, href, class: "go", target: (outside ? "_blank" : nil), rel: (outside ? "noopener" : nil)
+  end
+
+  results = [
+    ["8", "weeks", "from a plastics factory's order book to a live floor schedule", "#case-01"],
+    ["1,000s", nil, "of collections calls placed by a voice agent I built and deployed", "#case-02"],
+    ["6", "weeks", "to plain-English finance answers for a public company", "#case-03"],
+    ["#1", "of 42", "in the global final of Supabase Builder Day 2026", "#first-place"]
+  ]
+
+  cases = [
+    { sector: "Manufacturing", status: "In production", title: "The factory floor schedule",
+      text: "A plastics factory sequenced production by hand across machines, shifts and deadlines. I built the system that turns its orders and machine capacity into the floor schedule, reading the plant's own ERP and MES data. It took over work a four-person coordination team did manually.",
+      spec: [["Shipped in", "8 weeks"], ["Replaced", "4-person manual process"], ["Runs on", "ERP + MES data"]],
+      links: [["See the demo →", "https://showcase.noria-tech.com/en/plant"]] },
+    { sector: "Financial services", status: "In production", title: "The collections voice agent",
+      text: "A collections team could only chase as many accounts as it could dial. I built an AI voice agent for accounts receivable that places the calls, logs and summarizes every one, and hands the line to a person the moment a call goes off script.",
+      spec: [["Volume", "Thousands of calls"], ["Safeguard", "Human handoff"], ["Record", "Every call logged"]],
+      links: [] },
+    { sector: "Public company, finance", status: "Delivered", title: "Finance answers in plain English",
+      text: "Finance reconciled revenue across two systems by hand. I built a two-way HubSpot and NetSuite sync that keeps CRM and ERP revenue records aligned, then put an AI interface on top so the team asks questions in plain English instead of writing SQL.",
+      spec: [["Shipped in", "6 weeks"], ["Sync", "Two-way, CRM to ERP"], ["Interface", "No SQL needed"]],
+      links: [] },
+    { sector: "Manufacturing, procurement", status: "Discovery + prototype", title: "The purchasing assistant",
+      text: "Led technical discovery for an AI purchasing and approval assistant on a manufacturer's legacy ERP. Analyzed the data, prototyped the core screens and scoped a phased rollout: read-only sync first, then write-back approvals, then rule-based auto-approval with risk scores.",
+      spec: [["ERP data read", "7.3M rows"], ["Prototyped", "6 core screens"], ["Rollout plan", "26 weeks, 3 phases"]],
+      links: [["See the prototype →", "https://showcase.noria-tech.com/en/procure"]] },
+    { sector: "Influencer marketing", status: "Live", title: "clickmedia.group",
+      text: "An influencer marketing and talent agency had a site only a developer could change. Under my contract with Hatchet, a GameSquare company, I designed and built the new one. Every page is editable in the CMS, so the agency runs it without calling a developer. It has a talent directory with filters, a particle field that changes behaviour by section, and 504 legacy redirects that kept its search traffic through the move.",
+      spec: [["Content", "Every page in the CMS"], ["Carried over", "504 redirects"], ["Built with", "Next.js, Sanity, GSAP"]],
+      links: [["clickmedia.group →", "https://www.clickmedia.group"], ["How it was built →", project_path("click")]] }
+  ]
+
+  stages = [
+    ["read", "Read", "Open orders on the platform"],
+    ["match", "Match", "Product by image and text"],
+    ["verify", "Verify", "Every line, or hold"],
+    ["prepare", "Prepare", "Order staged, locked"],
+    ["release", "Release", "A person approves"]
+  ]
+  held_orders = [4, 7, 11, 12, 17, 20, 24, 27]
+  ready_orders = (1..29).to_a - held_orders
+
+  rules = [
+    ["Verify or hold", "It won't touch an order containing any line it can't verify."],
+    ["One state at a time", "A state machine per order, with a single-writer lock."],
+    ["No doubles", "Duplicate protection and no blind retries."],
+    ["Failures become tests", "Regression tests are built from every past failure."],
+    ["Human release", "Nothing ships until a person approves it."]
+  ]
+
+  levers = [
+    ["Pay per delivery", 3], ["Speed bonus", 5], ["Distance pay", 0],
+    ["Damage fine", 0], ["Energy fine", 0], ["Lost-parcel fine", 0]
+  ]
+
+  steps = [
+    ["validate", "1 Validate", "90 minutes", "A working session with your operations leads and a confidence-scored ROI model. Ends in a go or no-go."],
+    ["diagnose", "2 Diagnose", "2 weeks", "Structured interviews across functions to map, quantify and rank the bottlenecks."],
+    ["map", "3 Map", "1 week", "Each bottleneck is classed as a copilot, an orchestrator or an autonomous system, with a build estimate."],
+    ["build", "4 Build", "6 to 12 weeks", "Systems ship in priority order, instrumented, and measured against the ROI model from step one."]
+  ]
+
+  shipped = [
+    ["twitchmetrics.net", "Lead engineer on the rebuild, from a Twitch-only site into one platform for Twitch, YouTube, TikTok, X and Kick. The pipeline I built keeps 32,000+ channels current. Launching December 2026.", "https://twitchmetrics.net", "twitchmetrics"],
+    ["hatchet.gg", "Redesign and rebuild, with 2,935 legacy URLs audited.", "https://hatchet.gg", "hatchet"],
+    ["Papayal", "A gift-card app for people in the US supporting family in Ecuador. Solo build, live on the App Store and Google Play, with Stripe checkout and SMS/WhatsApp alerts.", "https://papayal.app", "papayal"]
+  ]
+
+  reach = [
+    ["Email", "contact@sebb.ai", "mailto:contact@sebb.ai"],
+    ["Phone", "(504) 635-9264", "tel:+15046359264"],
+    ["LinkedIn", "linkedin.com/in/sebastian-burke", "https://www.linkedin.com/in/sebastian-burke/"],
+    ["Portfolio", "sebb.ai", root_path],
+    ["Resume", "sebb.ai/resume", resume_path],
+    ["Studio", "noria-tech.com", "https://www.noria-tech.com"],
+    ["GitHub", "github.com/devSebb", "https://github.com/devSebb"]
+  ]
+%>
+<% contact_actions = capture do %>
+  <div class="act" data-act>
+    <div class="mail">
+      <a class="btn solid addr" href="mailto:contact@sebb.ai">contact@sebb.ai</a>
+      <button class="btn copy needs-js" type="button" aria-label="Copy email address" data-copy>
+        <span>Copy</span><span aria-hidden="true">Copied</span>
+      </button>
+    </div>
+    <a class="btn" href="<%= book_url %>" target="_blank" rel="noopener">Book a 30-minute call</a>
+    <p class="copy-note needs-js" role="status" data-copy-note></p>
+  </div>
+<% end %>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <p class="bar-name">Sebastian Burke</p>
+    <ul class="bar-facts label">
+      <li class="not-phone">Austin, TX</li>
+      <li class="not-phone">English / Español</li>
+      <li class="avail avail-bar">Available from January 2027</li>
+      <li><a class="go" href="<%= root_path %>">Portfolio</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="record">
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="wrap hero">
+      <div class="hero-text">
+        <p class="label">Forward deployed engineer / Founder, Noria</p>
+        <h1 id="hero-title" class="poster">
+          <span style="--i:0">I go inside</span>
+          <span style="--i:1">your operation</span>
+          <span style="--i:2">and ship the</span>
+          <span style="--i:3" class="blue">AI it runs on.</span>
+        </h1>
+        <p class="lead">I sit with the people doing the work, map the workflow nobody wrote down, and put production software and AI agents into the systems you already run: the ERP, the MES, the CRM, the phone lines. Finance degree, engineer's hands, weeks instead of quarters.</p>
+        <%= contact_actions %>
+        <p class="label avail avail-hero">Available from January 2027</p>
+      </div>
+      <figure class="portrait">
+        <%= image_tag "field-record/portrait.jpg", width: 800, height: 1000, fetchpriority: "high",
+              alt: "Black and white portrait of Sebastian Burke, smiling, in a dark camp-collar shirt" %>
+      </figure>
+    </div>
+  </section>
+
+  <section class="results ink" aria-label="Results">
+    <div class="wrap">
+      <ul class="results-grid">
+        <% results.each do |figure, unit, text, href| %>
+          <li>
+            <a href="<%= href %>">
+              <strong class="figure"><%= figure %><% if unit %> <small><%= unit %></small><% end %></strong>
+              <span><%= text %></span>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="deployed-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="deployed-title" class="h2">Deployed. In production.</h2>
+        <p class="intro">Four client systems built through Noria, my AI implementation studio, plus an agency site I designed and built under my contract with Hatchet. Noria's client names are withheld; the numbers are real.</p>
+      </div>
+      <div class="sheet">
+        <% cases.each.with_index(1) do |item, number| %>
+          <article class="case" id="case-<%= format("%02d", number) %>">
+            <div class="case-id">
+              <span class="case-no"><%= format("%02d", number) %></span>
+              <span class="label mute"><%= item[:sector] %></span>
+              <span class="label status<%= " is-on" unless item[:status] == "Discovery + prototype" %>"><%= item[:status] %></span>
+            </div>
+            <div class="case-text">
+              <h3 class="h3"><%= item[:title] %></h3>
+              <p><%= item[:text] %></p>
+            </div>
+            <div class="case-spec">
+              <dl>
+                <% item[:spec].each do |term, value| %>
+                  <div><dt class="label"><%= term %></dt><dd><%= value %></dd></div>
+                <% end %>
+              </dl>
+              <% if item[:links].any? %>
+                <p class="links"><% item[:links].each do |text, href| %><%= go.call(text, href) %><% end %></p>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="agents ink" aria-labelledby="agents-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="agents-title" class="h2">I run agents the way you'd run a shift.</h2>
+        <p class="lead">Anyone can demo an agent. The work is deciding what it may touch, what it must prove, and when it stops and asks a person.</p>
+      </div>
+
+      <div class="board" data-board>
+        <p class="label">One real day, 29 orders</p>
+        <ol class="stages">
+          <% stages.each do |key, name, text| %>
+            <li class="stage stage-<%= key %>">
+              <strong class="value"><%= name %></strong>
+              <span class="stage-text"><%= text %></span>
+              <div class="tray" data-tray="<%= key %>" aria-hidden="true">
+                <% if key == "verify" %>
+                  <% held_orders.each do |order| %><i class="tok held" data-order="<%= order %>"></i><% end %>
+                <% elsif key == "prepare" %>
+                  <% ready_orders.each do |order| %><i class="tok" data-order="<%= order %>"></i><% end %>
+                <% end %>
+              </div>
+              <% if key == "verify" %><p class="held-note" data-held-note>Held: custom orders.</p><% end %>
+            </li>
+          <% end %>
+        </ol>
+
+        <div class="board-foot">
+          <ul class="tallies">
+            <li><strong class="figure" data-tally="reviewed">29</strong> <span>orders reviewed</span></li>
+            <li><strong class="figure" data-tally="ready">21</strong> <span>prepared for release</span></li>
+            <li><strong class="figure" data-tally="held">8</strong> <span>custom orders, held</span></li>
+          </ul>
+          <div class="release-area">
+            <p class="no-js">21 orders are waiting for a person to press Release.</p>
+            <button class="release needs-js" type="button" data-release>Release 21 orders</button>
+            <p class="release-line needs-js" role="status" data-release-line>A replay of that day. Pressing this ships nothing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-notes">
+        <div class="agent-copy">
+          <p>I own six online stores with $600K+ in combined revenue, so I automate my own operation first. An always-on browser and vision agent prepares print-on-demand orders for three Etsy stores twice a day: it reads the fulfilment platform, matches products to orders from their images and descriptions, and leaves each order for a human to release.</p>
+          <p>The same discipline goes into every client build.</p>
+        </div>
+        <dl class="rules">
+          <% rules.each do |term, text| %>
+            <div><dt class="label"><%= term %></dt><dd><%= text %></dd></div>
+          <% end %>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="first-place" aria-labelledby="win-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="win-title" class="h2">First place, worldwide.</h2>
+        <p class="intro">December 2026. Supabase ran a build day across 14 cities. The top three from each city went to a 42-project global final judged by the Supabase team.</p>
+      </div>
+      <div class="win">
+        <div class="medal">
+          <p class="label">Supabase Builder Day, global final, 11 Dec 2026</p>
+          <div>
+            <p class="big" aria-hidden="true">#1</p>
+            <ul class="label medal-facts">
+              <li>1st of 42 in the global final</li>
+              <li>1st of 51 in Austin</li>
+              <li>Built in a 90-minute session</li>
+            </ul>
+            <p class="links">
+              <%= go.call("Official results →", "https://supabase.com/builderday") %>
+              <%= go.call("Announcement →", "https://x.com/supabase/status/2131464203022073925") %>
+            </p>
+          </div>
+        </div>
+        <div class="game">
+          <p class="label mute">Goal Diggers, a browser game about bad incentives</p>
+          <h3 class="h3">You set the rewards. Eight robots do the rest.</h3>
+          <blockquote>“You don't control the robots. You control what they get rewarded for.”</blockquote>
+          <p>You set six levers of rewards and fines before a delivery shift. Eight robots then pick their own parcels and routes to maximize their credits, and you find out at 17:00 whether the company made money or the robots gamed you. It is the real problem of deploying agents, and of running any operation, made playable in three minutes.</p>
+          <div class="levers" data-levers>
+            <p class="label mute">One real shift</p>
+            <ul class="lever-grid">
+              <% levers.each do |name, value| %>
+                <li>
+                  <span><%= name %></span>
+                  <span class="cells<%= " is-blue" if name == "Speed bonus" %>" aria-hidden="true"><% 5.times do |cell| %><i<%= ' class="on"'.html_safe if cell < value %>></i><% end %></span>
+                  <span class="sr"><%= value %> of 5</span>
+                </li>
+              <% end %>
+            </ul>
+            <div class="outcome">
+              <p><strong data-count="4962">4,962</strong> <span>credits for the robots</span></p>
+              <p><strong data-count="-599">&minus;$599</strong> <span>for the company</span></p>
+            </div>
+            <p class="verdict">Nobody fined broken parcels, so the robots broke them.</p>
+          </div>
+          <p class="links">
+            <%= go.call("Play it: goaldiggers.fun →", "https://goaldiggers.fun") %>
+            <%= go.call("How it was built →", project_path("goal-diggers")) %>
+            <%= go.call("Entry page →", "https://supabase.com/builderday/city/austin/p/goal-diggers") %>
+            <%= go.call("Source →", "https://github.com/devSebb/bad_incentives") %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="runs-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="runs-title" class="h2">How an engagement runs.</h2>
+        <p class="intro">You decide go or no-go before any real money moves, and you see working software every one to two weeks after that.</p>
+      </div>
+      <div class="schedule" role="img" aria-label="Validation takes 90 minutes and ends in a go or no-go. Diagnosis takes 2 weeks, mapping 1 week, and the build 6 to 12 weeks." data-schedule>
+        <div class="sched-bar">
+          <span class="seg diagnose" style="--from:0;--len:2"><i></i><b class="label">2 weeks</b></span>
+          <span class="seg map" style="--from:2;--len:1"><i></i></span>
+          <span class="seg build" style="--from:3;--len:6"><i></i><b class="label">6 weeks</b></span>
+          <span class="seg more" style="--from:9;--len:6"><i></i><b class="label">up to 12</b></span>
+          <span class="flag"><b class="label">Go or no-go</b></span>
+        </div>
+        <div class="ticks label">
+          <% [0, 3, 9, 15].each do |week| %><span style="--at:<%= week %>">Week <%= week %></span><% end %>
+        </div>
+      </div>
+      <ol class="steps">
+        <% steps.each do |key, name, length, text| %>
+          <li>
+            <i class="swatch <%= key %>" aria-hidden="true"></i>
+            <h3><span class="label"><%= name %></span> <span class="h3"><%= length %></span></h3>
+            <p><%= text %></p>
+          </li>
+        <% end %>
+      </ol>
+      <p class="promise">I do the discovery and I write the code. Nothing gets lost between the person who understood your problem and the person who built the fix.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="also-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="also-title" class="h2">Also on the record.</h2>
+      </div>
+      <div class="also">
+        <div>
+          <h3 class="label list-head">Built and shipped</h3>
+          <ul class="shipped">
+            <% shipped.each do |name, text, site, slug| %>
+              <li>
+                <h4 class="h3"><%= name %></h4>
+                <p><%= text %></p>
+                <p class="links"><%= go.call("Site →", site) %><%= go.call("How it was built →", project_path(slug)) %></p>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+        <div class="also-lists">
+          <div>
+            <h3 class="label list-head">Operator, not only engineer</h3>
+            <ul class="facts">
+              <li><strong>Six online stores</strong> built and run since 2024, $600K+ combined revenue, 4.9/5 average customer satisfaction.</li>
+              <li><strong>One internal dashboard</strong> that works out each store's true profit from order emails, production costs and fees.</li>
+              <li><strong>B.S. Finance and Management</strong>, Tulane (Freeman School of Business). I read a P&amp;L before I read the codebase.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="label list-head">What I work in</h3>
+            <ul class="facts">
+              <li><strong>AI:</strong> Claude and OpenAI APIs, agents and tool calling, voice agents (Retell), browser and vision agents, RAG, guardrails, Claude Code.</li>
+              <li><strong>Your systems:</strong> NetSuite, HubSpot, ERP/MES data, Stripe, Twilio, REST APIs and webhooks.</li>
+              <li><strong>Code:</strong> TypeScript, Python, SQL, Ruby; Next.js, React Native, Rails, FastAPI, PostgreSQL, Redis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close ink" data-close>
+  <div class="wrap close-grid">
+    <div>
+      <h2 class="close-title">Know a floor or a back office <em>stuck on manual?</em></h2>
+      <p class="lead">Introduce me. I'll run the 90-minute session, tell them plainly whether AI is worth it, and build it if it is. In English or in Spanish.</p>
+      <%= contact_actions %>
+    </div>
+    <ul class="reach">
+      <% reach.each do |label, text, href| %>
+        <li>
+          <% outside = href.start_with?("http") %>
+          <a href="<%= href %>"<% if outside %> target="_blank" rel="noopener"<% end %>><span class="label"><%= label %></span><span><%= text %></span></a>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="wrap close-end">
+    <p>This page is one sheet from a larger site. <a href="<%= root_path %>#projects">See the seven products you can touch →</a></p>
+    <p class="label">Sebastian Burke, forward deployed engineer, Austin, TX, December 2026</p>
+  </div>
+</footer>
+
+<nav class="dock needs-js" aria-label="Contact" data-dock inert>
+  <a href="mailto:contact@sebb.ai">Email me</a>
+  <a href="<%= book_url %>" target="_blank" rel="noopener">Book a call</a>
+</nav>

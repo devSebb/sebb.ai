@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<%# The field record is one sheet with its own paper and type: no Tailwind, no site chrome. %>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <%= render "shared/seo" %>
+    <meta name="theme-color" content="#D6D6D2">
+    <%= favicon_link_tag "devSebb_logo.svg", type: "image/svg+xml" %>
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="<%= google_fonts_url(["Archivo:wdth,wght@62..80,800..900", "IBM+Plex+Mono:wght@500;600", "Instrument+Sans:wght@400;500;600"]) %>">
+    <%= stylesheet_link_tag "exhibition/field_record" %>
+    <%= javascript_include_tag "field_record", defer: true %>
+  </head>
+  <body>
+    <a class="skip" href="#record">Skip to the record</a>
+    <%= yield %>
+  </body>
+</html>

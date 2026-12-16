@@ -16,9 +16,23 @@ class PagesController < ApplicationController
     @resume = Portfolio::Content.resume
     @meta = {
       title: "Resume — devSebb",
-      description: "Resume of Sebastian Burke (devSebb): forward deployed engineer and AI solutions engineer. Experience, education and skills.",
+      description: "Resume of Sebastian Burke (devSebb): forward deployed engineer and applied AI engineer. Experience, projects, education and skills.",
       path: resume_path
     }
+  end
+
+  # One sheet for a person who runs an operation: its own layout, paper and type.
+  def field_record
+    @meta = {
+      title: "Sebastian Burke, forward deployed engineer: field record",
+      description: "I go inside your operation and ship the AI it runs on. " \
+                   "Five systems with their numbers, how I run agents, and how an engagement works.",
+      path: field_record_path,
+      image: "og/field-record.jpg",
+      structured_data: helpers.person_structured_data(Portfolio::Content.links)
+    }
+    cacheable_page
+    render layout: "field_record"
   end
 
   # A project page is a "room": its own layout, palette, fonts and scripts.

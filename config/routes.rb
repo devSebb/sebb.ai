@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   root "pages#home"
 
   get "resume", to: "pages#resume"
+  get "field-record", to: "pages#field_record", as: :field_record
   get "design", to: redirect("https://simple-way-402038.framer.app/", status: 302)
 
   get "up" => "rails/health#show", as: :rails_health_check
