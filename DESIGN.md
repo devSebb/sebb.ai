@@ -330,6 +330,10 @@ Desktop grid: `minmax(0,1fr) clamp(360px,38vw,547px)`, gap 32, aligned to the bo
 **Portrait:** copy `portrait.jpg` unchanged to `app/assets/images/field-record/`. `width="800" height="1000"`, `fetchpriority="high"`, no lazy loading. Alt: "Black and white portrait of Sebastian Burke, smiling, in a dark camp-collar shirt".
 - Edges: the artifact's mask for the top 16% and left 12%. On desktop also the right 12%.
 - The join: a sibling layer over the bottom 22%, `linear-gradient(to bottom,rgba(15,16,15,0),#0F100F)`. The picture meets the black band with no gap or line. No caption on the photo: the bar already names him.
+- The join's side fades: `.portrait::after` carries the photo's side fade at each width, so the dark layer never shows a vertical edge the photo doesn't have. Set both `-webkit-mask-image` and `mask-image`:
+  - Desktop (base rule): `linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)`
+  - `max-width:1023px`: `linear-gradient(to right,transparent,#000 12%)`
+  - `max-width:719px`: `none`
 
 Phone: headline, lead, buttons (email row full width, call button full width below), availability, then the portrait at full screen width with only the top mask, running into the band.
 Tablet: text at full width, then the portrait 420 px wide, right-aligned, running into the band.

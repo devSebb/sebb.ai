@@ -97,7 +97,9 @@ html:not(.js) .needs-js{visibility:hidden}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to bottom,transparent,#000 16%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
   mask-composite:intersect}
-.portrait::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(to bottom,rgba(15,16,15,0),#0F100F)}
+.portrait::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(to bottom,rgba(15,16,15,0),#0F100F);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
 
 /* ---------- results ---------- */
 .results-grid{--cx:min(24px,var(--gutter));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-ink);margin-inline:calc(-1*var(--cx))}
@@ -255,6 +257,7 @@ html:not(.js) .needs-js{visibility:hidden}
   .portrait{justify-self:end;width:420px;max-width:100%}
   .portrait img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%),linear-gradient(to right,transparent,#000 12%);
     mask-image:linear-gradient(to bottom,transparent,#000 16%),linear-gradient(to right,transparent,#000 12%)}
+  .portrait::after{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
   .results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case{grid-template-columns:200px minmax(0,1fr)}
   .case-spec{grid-column:2}
@@ -274,6 +277,7 @@ html:not(.js) .needs-js{visibility:hidden}
   .avail-hero{margin-top:4px}
   .portrait{width:auto;max-width:none;justify-self:stretch;margin-inline:calc(-1*var(--gutter))}
   .portrait img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%);mask-image:linear-gradient(to bottom,transparent,#000 16%)}
+  .portrait::after{-webkit-mask-image:none;mask-image:none}
   .case{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
   .case-id{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}
   .case-no{font-size:32px}
