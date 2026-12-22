@@ -33,7 +33,7 @@
   <header class="room-head">
     <div>
       <span class="kicker">Nº <%= "%03d" % @position %> · Solo design and build</span>
-      <h2 class="room-name">Goal <em>Diggers</em></h2>
+      <h1 class="room-name">Goal <em>Diggers</em></h1>
       <div class="gd-award">
         <div class="gd-lane" aria-hidden="true">
           <span class="gd-nib"><%= face.("clerk") %></span><span class="gd-widget"><%= face.("gambler") %></span><span class="gd-pip"><%= face.("sprinter") %></span>
@@ -63,15 +63,16 @@
       <dl class="facts">
         <div><dt>Role</dt><dd>Solo: design, simulation, 3D, database, copy</dd></div>
         <div><dt>Built</dt><dd>From scratch in a 90-minute session</dd></div>
+        <div><dt>Built with</dt><dd>OpenCode: a team of agents, one job each</dd></div>
         <div><dt>Worlds</dt><dd>The Depot and Clean City</dd></div>
         <div><dt>Robots</dt><dd>Eight, with three ways of thinking</dd></div>
         <div><dt>Status</dt><dd>Live, with a new shift every day. No account needed.</dd></div>
       </dl>
-      <div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>React Three Fiber</span><span>three.js</span><span>Zustand</span><span>Zod</span><span>Supabase Postgres</span><span>Vercel</span></div>
+      <div class="chips"><span>OpenCode</span><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>React Three Fiber</span><span>three.js</span><span>Zustand</span><span>Zod</span><span>Supabase Postgres</span><span>Vercel</span></div>
     </div>
   </header>
 
-  <div class="film" data-film>
+  <div class="film" data-film data-nosnippet role="group" aria-label="Demonstration of <%= @project[:name] %>, with sample figures">
     <div class="stage">
       <div class="scene on" data-dur="8s" data-title="Goal Diggers" data-cap="You run a delivery company, but <b>you can't give an order</b>. You set six rewards and fines, and eight robots decide for themselves what is worth doing.">
         <%= clip.("landing") %>
@@ -86,7 +87,7 @@
 
   <div class="story">
     <div><h3>The problem</h3><p>Pay people for closed tickets and tickets get closed. Pay an AI agent for points and it earns points. Everyone agrees that incentives go wrong, and almost nobody feels it until they have caused it themselves.</p><p>I wanted a game where you write the rules, the rules look reasonable, and eight cheerful robots show you what you actually asked for.</p></div>
-    <div><h3>What I built</h3><p>Supabase Builder Day gave each of 14 cities 90 minutes to build something from scratch. My first commit is stamped 18:40 and my last of the session 19:57. Judges picked it 1st of 51 in Austin. The top three from each city went to a global final, and the Supabase team picked it 1st of 42.</p><p>Between 11 and 14 December I added a different forecast every day, a second world called Clean City, and stricter score filing.</p></div>
+    <div><h3>What I built</h3><p>Supabase Builder Day gave each of 14 cities 90 minutes to build something from scratch. I had set up a team of OpenCode agents the day before: one leads, several write, the reviewers can only read. My first commit is stamped 18:40, the first playable version 18:56 and the last of the session 19:57. Judges picked it 1st of 51 in Austin. The top three from each city went to a global final, and the Supabase team picked it 1st of 42.</p><p>Between 11 and 14 December I added a different forecast every day, a second world called Clean City, and stricter score filing.</p></div>
     <div><h3>What made it hard</h3><p>The robots had to be selfish without being scripted. Each one prices every route in expected credits per tick and takes the best. The three personalities are only different numbers: a Gambler sees half the real risk, a Sprinter barely plans for its battery.</p><p>The leaderboard was the other half. The game runs in the player's browser, where any number can be changed. So the server never accepts a score. It plays the shift again and files what it finds.</p></div>
   </div>
 

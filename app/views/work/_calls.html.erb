@@ -1,0 +1,14 @@
+<figure class="section model calls" data-figure="calls">
+  <figcaption>
+    <h2><%= item[:figure_title] %></h2>
+    <p><%= item[:figure_text] %></p>
+  </figcaption>
+  <div class="calls-tools">
+    <label for="lines">Phone lines</label>
+    <input type="range" id="lines" min="1" max="24" step="1" value="1" data-lines>
+    <output for="lines" class="data" data-count>1</output>
+  </div>
+  <p class="model-read" data-read></p>
+  <canvas class="calls-field" data-field aria-hidden="true"></canvas>
+  <p class="calls-key" aria-hidden="true"><span>Ringing</span><span>Voicemail or hung up</span><span>A conversation</span><span>Passed to a person</span></p>
+</figure>

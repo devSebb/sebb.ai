@@ -1,0 +1,55 @@
+#!/usr/bin/env ruby
+# Writes the four plain error files in public/. They have to work when the site itself can't, so each
+# one is a single file with everything in it. The live "not found" page is app/views/errors/not_found.html.erb
+require_relative "../config/environment"
+
+PAGES = {
+  "404" => [ "404", "There's no room at this address", "The link is old, or a letter is off." ],
+  "406-unsupported-browser" => [ "406", "This browser can't open the rooms", "Update it and come back, and everything will be here." ],
+  "422" => [ "422", "That didn't go through", "The page was open too long. Go back, reload it and send it again." ],
+  "500" => [ "500", "Something broke on my side", "It isn't you. Try again in a minute." ]
+}.freeze
+
+upper, lower = Portfolio::Mark.halves
+shadow = (1..26).map { |i| "#{(i * 0.0055).round(4)}em #{(i * 0.0072).round(4)}em 0 #0F0E0C" }.join(",")
+
+PAGES.each do |file, (code, title, text)|
+  File.write(Rails.public_path.join("#{file}.html"), <<~HTML)
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta name="robots" content="noindex">
+      <meta name="theme-color" content="#2A2925">
+      <title>#{title} · devSebb</title>
+      <link rel="icon" href="/favicon.ico">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Syne:wght@800&display=swap">
+      <style>
+        *{box-sizing:border-box;margin:0}
+        body{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:2rem;padding:1.5rem clamp(1.25rem,4vw,5rem) 8vh;overflow-x:hidden;color:#F1EEE6;font:400 1.125rem/1.55 "Instrument Sans",system-ui,sans-serif;
+          background:linear-gradient(100deg,#2A292500 0 10%,#6B665B 14% 30%,#2A292500 33% 38%,#6B665B 42% 58%,#2A292500 61% 66%,#6B665B 70% 84%,#2A292500 88%),#2A2925;background-blend-mode:normal}
+        body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#2A2925,#2A292500 30% 70%,#2A2925)}
+        a{color:inherit}
+        .name{display:inline-flex;align-items:center;gap:.55em;min-height:44px;font:800 1.15rem "Syne",system-ui,sans-serif;text-decoration:none}
+        .name svg{width:1.5em}
+        div{align-self:end}
+        h1{max-width:16ch;font:800 clamp(1.75rem,1.1rem + 2.6vw,3.5rem)/1.05 "Syne",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+        p{max-width:38ch;margin-top:1rem}
+        .back{display:inline-flex;align-items:center;min-height:48px;margin-top:1.75rem;padding:0 1.4rem;border-radius:2px;background:#0ED762;color:#0A0A0A;font-weight:500;text-decoration:none}
+        a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+        strong{font:800 min(29vw,56vh)/.8 "Syne",system-ui,sans-serif;letter-spacing:-.04em;text-shadow:#{shadow}}
+      </style>
+    </head>
+    <body>
+      <a class="name" href="/"><svg viewBox="2 2 28 28" aria-hidden="true"><path d="#{upper}" fill="currentColor"/><path d="#{lower}" fill="#FFB052"/></svg>devSebb</a>
+      <div>
+        <h1>#{title}</h1>
+        <p>#{text} Or write to <a href="mailto:contact@sebb.ai">contact@sebb.ai</a>.</p>
+        <a class="back" href="/">Go to the start</a>
+      </div>
+      <strong aria-hidden="true">#{code}</strong>
+    </body>
+    </html>
+  HTML
+end

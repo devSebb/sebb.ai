@@ -1,0 +1,4 @@
+<%# A small door to a room, in that app's own two colours %>
+<a class="room-link" href="<%= project_path(room[:slug]) %>" data-door data-turbo="false" data-door-color="<%= room_paint(room)[:bg] %>" style="--bg:<%= room[:theme_bg] %>;--c:<%= room[:theme_color] %>">
+  <i aria-hidden="true"></i><%= room[:name] %>
+</a>

@@ -2,40 +2,30 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 import { register, initScope, destroyAll } from "animations/registry"
-import { init as initHero } from "hero_animations"
-import { init as initAbout } from "about_animations"
 import { init as initCollection } from "collection"
-import { init as initExperience } from "experience_animations"
-import { init as initContact } from "contact_animations"
-import { init as initResume } from "resume_animations"
+import { init as initContactForm } from "contact_form"
+import "light"
+import "light/doors"
+import "light/relief"
+import "light/years"
+import "nav"
+import "menu"
 import "smooth_scroll"
-import "custom_cursor"
-import "magnetic"
-import "page_transitions"
-import "preloader"
-import "menu_animations"
-import "spotlight"
 import "local_time"
+import { registerInteraction } from "utils/lifecycle"
 
-register("hero", { init: initHero })
-register("about", { init: initAbout })
 register("collection", { init: initCollection })
-register("experience", { init: initExperience })
-register("contact", { init: initContact })
-register("resume", { init: initResume })
+register("contact", { init: initContactForm })
 
-function initializeAnimations() {
-  if (typeof gsap === "undefined" || !window.GSAP_READY) {
-    window.addEventListener("gsapInitialized", () => initScope(document), { once: true })
-    return
-  }
-  initScope(document)
-}
-
-document.addEventListener("turbo:load", initializeAnimations)
-document.addEventListener("turbo:before-cache", () => {
-  destroyAll()
-  if (typeof ScrollTrigger !== "undefined") {
-    ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
-  }
+// A working model draws itself: data-figure names its file in figures/
+registerInteraction(() => {
+  const stops = []
+  let gone = false
+  document.querySelectorAll("[data-figure]").forEach((figure) => {
+    import(`figures/${figure.dataset.figure}`).then(({ draw }) => { if (!gone) stops.push(draw(figure)) })
+  })
+  return () => { gone = true; stops.forEach((stop) => stop()) }
 })
+
+document.addEventListener("turbo:load", () => initScope(document))
+document.addEventListener("turbo:before-cache", destroyAll)

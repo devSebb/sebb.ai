@@ -11,6 +11,33 @@
     clocks.forEach(function(c){ c.innerHTML = h + '<u>:</u>' + m; }); }
   if (clocks.length && !document.documentElement.classList.contains('still')) { tick(); setInterval(tick, 20000); }
 
+  /* ---- film, overview: the numbers count up, then the marker walks the year ---- */
+  var ov = $('.s-over');
+  if (ov) {
+    var mos = $$('.mo', ov), read = $('[data-read]', ov), band = $('[data-band]', ov), at = $('[data-at]', ov), chart = $('.mc', ov), vals = $$('[data-n]', ov);
+    var step = +chart.getAttribute('data-step'), left = +chart.getAttribute('data-left'), foot = +chart.getAttribute('data-floor'), head = +chart.getAttribute('data-top'), last = mos.length - 1, now = last, held = false, timer = 0, frame = 0;
+    var as = {money: money, share: function(n){ return (n / 10).toFixed(1) + '%'; }, count: function(n){ return n.toLocaleString('en-US'); }};
+    var month = function(i){ if (i === now) return; now = i;
+      var m = mos[i], r = +m.getAttribute('data-r'), p = +m.getAttribute('data-p'), f = read.children;
+      mos.forEach(function(o, k){ o.classList.toggle('is', k === i); });
+      f[0].textContent = m.getAttribute('data-l'); f[1].lastChild.textContent = money(r); f[2].lastChild.textContent = money(p); f[3].lastChild.textContent = (p / r * 100).toFixed(1) + '%';
+      f[4].textContent = i === last ? 'Settling' : 'Final'; f[4].className = 'st ' + (i === last ? 'warn' : 'ok');
+      band.style.setProperty('--x', step * i + 'px'); at.style.setProperty('--x', left + step * (i + .5) + 'px'); at.style.setProperty('--y', foot - (foot - head) * p / 5e6 + 'px'); };
+    var stop = function(){ clearTimeout(timer); cancelAnimationFrame(frame); vals.forEach(function(v){ v.textContent = as[v.getAttribute('data-as')](+v.getAttribute('data-n')); }); if (!held) month(last); };
+    var play = function(){ stop(); if (E.reduce) return;
+      ov.classList.remove('go'); void ov.offsetWidth; ov.classList.add('go');
+      var t0 = performance.now();
+      (function count(t){ var k = Math.min(1, Math.max(0, t - t0) / 1500), e = 1 - Math.pow(1 - k, 4);
+        vals.forEach(function(v){ v.textContent = as[v.getAttribute('data-as')](Math.round(+v.getAttribute('data-n') * e)); });
+        if (k < 1) frame = requestAnimationFrame(count); })(t0);
+      var i = 0; timer = setTimeout(function walk(){ if (held) return; month(i); if (i++ < last) timer = setTimeout(walk, 420); }, 3000); };
+    chart.addEventListener('pointermove', function(e){ var r = chart.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * 830 - left) / step); held = true; month(Math.max(0, Math.min(last, i))); });
+    chart.addEventListener('pointerleave', function(){ held = false; month(last); });
+    var film = ov.closest('.film'), began = false;
+    E.visible(film, function(v){ if (v && !began) { began = true; if (ov.classList.contains('on')) play(); } }, .3);
+    film.addEventListener('scenechange', function(e){ held = false; if (e.detail.scene === ov) { if (began) play(); } else stop(); });
+  }
+
   /* ---- 1 · spotlight panels + theme switch ---- */
   var sx1 = $('.sx1');
   if (sx1) {
@@ -73,7 +100,7 @@
   if (mf) {
     var G = '#80858e';
     var top = [
-      {l:'Taken home', v:9640000, c:'#3987e5', t:'Taken home, by partner', parts:[['Partner A', 4820000, '#3987e5'], ['Partner B', 4820000, '#7fb2f0']]},
+      {l:'Taken home', v:8588226, c:'#3987e5', t:'Taken home, by partner', parts:[['Partner A', 4294113, '#3987e5'], ['Partner B', 4294113, '#7fb2f0']]},
       {l:'Reinvested', v:3150000, c:'#d95926', t:'Venture two money in: $31,500.00 from shop payouts, $4,000.00 personal', parts:[['Launch spending', 1825000, '#c98500'], ['Running expenses', 612000, '#d55181'], ['Supplier advances', 540000, '#9085e9'], ['Not yet spent', 573000, G]]},
       {l:'Still in the marketplace', v:1340000, c:'#199e70', t:'Still in the marketplace, by state', parts:[['Ready for the next payout', 902000, '#199e70'], ['Months still settling', 290000, '#c98500'], ['Held for open refunds', 148000, G]]}
     ];
@@ -82,7 +109,7 @@
       return parts.map(function(p, i){ var w = raw[i] / scale * 100, o = {start:start, width:w, share:get(p) / total * 100}; start += w; return o; }); }
     var L = layout(top, function(p){ return p.v; });
     var topEl = $('[data-top]', mf), botEl = $('[data-bot]', mf), leg = $('[data-leg]', mf), poly = $('polygon', mf), l1 = $('[data-l1]', mf), l2 = $('[data-l2]', mf);
-    var zl = $('[data-zl]', mf), bt = $('[data-bt]', mf), bv = $('[data-bv]', mf), fz = $('.fz', mf), cur = [68.2, 90.5], raf = 0;
+    var zl = $('[data-zl]', mf), bt = $('[data-bt]', mf), bv = $('[data-bv]', mf), fz = $('.fz', mf), cur = [65.7, 89.8], raf = 0;
     topEl.innerHTML = top.map(function(p, i){ return '<button type="button" data-i="' + i + '" style="width:' + L[i].width + '%;background:' + p.c + '" aria-label="' + p.l + ': ' + money(p.v) + ', ' + L[i].share.toFixed(1) + '%. Enlarge."></button>'; }).join('');
     function draw(a, b){ cur = [a, b]; poly.setAttribute('points', a + ',0 ' + b + ',0 100,24 0,24'); l1.setAttribute('x1', a); l2.setAttribute('x1', b); }
     function pick(i, anim){ var p = top[i], a = L[i].start, b = L[i].start + L[i].width;

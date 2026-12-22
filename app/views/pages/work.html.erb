@@ -1,0 +1,57 @@
+<%# One system told in full. The words are in config/content/work.yml; the model is figures/<figure>.js %>
+<article class="daylight work" style="--lamp:<%= @case[:light] %>">
+  <header class="title-wall" data-relief data-lights="<%= @case[:light] %>">
+    <p class="title-kicker"><%= @case[:sector] %> · <%= @case[:status] %></p>
+    <h1 class="title-name" data-relief-letters><%= @case[:title] %></h1>
+  </header>
+
+  <div class="section work-open">
+    <div>
+      <p class="work-lead"><%= @case[:lead] %></p>
+      <p class="work-by">Built by Sebastian Burke (devSebb), forward deployed engineer in Austin, Texas.</p>
+    </div>
+    <div class="work-side">
+      <dl class="work-facts">
+        <% @case[:facts].each do |label, value| %>
+          <div><dt><%= label %></dt><dd><%= value %></dd></div>
+        <% end %>
+      </dl>
+      <%= render "shared/stamp", text: @case[:stamp] %>
+    </div>
+  </div>
+
+  <% case @case[:figure] when "schedule" %>
+    <%= render "work/schedule", item: @case %>
+  <% when "calls" %>
+    <%= render "work/calls", item: @case %>
+  <% when "ledgers" %>
+    <%= render "work/ledgers", item: @case %>
+  <% when "orders" %>
+    <%= render "work/orders", item: @case %>
+  <% end %>
+
+  <div class="section work-story">
+    <% @case[:sections].each do |section| %>
+      <section class="<%= "has-points" if section[:points] %>">
+        <h2><%= section[:title] %></h2>
+        <div>
+          <% Array(section[:text]).each do |paragraph| %><p><%= paragraph %></p><% end %>
+          <% Array(section[:points]).each do |title, text| %>
+            <div class="point"><h3><%= title %></h3><p><%= text %></p></div>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+    <% if @case[:link] %>
+      <p class="work-link"><a class="button" href="<%= @case[:link].last %>" target="_blank" rel="noopener"><%= @case[:link].first %></a> <span>Every name and number in it is invented.</span></p>
+    <% end %>
+  </div>
+
+  <%= render "shared/ask", title: @case[:ask], light: @case[:light] %>
+
+  <nav class="section work-next" aria-labelledby="work-next">
+    <h2 id="work-next">The other systems</h2>
+    <%= render "shared/case_links", cases: @others || [] %>
+  </nav>
+  <%= render "shared/footer" %>
+</article>

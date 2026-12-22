@@ -1,12 +1,12 @@
 <section class="room" id="alias">
  <div class="wrap">
   <header class="room-head">
-    <div><span class="kicker">Nº <%= "%03d" % @position %> · Sole engineer and designer</span><h2 class="room-name">alias</h2></div>
+    <div><span class="kicker">Nº <%= "%03d" % @position %> · Sole engineer and designer</span><h1 class="room-name wm"><span class="wm-a">A</span>lias</h1></div>
     <div>
-      <p class="standfirst">Two partners run a group of print-on-demand shops on Etsy and split the profit 50/50. alias is the private, login-only command center I built to work out true profit and each partner's payout without ever calling the marketplace's API. It reads the shops' own order emails, the print provider's costs and the fee statements, and every number on screen can explain itself.</p>
+      <p class="standfirst">Two partners run a group of print-on-demand shops on Etsy and split the profit 50/50. Alias is the private command center I built to work out true profit and each partner's payout, without ever calling the marketplace's API. It reads the shops' own order emails, the print provider's costs and the fee statements, and every number on screen can explain itself.</p>
       <dl class="facts">
         <div><dt>Role</dt><dd>Engineer and designer</dd></div>
-        <div><dt>Users</dt><dd>Two partners, login only</dd></div>
+        <div><dt>Users</dt><dd>Two partners</dd></div>
         <div><dt>Data in</dt><dd>Emails, print API, CSVs</dd></div>
         <div><dt>Tests</dt><dd>187 app · 124 database</dd></div>
         <div><dt>Money</dt><dd>Integer cents</dd></div>
@@ -15,51 +15,82 @@
     </div>
   </header>
 
-  <div class="film" data-film>
+  <div class="film" data-film data-nosnippet role="group" aria-label="Demonstration of <%= @project[:name] %>, with sample figures">
     <div class="stage">
 
-      <!-- 1 · LOGIN -->
-      <div class="scene on s-login" data-title="Sign in" data-cap="The only public page is this door. There is <b>no registration</b>: two partners sign in, and everything behind it is their own books, drawn on near-black panels with one lit accent per section.">
-        <div class="lg-glow"></div>
-        <div class="lg-top"><span class="mono"><i class="lamp ok"></i>Private workspace</span><span class="demo">Demo data</span>
-          <span class="th"><i class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></i></span>
+      <!-- 1 · OVERVIEW -->
+      <%
+        # Invented figures. They add up to the all-time totals on the Company screen, and October matches the profit bridge.
+        months = [ [ "Nov 25", 34_900_15, 12_904_20 ], [ "Dec", 41_300_60, 15_218_75 ], [ "Jan 26", 22_600_35, 7_611_40 ], [ "Feb", 24_900_80, 8_702_15 ],
+          [ "Mar", 27_400_25, 9_803_60 ], [ "Apr", 28_600_90, 10_396_85 ], [ "May", 30_900_45, 11_287_30 ], [ "Jun", 32_788_55, 11_868_61 ],
+          [ "Jul", 36_580_30, 12_870_42 ], [ "Aug", 40_120_70, 14_212_88 ], [ "Sep", 44_556_80, 15_906_10 ], [ "Oct", 48_210_40, 17_422_34 ] ]
+        left, top, floor, step = 50, 12, 314, 64.6
+        x = ->(i) { (left + (step * (i + 0.5))).round(1) }
+        y = ->(cents) { (floor - ((floor - top) * cents / 50_000_00.0)).round(1) }
+        points = months.each_with_index.map { |(_, _, profit), i| "#{x[i]} #{y[profit]}" }
+      %>
+      <div class="scene on s-over" data-dur="11s" data-title="Overview" data-cap="Every shop and every month on one screen. <b>Blue is what came in, green is what was left.</b> October is hatched because two shops' fee statements have not arrived yet, so nobody mistakes it for a finished month. Move along the chart to read any month.">
+        <div class="tb">
+          <span class="wm"><span class="wm-a">A</span>lias</span>
+          <nav class="tn"><span style="--c:#3dd8f0"><i></i>Company</span><span class="on" style="--c:#ff8a3d;--from:-6.4em"><i></i>Shops</span><span style="--c:#b794ff"><i></i>Engine</span></nav>
+          <div class="tb-r"><span class="th"><i class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></span><span class="ck"><b data-clock>14<u>:</u>32</b><small>Local</small></span><span class="av">PA</span></div>
         </div>
-        <div class="lg-grid">
-          <aside class="lg-side">
-            <h5>Behind the door</h5>
-            <div class="lg-sec" style="--c:#3dd8f0"><i></i><div><b>Company</b><p>Every business rolled into one view, and where the money went.</p></div></div>
-            <div class="lg-sec" style="--c:#ff8a3d"><i></i><div><b>Shops</b><p>What the shops sell, what it costs to run them, and what is left for the partners.</p></div></div>
-            <div class="lg-sec" style="--c:#b794ff"><i></i><div><b>Engine</b><p>Ideas in, sales out. Who owns each job and what is due today.</p></div></div>
-            <div class="lg-kv"><span>Sections</span><b>3</b><span>Shop tabs</span><b>8</b><span>Themes</span><b>3</b></div>
-          </aside>
-          <div class="lg-mid">
-            <div class="lg-brand"><span class="wm">alias</span><p>Private financial command center</p></div>
-            <div class="lg-card">
-              <h4>Welcome back.</h4><p class="lg-p">Sign in to your workspace.</p>
-              <label>Email</label><div class="lg-in"><span class="ph">you@example.com</span></div>
-              <label>Password</label><div class="lg-in focus"><span class="pw">••••••••••••</span><i class="caret"></i></div>
-              <div class="lg-btn">Sign in</div>
-              <p class="lg-note">Private access only. No public registration.</p>
-            </div>
-            <p class="lg-legal">Privacy policy · Terms of service</p>
+        <div class="pg">
+          <div class="intro">
+            <div><span class="eyebrow">Shops · 5 stores</span><h4 class="ttl">Shops</h4></div>
+            <div class="intro-r"><p class="desc">What the shops sell, what it costs to run them, and what is left for the partners.</p>
+              <div class="seg"><span class="on">October</span><span>Quarter</span><span>Year</span><span>All stores ▾</span><span class="demo">Demo data</span></div></div>
           </div>
-          <aside class="lg-side">
-            <h5>System</h5>
-            <div class="lg-st"><i class="lamp ok"></i><span>Daily sync</span><b>06:00 · OK</b></div>
-            <div class="lg-st"><i class="lamp ok"></i><span>Order emails</span><b>Read-only</b></div>
-            <div class="lg-st"><i class="lamp ok"></i><span>Print provider</span><b>Connected</b></div>
-            <div class="lg-st"><i class="lamp warn pulse"></i><span>Fee statements</span><b>3 of 5 loaded</b></div>
-            <div class="lg-st"><i class="lamp ok"></i><span>Row-level security</span><b>On</b></div>
-            <div class="lg-st"><i class="lamp ok"></i><span>Audit log</span><b>Recording</b></div>
-            <div class="lg-spark"><span>Sync runs, last 14 days</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          </aside>
+          <div class="tabs"><span class="on">Overview</span><span>Profit &amp; loss</span><span>Stores</span><span>Products</span><span>Orders</span><span>Costs</span><span>Partners</span><span>Data</span></div>
+          <div class="tiles">
+            <article class="tile lead"><div class="lb">Revenue<u>ⓘ</u></div><div class="val" data-n="4821040" data-as="money">$48,210.40</div><div class="dl"><b class="up">▲ 8.2%</b> vs September</div></article>
+            <article class="tile lead"><div class="lb">Operating profit<u>ⓘ</u></div><div class="val" data-n="1742234" data-as="money">$17,422.34</div><div class="dl"><b class="up">▲ 9.5%</b> vs September</div></article>
+            <article class="tile"><div class="lb">Profit margin<u>ⓘ</u></div><div class="val" data-n="361" data-as="share">36.1%</div><div class="dl">Based on: revenue after tax</div></article>
+            <article class="tile"><div class="lb">Recorded orders<u>ⓘ</u></div><div class="val" data-n="1604" data-as="count">1,604</div><div class="dl">$30.06 average order</div></article>
+          </div>
+          <div class="ov">
+            <article class="card">
+              <div class="ch"><div><h5 class="ct"><i>01</i>Revenue and profit, month by month</h5><p class="cs">All stores · selected month highlighted · hatching marks settling months</p></div><span class="leg2"><i></i>Revenue<i class="gr"></i>Operating profit</span></div>
+              <div class="rd" data-read><b>Oct 2026</b><span>Revenue<em>$48,210.40</em></span><span>Operating profit<em>$17,422.34</em></span><span>Margin<em>36.1%</em></span><span class="st warn">Settling</span></div>
+              <svg class="mc" viewBox="0 0 830 342" data-left="<%= left %>" data-step="<%= step %>" data-floor="<%= floor %>" data-top="<%= top %>" aria-hidden="true">
+                <defs>
+                  <linearGradient id="al-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BA2F5"/><stop offset="1" stop-color="#2A63AC"/></linearGradient>
+                  <linearGradient id="al-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EE0A0" stop-opacity=".42"/><stop offset="1" stop-color="#199E70" stop-opacity=".04"/></linearGradient>
+                  <pattern id="al-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#fff" stroke-opacity=".42" stroke-width="3.6"/></pattern>
+                </defs>
+                <rect class="band" data-band x="<%= left %>" y="<%= top %>" width="<%= step %>" height="<%= floor - top %>" style="--x:<%= step * 11 %>px"/>
+                <% (0..5).each do |i| cents = i * 10_000_00 %><path class="gl" d="M<%= left %> <%= y[cents] %>H<%= (left + (step * 12)).round %>"/><text x="<%= left - 10 %>" y="<%= y[cents] + 4 %>" text-anchor="end">$<%= i * 10 %><%= "K" if i > 0 %></text><% end %>
+                <% months.each_with_index do |(label, revenue, profit), i| %>
+                <g class="mo<%= " is" if i == 11 %>" style="--i:<%= i %>" data-l="<%= label.split.first %> <%= i < 2 ? 2025 : 2026 %>" data-r="<%= revenue %>" data-p="<%= profit %>"><rect x="<%= (x[i] - 19).round(1) %>" y="<%= y[revenue] %>" width="38" height="<%= (floor - y[revenue]).round(1) %>" rx="3"/><% if i == 11 %><rect class="hx" x="<%= (x[i] - 19).round(1) %>" y="<%= y[revenue] %>" width="38" height="<%= (floor - y[revenue]).round(1) %>" rx="3"/><% end %><text x="<%= x[i] %>" y="<%= floor + 22 %>" text-anchor="middle"><%= label %></text></g>
+                <% end %>
+                <path class="ar" d="M<%= x[0] %> <%= floor %>L<%= points.join("L") %>L<%= x[11] %> <%= floor %>Z"/>
+                <path class="li" pathLength="1" d="M<%= points.join("L") %>"/>
+                <path class="pt" d="<%= points.map { |point| "M#{point}h0" }.join %>"/>
+                <g class="at" data-at style="--x:<%= x[11] %>px;--y:<%= y[17_422_34] %>px"><circle class="ring" r="13"/><circle r="6.5"/></g>
+              </svg>
+            </article>
+            <div class="ovr">
+              <article class="card">
+                <div class="ch"><div><h5 class="ct"><i>02</i>Where each dollar goes</h5><p class="cs">Share of October revenue</p></div></div>
+                <div class="dol">
+                  <% [ [ "Production", 41.2, "#3987e5" ], [ "Marketplace fees", 13.3, "#d95926" ], [ "Advertising", 6.1, "#c98500" ], [ "Refunds", 2.3, "#d55181" ], [ "Software and other", 0.9, "#80858e" ], [ "Operating profit", 36.1, "#199e70" ] ].each_with_index do |(name, share, colour), i| %><p<%= %( class="tot").html_safe if i == 5 %>><span><%= name %></span><s><b style="width:<%= (share / 0.412).round(1) %>%;background:<%= colour %>;--i:<%= i %>"></b></s><em><%= share %>%</em></p><% end %>
+                </div>
+              </article>
+              <article class="card">
+                <div class="ch"><div><h5 class="ct"><i>03</i>One average order</h5><p class="cs">1,604 orders · whole cents</p></div></div>
+                <div class="avg">
+                  <% [ [ "The buyer pays", "$30.06" ], [ "Printing and shipping", "−$12.40" ], [ "Marketplace fees", "−$4.00" ], [ "Ads, refunds, software", "−$2.80" ], [ "Left for the partners", "$10.86" ] ].each_with_index do |(name, value), i| %><p<%= %( class="tot").html_safe if i == 4 %>><span><%= name %></span><em><%= value %></em></p><% end %>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- 2 · COMPANY -->
       <div class="scene s-company" data-title="Company" data-cap="The Company page rolls every business into one screen. <b>Where the money went</b> splits settled profit into taken home, reinvested and still held, then enlarges the reinvested slice into a second bar on its own scale.">
         <div class="tb">
-          <span class="wm">alias</span>
+          <span class="wm"><span class="wm-a">A</span>lias</span>
           <nav class="tn"><span class="on" style="--c:#3dd8f0;--from:6em"><i></i>Company</span><span style="--c:#ff8a3d"><i></i>Shops</span><span style="--c:#b794ff"><i></i>Engine</span></nav>
           <div class="tb-r"><span class="th"><i class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></span><span class="ck"><b data-clock>14<u>:</u>32</b><small>Local</small></span><span class="av">PA</span></div>
         </div>
@@ -75,15 +106,15 @@
             <article class="tile" style="--d:.1s"><div class="lb">Revenue<u>ⓘ</u></div><div class="val">$412,860.25</div><div class="dl">All time · 5 shops</div></article>
             <article class="tile" style="--d:.17s"><div class="lb">Operating profit<u>ⓘ</u></div><div class="val">$148,204.60</div><div class="dl"><b class="up">▲ 9.5%</b> October vs September</div></article>
             <article class="tile" style="--d:.24s"><div class="lb">Profit margin<u>ⓘ</u></div><div class="val">35.9%</div><div class="dl">Based on: revenue after tax</div></article>
-            <article class="tile" style="--d:.31s"><div class="lb">Each partner took home<u>ⓘ</u></div><div class="val">$48,200.00</div><div class="dl">of $70,650.00 earned · 1/2 each</div></article>
+            <article class="tile" style="--d:.31s"><div class="lb">Each partner took home<u>ⓘ</u></div><div class="val">$42,941.13</div><div class="dl">of $65,391.13 earned · 1/2 each</div></article>
           </div>
           <article class="card flowcard" style="--d:.38s">
             <div class="ch"><div><h5 class="ct"><i>01</i>Where the money went</h5><p class="cs">All time · cash · both partners together</p></div><span class="chip">2 scales</span></div>
             <div class="flow">
-              <div class="fh"><span>Shop profit, settled months</span><strong>$141,300.00</strong></div>
-              <div class="fb"><i style="width:68.2%;background:#3987e5"></i><i style="width:22.3%;background:#d95926"></i><i style="width:9.5%;background:#199e70"></i></div>
-              <ul class="fl"><li><i style="background:#3987e5"></i><span>Taken home</span><b>$96,400.00</b><em>68.2%</em></li><li><i style="background:#d95926"></i><span>Reinvested in venture two</span><b>$31,500.00</b><em>22.3%</em></li><li><i style="background:#199e70"></i><span>Still in the marketplace</span><b>$13,400.00</b><em>9.5%</em></li></ul>
-              <div class="fz"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><polygon points="68.2,0 90.5,0 100,24 0,24"/><line x1="68.2" y1="0" x2="0" y2="24"/><line x1="90.5" y1="0" x2="100" y2="24"/></svg><span>Reinvested in venture two, enlarged</span></div>
+              <div class="fh"><span>Shop profit, settled months</span><strong>$130,782.26</strong></div>
+              <div class="fb"><i style="width:65.7%;background:#3987e5"></i><i style="width:24.1%;background:#d95926"></i><i style="width:10.2%;background:#199e70"></i></div>
+              <ul class="fl"><li><i style="background:#3987e5"></i><span>Taken home</span><b>$85,882.26</b><em>65.7%</em></li><li><i style="background:#d95926"></i><span>Reinvested in venture two</span><b>$31,500.00</b><em>24.1%</em></li><li><i style="background:#199e70"></i><span>Still in the marketplace</span><b>$13,400.00</b><em>10.2%</em></li></ul>
+              <div class="fz"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><polygon points="65.7,0 89.8,0 100,24 0,24"/><line x1="65.7" y1="0" x2="0" y2="24"/><line x1="89.8" y1="0" x2="100" y2="24"/></svg><span>Reinvested in venture two, enlarged</span></div>
               <div class="fh"><span>Venture two money in: $31,500.00 from shop payouts, $4,000.00 personal</span><strong>$35,500.00</strong></div>
               <div class="fb fb2"><i style="width:51.4%;background:#c98500"></i><i style="width:17.2%;background:#d55181"></i><i style="width:15.2%;background:#9085e9"></i><i style="width:16.2%;background:#80858e"></i></div>
               <ul class="fl fl4"><li><i style="background:#c98500"></i><span>Launch spending</span><b>$18,250.00</b><em>51.4%</em></li><li><i style="background:#d55181"></i><span>Running expenses</span><b>$6,120.00</b><em>17.2%</em></li><li><i style="background:#9085e9"></i><span>Supplier advances</span><b>$5,400.00</b><em>15.2%</em></li><li><i style="background:#80858e"></i><span>Not yet spent</span><b>$5,730.00</b><em>16.1%</em></li></ul>
@@ -116,7 +147,7 @@
       <!-- 3 · SHOPS P&L -->
       <div class="scene s-shops" data-title="Profit and loss" data-cap="The profit bridge walks from revenue down to operating profit, one cost at a time. Click any number and it states <b>what it is, its formula, its source and how much of the data it covers</b>, so a partial month is never mistaken for a final one.">
         <div class="tb">
-          <span class="wm">alias</span>
+          <span class="wm"><span class="wm-a">A</span>lias</span>
           <nav class="tn"><span style="--c:#3dd8f0"><i></i>Company</span><span class="on" style="--c:#ff8a3d;--from:-6.4em"><i></i>Shops</span><span style="--c:#b794ff"><i></i>Engine</span></nav>
           <div class="tb-r"><span class="th"><i class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></span><span class="ck"><b data-clock>14<u>:</u>32</b><small>Local</small></span><span class="av">PA</span></div>
         </div>
@@ -165,7 +196,7 @@
       <!-- 4 · ENGINE -->
       <div class="scene s-engine" data-title="Engine" data-cap="Engine is the operations side. Four rings show each quarterly objective against <b>today's pace</b>, the scorecard grades every weekly number against its target, and the board shows who owns each job.">
         <div class="tb">
-          <span class="wm">alias</span>
+          <span class="wm"><span class="wm-a">A</span>lias</span>
           <nav class="tn"><span style="--c:#3dd8f0"><i></i>Company</span><span style="--c:#ff8a3d"><i></i>Shops</span><span class="on" style="--c:#b794ff;--from:-5.2em"><i></i>Engine</span></nav>
           <div class="tb-r"><span class="th"><i class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></span><span class="ck"><b data-clock>14<u>:</u>32</b><small>Local</small></span><span class="av">PA</span></div>
         </div>
@@ -238,7 +269,7 @@
       <!-- 5 · INGEST -->
       <div class="scene s-data" data-title="How a sale gets in" data-cap="No marketplace API is involved. An order email is read, <b>checked against itself</b>, turned into whole cents, matched to its production cost and fee lines, and written to the ledger. What could not be matched is reported as coverage.">
         <div class="tb">
-          <span class="wm">alias</span>
+          <span class="wm"><span class="wm-a">A</span>lias</span>
           <nav class="tn"><span style="--c:#3dd8f0"><i></i>Company</span><span class="on" style="--c:#ff8a3d"><i></i>Shops</span><span style="--c:#b794ff"><i></i>Engine</span></nav>
           <div class="tb-r"><span class="th"><i class="on"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i></span><span class="ck"><b data-clock>14<u>:</u>32</b><small>Local</small></span><span class="av">PA</span></div>
         </div>
@@ -322,7 +353,7 @@
   <div class="block-title"><h3>Specimens</h3><span class="label">Live components. Touch them.</span></div>
   <div class="specimens">
 
-    <article class="spec" style="--span:7"><div class="spec-live sx1" data-th="dark"><span class="spec-hint">Move pointer · switch theme</span>
+    <article class="spec" style="--span:7"><div data-nosnippet class="spec-live sx1" data-th="dark"><span class="spec-hint">Move pointer · switch theme</span>
       <div class="sx-head"><span class="eyebrow">Company</span><span class="demo">Demo data</span></div>
       <div class="thsw" role="group" aria-label="Theme">
         <button type="button" data-set="dark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</button>
@@ -345,7 +376,7 @@
     </div>
       <div class="spec-note"><h4>Spotlight panels and the theme switch</h4><p>A radial gradient masked to each panel's one-pixel border follows the pointer, with a faint wash inside. Panels number themselves with a CSS counter. The switch repaints every specimen in this room in Dark, Light or Funky; the app keeps the choice in a cookie so the server renders the right theme on first paint.</p></div></article>
 
-    <article class="spec" style="--span:5"><div class="spec-live sx2" data-th="dark"><span class="spec-hint">Hover an arc · click to replay</span>
+    <article class="spec" style="--span:5"><div data-nosnippet class="spec-live sx2" data-th="dark"><span class="spec-hint">Hover an arc · click to replay</span>
       <div class="sx-head"><span class="eyebrow">Engine · Q4 objectives</span></div>
       <div class="rg">
         <svg viewBox="0 0 320 320" role="img" aria-label="Progress rings, one per objective">
@@ -368,19 +399,19 @@
     </div>
       <div class="spec-note"><h4>Objective rings</h4><p>Each ring is one quarterly objective, and a full ring means exactly on pace for today, so a goal at 48% reads as behind even early in the quarter. The white dot marks how far through the quarter we are.</p></div></article>
 
-    <article class="spec" style="--span:5"><div class="spec-live sx3" data-th="dark"><span class="spec-hint">Click a number</span>
+    <article class="spec" style="--span:5"><div data-nosnippet class="spec-live sx3" data-th="dark"><span class="spec-hint">Click a number</span>
       <div class="sx-head"><span class="eyebrow">Shops · Profit &amp; loss · October</span></div>
       <div class="pl" data-pl></div>
       <div class="ex" data-ex aria-live="polite"></div>
     </div>
       <div class="spec-note"><h4>Numbers that explain themselves</h4><p>Every metric in the app is an object carrying what it is, its formula, its source and its coverage. The same object draws the value and this explanation, so the two cannot disagree. Partial values say what is missing.</p></div></article>
 
-    <article class="spec" style="--span:7"><div class="spec-live sx4" data-th="dark"><span class="spec-hint">Click a segment</span>
+    <article class="spec" style="--span:7"><div data-nosnippet class="spec-live sx4" data-th="dark"><span class="spec-hint">Click a segment</span>
       <div class="sx-head"><span class="eyebrow">Company · Where the money went</span></div>
       <div class="mf" data-mf>
-        <div class="fh"><span>Shop profit, settled months</span><strong>$141,300.00</strong></div>
+        <div class="fh"><span>Shop profit, settled months</span><strong>$130,782.26</strong></div>
         <div class="fb" data-top></div>
-        <div class="fz"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><polygon points="68.2,0 90.5,0 100,24 0,24"/><line data-l1 x1="68.2" y1="0" x2="0" y2="24"/><line data-l2 x1="90.5" y1="0" x2="100" y2="24"/></svg><span data-zl>Reinvested, enlarged</span></div>
+        <div class="fz"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><polygon points="65.7,0 89.8,0 100,24 0,24"/><line data-l1 x1="65.7" y1="0" x2="0" y2="24"/><line data-l2 x1="89.8" y1="0" x2="100" y2="24"/></svg><span data-zl>Reinvested, enlarged</span></div>
         <div class="fh"><span data-bt></span><strong data-bv></strong></div>
         <div class="fb" data-bot></div>
         <ul class="fl" data-leg></ul>
@@ -410,6 +441,6 @@
     </div>
   </div>
 
-  <div class="room-foot"><span>Sole engineer and designer · 2026</span><span>Private · login only</span></div>
+  <div class="room-foot"><span>Sole engineer and designer · 2026</span><span>Private · built for two partners</span></div>
  </div>
 </section>

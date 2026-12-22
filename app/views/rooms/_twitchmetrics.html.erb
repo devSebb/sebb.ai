@@ -1,7 +1,8 @@
 <section class="room" id="twitchmetrics">
  <div class="wrap">
   <header class="room-head">
-    <div><span class="kicker">Nº <%= "%03d" % @position %> · Forward Deployed Engineer</span><h2 class="room-name">TwitchMetrics</h2></div>
+    <div><span class="kicker">Nº <%= "%03d" % @position %> · Forward Deployed Engineer</span><h1 class="room-name">TwitchMetrics</h1>
+      <a class="room-visit" href="https://twitchmetrics.net" target="_blank" rel="noopener">twitchmetrics.net before the rebuild ↗</a></div>
     <div>
       <p class="standfirst">Creators pitch brands with screenshots and scattered stats from six different apps. TwitchMetrics gives each creator one verified, auto-updating media kit link, and gives the agencies behind them a roster dashboard. Profiles are pre-filled from public data, then claimed by signing in with each platform.</p>
       <dl class="facts">
@@ -9,13 +10,13 @@
         <div><dt>Platforms</dt><dd>Twitch, YouTube, Instagram, TikTok, X, Kick</dd></div>
         <div><dt>Users</dt><dd>Creators, talent agencies, brands</dd></div>
         <div><dt>Price</dt><dd>Free media kit, paid reports</dd></div>
-        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Status</dt><dd>Built, not launched yet</dd></div>
       </dl>
       <div class="chips"><span>Next.js 15</span><span>React 19</span><span>TypeScript</span><span>Turborepo + pnpm</span><span>Tailwind 3</span><span>Prisma + Postgres</span><span>Auth.js</span><span>tRPC v11</span><span>React Query</span><span>Upstash Redis</span><span>Inngest</span><span>GitHub Actions workers</span><span>Stripe</span><span>ECharts 6</span><span>react-pdf</span></div>
     </div>
   </header>
 
-  <div class="film" data-film>
+  <div class="film" data-film data-nosnippet role="group" aria-label="Demonstration of <%= @project[:name] %>, with sample figures">
     <div class="stage">
 
       <!-- 1 · landing -->
@@ -23,7 +24,7 @@
         <div class="hd" data-active="0"></div>
         <div class="hero">
           <div class="bgl"></div>
-          <h1>The media kit for creators<br><span>and the agencies behind them.</span></h1>
+          <p class="tm-h">The media kit for creators<br><span>and the agencies behind them.</span></p>
           <p class="sub">One link. Send it anywhere.</p>
           <p class="lede">Your stats deserve more than scattered analytics and static screenshots. Get a verified, professional and always-updating presence, whether you are building your own creator profile or managing a full agency roster. <b>For Free.</b></p>
           <div class="cta"><span class="btn red">Create Your Free Media Kit</span><span class="btn ghost">See how it works</span></div>
@@ -227,7 +228,7 @@
   <div class="block-title"><h3>Specimens</h3><span class="label">Live components. Touch them.</span></div>
   <div class="specimens">
     <article class="spec" style="--span:7">
-      <div class="spec-live x-fg"><span class="spec-hint">Hover · click pills</span>
+      <div data-nosnippet class="spec-live x-fg"><span class="spec-hint">Hover · click pills</span>
         <div class="x-head">
           <b class="x-title"><i data-ic="trend"></i>Follower Growth</b>
           <div class="x-pills" data-fg-period><button type="button" class="on" data-p="30">30D</button><button type="button" data-p="90">3M</button><button type="button" data-p="180">6M</button><button type="button" data-p="365">1Y</button></div>
@@ -242,7 +243,7 @@
     </article>
 
     <article class="spec" style="--span:5">
-      <div class="spec-live x-sr"><span class="spec-hint">Click a period</span>
+      <div data-nosnippet class="spec-live x-sr"><span class="spec-hint">Click a period</span>
         <div class="x-head">
           <b class="x-title"><i data-ic="chart"></i>Stats Row</b>
         </div>
@@ -254,7 +255,7 @@
     </article>
 
     <article class="spec" style="--span:5">
-      <div class="spec-live x-cc"><span class="spec-hint">Filter · scroll</span>
+      <div data-nosnippet class="spec-live x-cc"><span class="spec-hint">Filter · scroll</span>
         <div class="x-head">
           <b class="x-title"><i data-ic="users"></i>Trending creators</b>
           <div class="x-nav"><button type="button" data-cc-prev aria-label="Previous creators">‹</button><button type="button" data-cc-next aria-label="Next creators">›</button></div>
@@ -268,7 +269,7 @@
     </article>
 
     <article class="spec" style="--span:7">
-      <div class="spec-live x-rb"><span class="spec-hint">Click a lane to send a burst</span>
+      <div data-nosnippet class="spec-live x-rb"><span class="spec-hint">Click a lane to send a burst</span>
         <div class="x-head">
           <b class="x-title"><i data-ic="gauge"></i>Twitch rate budget</b>
           <span class="x-reset">resets in <b data-rb-reset>60s</b></span>
@@ -296,6 +297,6 @@
     </div>
   </div>
 
-  <div class="room-foot"><span>Forward Deployed Engineer · 2026</span><a href="https://twitchmetrics.net" target="_blank" rel="noopener">twitchmetrics.net ↗</a></div>
+  <div class="room-foot"><span>Forward Deployed Engineer · 2026</span><a href="https://twitchmetrics.net" target="_blank" rel="noopener">twitchmetrics.net before the rebuild ↗</a></div>
  </div>
 </section>

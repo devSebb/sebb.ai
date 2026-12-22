@@ -1,0 +1,73 @@
+<%# The page for someone who wants to hire me. The words are in config/content/work.yml %>
+<div class="daylight work hire" style="--lamp:#0ED762">
+  <header class="title-wall" data-relief>
+    <h1 class="title-name title-long" data-relief-letters><%= @hire[:title] %></h1>
+  </header>
+
+  <div class="section work-open">
+    <div>
+      <p class="work-lead"><%= @hire[:lead] %></p>
+      <p class="ask-actions">
+        <a class="button button-send" href="<%= root_path %>#contact">Write to me</a>
+        <a class="button" href="<%= @hire[:book] %>" target="_blank" rel="noopener">Book a 30-minute call</a>
+        <a class="button" href="<%= resume_path %>">Resume, one page</a>
+      </p>
+    </div>
+    <dl class="work-facts hire-terms">
+      <% @hire[:terms].each do |label, value| %><div><dt><%= label %></dt><dd><%= value %></dd></div><% end %>
+    </dl>
+  </div>
+
+  <section class="section work-next" id="systems">
+    <h2>Four systems, told in full</h2>
+    <%= render "shared/case_links", cases: @cases %>
+    <p class="hire-more"><a href="<%= field_record_path %>" data-turbo="false">The one-page field record, for whoever signs</a></p>
+  </section>
+
+  <div class="section hire-fit">
+    <% [ [ :yes_title, :yes ], [ :no_title, :no ] ].each do |title, list| %>
+      <section class="fit-<%= list %>">
+        <h2><%= @hire[:fit][title] %></h2>
+        <ul><% @hire[:fit][list].each do |line| %><li><%= line %></li><% end %></ul>
+      </section>
+    <% end %>
+  </div>
+
+  <section class="section hire-steps">
+    <h2>How it runs</h2>
+    <ol>
+      <% @hire[:steps].each do |step| %>
+        <li style="--weeks:<%= step[:weeks] %><%= ";--sure:#{(step[:at_least] / step[:weeks].to_f).round(3)}" if step[:at_least] %>"><i aria-hidden="true"></i><h3><%= step[:name] %></h3><p class="data"><%= step[:length] %></p><p><%= step[:text] %></p></li>
+      <% end %>
+    </ol>
+    <p class="hire-scale">The bars are to scale. Ninety minutes really is that thin.</p>
+  </section>
+
+  <figure class="section model hours" data-figure="hours">
+    <figcaption>
+      <h2>Your day and mine</h2>
+      <p>The sky over Austin and over you, today. The lit part is when both of us are at our desks, counting 9 to 18 on each side.</p>
+    </figcaption>
+    <div class="calls-tools"><label for="place">You are in</label><select id="place" data-place></select></div>
+    <p class="model-read" data-read role="status"></p>
+    <div class="skies" data-skies aria-hidden="true"></div>
+  </figure>
+
+  <section class="section work-story hire-ways">
+    <section class="has-points">
+      <h2>Ways to work together</h2>
+      <div>
+        <% @hire[:ways].each do |title, text| %><div class="point"><h3><%= title %></h3><p><%= text %></p></div><% end %>
+      </div>
+    </section>
+    <section class="has-points">
+      <h2>Questions people ask</h2>
+      <div>
+        <% @hire[:questions].each do |question, answer| %><div class="point"><h3><%= question %></h3><p><%= answer %></p></div><% end %>
+      </div>
+    </section>
+  </section>
+
+  <%= render "shared/ask", title: "Something stuck on manual?" %>
+  <%= render "shared/footer" %>
+</div>

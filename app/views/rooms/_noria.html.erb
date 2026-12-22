@@ -1,7 +1,8 @@
 <section class="room" id="noria">
  <div class="wrap">
   <header class="room-head">
-    <div><span class="kicker">Nº <%= "%03d" % @position %> · Founder and AI engineer</span><h2 class="room-name">Noria</h2></div>
+    <div><span class="kicker">Nº <%= "%03d" % @position %> · Founder and AI engineer</span><h1 class="room-name">Noria</h1>
+      <a class="room-visit" href="https://www.noria-tech.com" target="_blank" rel="noopener">Visit noria-tech.com ↗</a></div>
     <div>
       <p class="standfirst">Noria is the AI engineering studio I founded. It builds custom AI software, agents, integrations and automations for the operations side of large companies: factory floors, finance teams, collections desks, buying desks. This is its website, in English and Spanish, with a working flow for requesting a first call.</p>
       <dl class="facts">
@@ -15,7 +16,7 @@
     </div>
   </header>
 
-  <div class="film" data-film>
+  <div class="film" data-film data-nosnippet role="group" aria-label="Demonstration of <%= @project[:name] %>, with sample figures">
     <div class="stage">
 
       <!-- 1 · HERO -->
@@ -178,14 +179,14 @@ STATUS:TENTATIVE</pre></div>
   <div class="block-title"><h3>Specimens</h3><span class="label">Live components. Touch them.</span></div>
   <div class="specimens">
 
-    <article class="spec" style="--span:7"><div class="spec-live sp-field"><span class="spec-hint">Move the cursor</span>
+    <article class="spec" style="--span:7"><div data-nosnippet class="spec-live sp-field"><span class="spec-hint">Move the cursor</span>
         <canvas aria-hidden="true"></canvas>
         <svg class="ring" viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="400" r="399" stroke="#f2f2f0" stroke-opacity=".14" fill="none"/><circle cx="400" cy="400" r="300" stroke="#f2f2f0" stroke-opacity=".1" fill="none"/><circle cx="400" cy="400" r="200" stroke="#f2f2f0" stroke-opacity=".08" fill="none"/><line x1="400" y1="0" x2="400" y2="800" stroke="#f2f2f0" stroke-opacity=".14" stroke-dasharray="2 6"/><line x1="0" y1="400" x2="800" y2="400" stroke="#f2f2f0" stroke-opacity=".14" stroke-dasharray="2 6"/><circle cx="400" cy="400" r="5" fill="#00e5ff"/><g class="sat a"><circle cx="700" cy="400" r="5" fill="#00e5ff"/></g><g class="sat b"><circle cx="600" cy="400" r="4" fill="#f2f2f0" opacity=".5"/></g></svg>
         <div class="fl-ui"><div class="fl-read"><span>HeroField</span><span><b data-count>0</b> particles</span><span>trail fade 8.5%</span><span>cursor radius <b data-rad>260</b>px</span></div><button type="button" data-reseed>Reseed ↻</button></div>
       </div>
       <div class="spec-note"><h4>The flow field</h4><p>Each particle reads a direction from three layered sine waves that drift over time, gets pulled into orbit near the ring, and swirls around your cursor. Trails come from painting a nearly transparent black rectangle every frame instead of clearing the canvas.</p></div></article>
 
-    <article class="spec" style="--span:5"><div class="spec-live sp-lang" lang="en"><span class="spec-hint">Click EN / ES</span>
+    <article class="spec" style="--span:5"><div data-nosnippet class="spec-live sp-lang" lang="en"><span class="spec-hint">Click EN / ES</span>
         <div class="lg-nav"><div class="wm"><b>[</b><span>NORIA</span><b>]</b></div>
           <div class="lg-tog" role="group" aria-label="Language"><i></i><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div>
         <div class="lg-url"><span>noria-tech.com<b data-url>/en</b></span><button type="button" data-beacon aria-pressed="false"><i></i><span data-beacon-label>Beacon: dark</span></button></div>
@@ -196,7 +197,7 @@ STATUS:TENTATIVE</pre></div>
       </div>
       <div class="spec-note"><h4>Language pill and theme beacon</h4><p>Every route carries its locale in the URL, and the pill slides to the active language while the copy swaps underneath. The beacon button shows the second idea: on the live site the page palette follows whichever section sits at the middle of the screen.</p></div></article>
 
-    <article class="spec" style="--span:5"><div class="spec-live sp-slot"><span class="spec-hint">Pick zone and date</span>
+    <article class="spec" style="--span:5"><div data-nosnippet class="spec-live sp-slot"><span class="spec-hint">Pick zone and date</span>
         <span class="sl-lab">Visitor time zone</span>
         <div class="sl-row" data-tz><button type="button" data-v="America/Guayaquil" aria-pressed="true">Quito</button><button type="button" data-v="America/New_York" aria-pressed="false">New York</button><button type="button" data-v="Europe/Madrid" aria-pressed="false">Madrid</button><button type="button" data-v="Asia/Tokyo" aria-pressed="false">Tokyo</button></div>
         <span class="sl-lab">Host date in Austin <em>US clocks change Mar 14, Spain Mar 28</em></span>
@@ -207,7 +208,7 @@ STATUS:TENTATIVE</pre></div>
       </div>
       <div class="spec-note"><h4>The slot generator</h4><p>This is the real algorithm, running in your browser. Office hours are stored as Austin wall-clock time, converted to exact instants, then shown in the visitor's zone. Switch between March 12 and March 15 with Quito selected and every slot moves an hour.</p></div></article>
 
-    <article class="spec" style="--span:7"><div class="spec-live sp-crew"><span class="spec-hint">Hover · click to reboot</span>
+    <article class="spec" style="--span:7"><div data-nosnippet class="spec-live sp-crew"><span class="spec-hint">Hover · click to reboot</span>
         <div class="crew" data-crew></div>
       </div>
       <div class="spec-note"><h4>Player cards</h4><p>The about page introduces the team as a character-select screen. Each 24×24 portrait is generated from a short spec (hair, gear, accent colour), boots in pixel by pixel from the top down, blinks, and glitches under the cursor. These three are invented stand-ins.</p></div></article>

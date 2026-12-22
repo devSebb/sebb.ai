@@ -1,0 +1,14 @@
+<%# A rubber stamp for a finished system: the mark, with the old logo's circuit growing out of it, and what was done around the edge %>
+<% upper, lower = Portfolio::Mark.halves %>
+<% traces = [ [ "M48 26V7", 48, 5 ], [ "M41 26V17l-6-6V9", 35, 7 ], [ "M55 26V19l6-6v-3", 61, 8 ], [ "M34 26V22L23 11", 21.6, 9.6 ], [ "M62 26V23l9-9", 72.4, 12.6 ] ] %>
+<svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="Stamp: <%= text %>">
+  <defs><path id="stamp-ring" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1 -164 0"/></defs>
+  <g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="97" stroke-width="2.5"/><circle cx="100" cy="100" r="70" stroke-width="1"/></g>
+  <text class="stamp-text"><textPath href="#stamp-ring" textLength="505" lengthAdjust="spacing"><%= "#{text} · " %></textPath></text>
+  <g transform="translate(46 46) scale(1.125)">
+    <% 4.times do |side| %>
+      <g transform="rotate(<%= side * 90 %> 48 48)" fill="none" stroke="currentColor" stroke-width="1.4"><% traces.each do |line, x, y| %><path d="<%= line %>"/><circle cx="<%= x %>" cy="<%= y %>" r="2"/><% end %></g>
+    <% end %>
+    <g transform="translate(26.4 27.4) scale(1.3)"><path d="<%= upper %>" fill="currentColor"/><path d="<%= lower %>" fill="var(--lamp)"/></g>
+  </g>
+</svg>

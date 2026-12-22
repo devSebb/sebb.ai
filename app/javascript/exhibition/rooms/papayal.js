@@ -71,7 +71,7 @@
     function render(){
       var h = '', s = st.step;
       if (s === 0){
-        h = '<div class="pp-hc"><div class="pp-hc-top"><span class="pp-mark pp-hc-logo">' + icon('pill') + '</span><i class="pp-egg pp-hc-ring"></i></div><span class="pp-hc-wave">' + icon('wave', 2.6) + '</span>' +
+        h = '<div class="pp-hc"><div class="pp-hc-top"><span class="pp-mark pp-hc-logo">' + icon('pill') + '</span><i class="pp-logo pp-hc-ring"></i></div><span class="pp-hc-wave">' + icon('wave', 2.6) + '</span>' +
             '<div class="pp-hc-bot"><span class="pp-hc-num">1234 5678 9009 8765</span><span class="pp-hc-meta"><span class="pp-hc-cap">TARJETA DE REGALO</span><span class="pp-hc-valid"><em>VÁLIDA HASTA</em><b>08/28</b></span></span></div></div>' +
             '<b class="pp-sect">Elige el monto</b><div class="pp-chips">' + [5, 10, 25, 50].map(function(a){ return '<button type="button" class="pp-chip' + (a === st.amt ? ' on' : '') + '" data-amt="' + a + '" aria-pressed="' + (a === st.amt) + '">$' + a + '</button>'; }).join('') + '</div>' +
             kv('Cargo de servicio', money(fee())) + kv('Total', money(total()), 'tot');

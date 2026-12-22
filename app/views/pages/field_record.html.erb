@@ -18,16 +18,16 @@
   cases = [
     { sector: "Manufacturing", status: "In production", title: "The factory floor schedule",
       text: "A plastics factory sequenced production by hand across machines, shifts and deadlines. I built the system that turns its orders and machine capacity into the floor schedule, reading the plant's own ERP and MES data. It took over work a four-person coordination team did manually.",
-      spec: [["Shipped in", "8 weeks"], ["Replaced", "4-person manual process"], ["Runs on", "ERP + MES data"]],
-      links: [["See the demo →", "https://showcase.noria-tech.com/en/plant"]] },
+      spec: [["Shipped in", "8 weeks"], ["Took over", "4-person manual process"], ["Runs on", "ERP + MES data"]],
+      links: [["How it works →", work_path("factory-production-scheduling")], ["See the demo →", "https://showcase.noria-tech.com/en/plant"]] },
     { sector: "Financial services", status: "In production", title: "The collections voice agent",
-      text: "A collections team could only chase as many accounts as it could dial. I built an AI voice agent for accounts receivable that places the calls, logs and summarizes every one, and hands the line to a person the moment a call goes off script.",
-      spec: [["Volume", "Thousands of calls"], ["Safeguard", "Human handoff"], ["Record", "Every call logged"]],
-      links: [] },
+      text: "A collections team could only chase as many accounts as it could dial. I built an AI voice agent for accounts receivable that places the calls, logs and summarizes every one, and hands over to a person.",
+      spec: [["Volume", "Thousands of calls"], ["Safeguard", "A person takes over"], ["Record", "Every call logged"]],
+      links: [["How it works →", work_path("collections-voice-agent")]] },
     { sector: "Public company, finance", status: "Delivered", title: "Finance answers in plain English",
-      text: "Finance reconciled revenue across two systems by hand. I built a two-way HubSpot and NetSuite sync that keeps CRM and ERP revenue records aligned, then put an AI interface on top so the team asks questions in plain English instead of writing SQL.",
-      spec: [["Shipped in", "6 weeks"], ["Sync", "Two-way, CRM to ERP"], ["Interface", "No SQL needed"]],
-      links: [] },
+      text: "Finance reconciled revenue across two systems by hand. I built a sync that keeps NetSuite and HubSpot revenue records aligned, then put an AI interface on top so the team asks questions in plain English instead of writing SQL.",
+      spec: [["Shipped in", "6 weeks"], ["Sync", "NetSuite and HubSpot"], ["Interface", "No SQL needed"]],
+      links: [["How it works →", work_path("netsuite-hubspot-sync")]] },
     { sector: "Manufacturing, procurement", status: "Discovery + prototype", title: "The purchasing assistant",
       text: "Led technical discovery for an AI purchasing and approval assistant on a manufacturer's legacy ERP. Analyzed the data, prototyped the core screens and scoped a phased rollout: read-only sync first, then write-back approvals, then rule-based auto-approval with risk scores.",
       spec: [["ERP data read", "7.3M rows"], ["Prototyped", "6 core screens"], ["Rollout plan", "26 weeks, 3 phases"]],
@@ -69,7 +69,7 @@
   ]
 
   shipped = [
-    ["twitchmetrics.net", "Lead engineer on the rebuild, from a Twitch-only site into one platform for Twitch, YouTube, TikTok, X and Kick. The pipeline I built keeps 32,000+ channels current. Launching December 2026.", "https://twitchmetrics.net", "twitchmetrics"],
+    ["twitchmetrics.net", "Lead engineer on the rebuild, from a Twitch-only site into one platform for Twitch, YouTube, TikTok, X and Kick. The pipeline I built keeps 32,000+ channels current. Not launched yet.", "https://twitchmetrics.net", "twitchmetrics"],
     ["hatchet.gg", "Redesign and rebuild, with 2,935 legacy URLs audited.", "https://hatchet.gg", "hatchet"],
     ["Papayal", "A gift-card app for people in the US supporting family in Ecuador. Solo build, live on the App Store and Google Play, with Stripe checkout and SMS/WhatsApp alerts.", "https://papayal.app", "papayal"]
   ]
@@ -79,6 +79,7 @@
     ["Phone", "(504) 635-9264", "tel:+15046359264"],
     ["LinkedIn", "linkedin.com/in/sebastian-burke", "https://www.linkedin.com/in/sebastian-burke/"],
     ["Portfolio", "sebb.ai", root_path],
+    ["Hire", "sebb.ai/hire", hire_path],
     ["Resume", "sebb.ai/resume", resume_path],
     ["Studio", "noria-tech.com", "https://www.noria-tech.com"],
     ["GitHub", "github.com/devSebb", "https://github.com/devSebb"]
@@ -223,7 +224,8 @@
       <div class="agent-notes">
         <div class="agent-copy">
           <p>I own six online stores with $600K+ in combined revenue, so I automate my own operation first. An always-on browser and vision agent prepares print-on-demand orders for three Etsy stores twice a day: it reads the fulfilment platform, matches products to orders from their images and descriptions, and leaves each order for a human to release.</p>
-          <p>The same discipline goes into every client build.</p>
+          <p>It runs on Hermes Agent. The same discipline goes into every client build.</p>
+          <p class="links"><%= go.call("How it works, with the rules as switches →", work_path("order-preparation-agent")) %></p>
         </div>
         <dl class="rules">
           <% rules.each do |term, text| %>
@@ -260,7 +262,7 @@
           <p class="label mute">Goal Diggers, a browser game about bad incentives</p>
           <h3 class="h3">You set the rewards. Eight robots do the rest.</h3>
           <blockquote>“You don't control the robots. You control what they get rewarded for.”</blockquote>
-          <p>You set six levers of rewards and fines before a delivery shift. Eight robots then pick their own parcels and routes to maximize their credits, and you find out at 17:00 whether the company made money or the robots gamed you. It is the real problem of deploying agents, and of running any operation, made playable in three minutes.</p>
+          <p>You set six levers of rewards and fines before a delivery shift. Eight robots then pick their own parcels and routes to maximize their credits, and you find out at 17:00 whether the company made money or the robots gamed you. I built it with a team of OpenCode agents. It is the real problem of deploying agents, and of running any operation, made playable in three minutes.</p>
           <div class="levers" data-levers>
             <p class="label mute">One real shift</p>
             <ul class="lever-grid">
@@ -350,7 +352,7 @@
           <div>
             <h3 class="label list-head">What I work in</h3>
             <ul class="facts">
-              <li><strong>AI:</strong> Claude and OpenAI APIs, agents and tool calling, voice agents (Retell), browser and vision agents, RAG, guardrails, Claude Code.</li>
+              <li><strong>AI:</strong> Claude and OpenAI APIs, agents and tool calling, voice agents (Retell), browser and vision agents, RAG, evals, guardrails. I build with OpenCode, Claude Code and Codex, and run Hermes Agent.</li>
               <li><strong>Your systems:</strong> NetSuite, HubSpot, ERP/MES data, Stripe, Twilio, REST APIs and webhooks.</li>
               <li><strong>Code:</strong> TypeScript, Python, SQL, Ruby; Next.js, React Native, Rails, FastAPI, PostgreSQL, Redis.</li>
             </ul>

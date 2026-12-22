@@ -1,0 +1,16 @@
+<%# An address that leads nowhere. The same wall as the big numbers on the home page, lit by all seven rooms after dark %>
+<% rooms = Portfolio::Content.projects %>
+<div class="daylight">
+  <section class="section">
+    <article class="receipt lost" data-relief data-relief-fit data-lights="<%= rooms.map { |room| room[:theme_color] == "#FFFFFF" ? room[:theme_bg] : room[:theme_color] }.join(",") %>">
+      <div class="receipt-words">
+        <h1>There's no room at this address</h1>
+        <p>The link is old, or a letter is off. These seven are open.</p>
+        <p class="lost-ways"><a class="button button-send" href="<%= root_path %>">Go to the start</a> <a class="button" href="<%= hire_path %>">Hire me</a></p>
+      </div>
+      <div class="receipt-more"><p class="lost-rooms"><% rooms.each do |room| %><%= render "shared/room_link", room: room %><% end %></p></div>
+      <p class="receipt-proof"><strong data-relief-letters style="--len:3" aria-hidden="true">404</strong></p>
+    </article>
+  </section>
+  <%= render "shared/footer" %>
+</div>

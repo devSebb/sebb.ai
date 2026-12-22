@@ -4,6 +4,17 @@ identity:
   nickname: "Sebb"
   role_line: "Forward Deployed Engineer · Applied AI Engineer"
   availability: "Available from January 2027"
+  # Who this is, in the words search engines and AI assistants read
+  person:
+    name: "Sebastian Burke"
+    job_title: "Forward Deployed Engineer"
+    city: "Austin, Texas"
+    summary: "devSebb (Sebastian Burke) is a forward deployed engineer and applied AI engineer in Austin, Texas. Work covers design, code and launch, in English and Spanish: AI systems inside real operations, web products and native apps. Founder of Noria, an AI studio. Available from January 2027."
+    award: "1st place worldwide, Supabase Builder Day 2026"
+    schools: ["Tulane University, A.B. Freeman School of Business", "Le Wagon"]
+    knows_about: ["Forward deployed engineering", "AI agents", "Voice agents", "AI evals", "ERP and CRM integration", "Product design", "Full-stack web development", "TypeScript", "Ruby on Rails", "Next.js"]
+  # The last real change to each page, for the sitemap. Rooms carry their own `updated`.
+  updated: { home: "2026-12-22", resume: "2026-12-22", field_record: "2026-12-22" }
   footer_copyright_year: "2026"
   # Footer clock — set both to pin the time to your city, e.g.
   # location_label: "Monterrey, MX" / timezone: "America/Monterrey".
@@ -19,11 +30,19 @@ links:
 
 about:
   hero_description: "A working exhibition · seven rooms · open now"
-  hero_line: "I design, build and ship products end to end."
+  hero_line: "Sebastian Burke, forward deployed engineer in Austin, Texas."
   heading: "Hi, I'm Sebastian."
+  # The drawing of days. Dates come from the résumé below; `row` is the line a bar lies on.
+  learning_since: "2024-04-01"
+  years:
+    - { label: "Le Wagon", from: "2024-04-01", to: "2024-07-31", row: 0, colour: "#FF5A4E" }
+    - { label: "White Tiger", from: "2024-08-01", to: "2025-12-31", row: 1, colour: "#F2F3F5" }
+    - { label: "Six online stores", from: "2024-10-01", row: 2, colour: "#3DD8F0" }
+    - { label: "Hatchet and TwitchMetrics", from: "2025-11-01", row: 3, colour: "#E32C19" }
+    - { label: "Noria", from: "2026-01-01", row: 4, colour: "#00E5FF" }
   paragraphs:
-    - "Most people call me Sebb. I design products, write the code, and stay until real people are using them."
-    - "I studied finance, learned to code in 2024, and haven't stopped since. Two years on, that's a creator-analytics platform tracking 32K+ channels, a gift-card app on both app stores, and Noria, my AI studio, whose systems plan a factory floor and reconcile a public company's revenue. In December 2026, Goal Diggers, a game I built in 90 minutes, won first place worldwide at Supabase Builder Day."
+    - "Sebastian Burke in full, Sebb to most people. I design products, write the code, and stay until real people are using them."
+    - "I studied finance, learned to code in 2024, and haven't stopped since. Two years on, that's a creator-analytics platform tracking 32K+ channels, a gift-card app on both app stores, and Noria, my AI studio, whose systems plan a factory floor and reconcile a public company's revenue. In December 2026 I built a game in 90 minutes with a team of OpenCode agents. Goal Diggers won first place worldwide at Supabase Builder Day."
     - "I do my best work on the messy problems, the ones no template fits. I work in English and Spanish. If you have one of those problems, write to me."
 
 # The three things on offer, each backed by numbers from the rooms.
@@ -32,19 +51,23 @@ practice:
   heading: "Three things I do, with receipts."
   items:
     - title: "Design"
+      lit_by: "all"
       body: "Brand, interface and motion. I design in the browser as much as in Figma, so what you approve is what ships."
       proofs:
         - ["7", "design systems in this exhibition, none shared"]
         - ["1", "person from first sketch to last hover state"]
       rooms: ["click", "hatchet", "noria"]
     - title: "Engineering"
+      lit_by: "twitchmetrics"
       body: "TypeScript and Rails, from the data model up. Pipelines, payments, native apps, and the migrations nobody wants to do."
       proofs:
         - ["32K+", "creators tracked across six platforms"]
-        - ["2,935", "legacy URLs carried through a rebuild"]
+        - ["2,935", "legacy URLs audited for one rebuild"]
       rooms: ["goal-diggers", "twitchmetrics", "papayal", "alias"]
     - title: "AI in production"
-      body: "Agents, voice and retrieval inside real operations, measured against the work they replace."
+      lit_by: "noria"
+      body: "Agents, voice and retrieval inside real operations, measured against the work they take over."
+      systems: true
       proofs:
         - ["8 weeks", "to automate a four-person planning job"]
         - ["1,000s", "of outbound calls run by a voice agent"]
@@ -56,18 +79,14 @@ practice:
 # renders, just without a mark.
 tech_stack:
   - id: "ai"
-    name: "AI & Agents"
+    name: "Agents"
     items:
-      - name: "Claude"
-        logo: "claude"
-      - name: "ChatGPT"
-        logo: "openai"
-      - name: "Gemini"
-        logo: "gemini"
-      - name: "DeepSeek"
-        logo: "deepseek"
-      - name: "Cursor"
-        logo: "cursor"
+      - name: "OpenCode"
+      - name: "Hermes Agent"
+      - name: "Claude Code"
+      - name: "Codex"
+      - name: "Claude and OpenAI APIs"
+      - name: "Retell"
   - id: "languages"
     name: "Languages"
     items:
@@ -167,22 +186,22 @@ tech_stack:
 experience:
   - id: "noria"
     rooms: ["noria"]
-    date_label: "January 2026"
+    date_label: "January 2026 – now"
     title: "Founder & AI Engineer at Noria"
-    summary: "Founded an AI implementation studio (noria-tech.com) that works inside operations teams, from technical discovery to production hand-off. Shipped a scheduling system that replaced a plastics factory's 4-person coordination team, a voice agent that has placed thousands of collections calls, and an interface that answers a public company's finance questions in plain English."
+    summary: "Founded an AI implementation studio (noria-tech.com) that works inside operations teams, from technical discovery to production hand-off. Shipped a scheduling system that took over the work of a plastics factory's 4-person coordination team, a voice agent that has placed thousands of collections calls, and an interface that answers a public company's finance questions in plain English."
   - id: "hatchet"
     rooms: ["twitchmetrics", "hatchet", "click"]
-    date_label: "November 2025"
+    date_label: "November 2025 – now"
     title: "Forward Deployed Engineer (Contract) at Hatchet"
-    summary: "Lead engineer on the end-to-end rebuild of twitchmetrics.net, from a Twitch-only site into one creator-analytics platform for Twitch, YouTube, TikTok, X and Kick, launching December 2026. Built the data pipeline that keeps 32,000+ channels current, automated customer onboarding from Stripe to HubSpot, and redesigned and built hatchet.gg and clickmedia.group."
+    summary: "Lead engineer on the end-to-end rebuild of twitchmetrics.net, from a Twitch-only site into one creator-analytics platform for Twitch, YouTube, TikTok, X and Kick. It hasn't launched yet. Built the data pipeline that keeps 32,000+ channels current, automated customer onboarding from Stripe to HubSpot, and redesigned and built hatchet.gg and clickmedia.group."
   - id: "co-founder"
     rooms: ["alias"]
-    date_label: "October 2024"
+    date_label: "October 2024 – now"
     title: "Founder & Operator — Independent E-Commerce"
     summary: "Built and run six online stores with $600K+ in combined revenue and a 4.9/5 average satisfaction score. An always-on browser and vision agent prepares print-on-demand orders for three Etsy stores twice a day, holds anything it can't verify, and leaves every order for a person to release."
   - id: "white-tiger"
     rooms: []
-    date_label: "August 2024"
+    date_label: "August 2024 – December 2025"
     title: "Software & Product Engineer at White Tiger"
     summary: "Co-developed a React dashboard that turned airport Wi-Fi activity into impression, click-through and conversion KPIs for an Italian advertising network."
 
@@ -205,6 +224,7 @@ projects:
     theme_muted: "#A3A3A0"
     name_font: "font-family:'Fraunces',serif;font-style:italic;font-weight:400"
     year: "2026"
+    updated: "2026-12-21"
     role: "Founder and AI engineer"
     status: "live"
     domain: "noria-tech.com"
@@ -231,6 +251,7 @@ projects:
     theme_muted: "#60605E"
     name_font: "font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.04em"
     year: "2026"
+    updated: "2026-12-22"
     role: "Solo design and build"
     status: "live"
     domain: "goaldiggers.fun"
@@ -246,7 +267,7 @@ projects:
     technologies: ["next.js", "typescript", "react", "three.js", "supabase", "postgres"]
 
   - slug: "alias"
-    name: "alias"
+    name: "Alias"
     tagline: "Private financial command center"
     description: "A private instrument panel that works out true profit and partner payouts from order emails. Shown on invented numbers."
     blurb: "The tool I built to run my own shops. It reads order emails instead of a marketplace API, and every number on screen can explain itself."
@@ -254,8 +275,9 @@ projects:
     theme_bg: "#07080A"
     theme_fg: "#ECEDEF"
     theme_muted: "#A1A5AE"
-    name_font: "font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.03em"
+    name_font: "font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-stretch:90%;letter-spacing:-.025em;color:#EDE7DC"
     year: "2026"
+    updated: "2026-12-21"
     role: "Sole engineer and designer"
     status: "private"
     facts:
@@ -278,8 +300,10 @@ projects:
     theme_bg: "#FDF1E1"
     theme_fg: "#0D2F32"
     theme_muted: "rgba(13,47,50,.74)"
+    room: { bg: "#0D2F32", fg: "#FDF1E1", muted: "rgba(253,241,225,.76)", accent: "#FCA50F" } # its page stands on the brand's dark green, not the cream of its card
     name_font: "font-family:'Raleway',sans-serif;font-weight:900;letter-spacing:-.035em"
     year: "2025"
+    updated: "2026-12-21"
     role: "Founder, full stack and design"
     status: "live"
     domain: "papayal.app"
@@ -296,19 +320,20 @@ projects:
     name: "Hatchet"
     tagline: "Gaming intelligence, rebuilt"
     description: "The rebuilt public site of a gaming intelligence platform: static, edge-served, and safe for a marketing team to edit."
-    blurb: "A marketing site with no server left to break. New visual language, 2,935 legacy URLs carried over, and guardrails that let marketers edit it themselves."
+    blurb: "A marketing site with no server left to break. New visual language, 2,935 legacy URLs audited, and guardrails that let marketers edit it themselves."
     theme_color: "#E23C42"
     theme_bg: "#151F2C"
     theme_fg: "#FFFFFF"
     theme_muted: "#A9B8CC"
     name_font: "font-family:'Golos Text',sans-serif;font-weight:800"
     year: "2026"
+    updated: "2026-12-22"
     role: "Rebuild and redesign lead"
     status: "live"
     domain: "hatchet.gg"
     link: "https://hatchet.gg"
     facts:
-      - ["Migration", "2,935 URLs kept"]
+      - ["Migration", "2,935 URLs audited"]
       - ["Delivery", "Static, edge-served"]
       - ["Stack", "Next.js, Tailwind 4"]
     fonts:
@@ -318,16 +343,18 @@ projects:
   - slug: "twitchmetrics"
     name: "TwitchMetrics"
     tagline: "Creator analytics and media kits"
-    description: "Creator analytics and free media kits across six platforms, with the data pipeline behind 32K+ creator profiles."
+    description: "Creator analytics and free media kits across six platforms, with the data pipeline behind 32K+ creator profiles. Not launched yet."
     blurb: "One verified, always-updating link that replaces the screenshots creators send to brands. I rebuilt the product and the pipeline that feeds it."
     theme_color: "#E32C19"
     theme_bg: "#1E1F22"
     theme_fg: "#F2F3F5"
     theme_muted: "#A9AFB8"
+    room: { bg: "#2B2D31", fg: "#F2F3F5", muted: "#A9AFB8", accent: "#FF5B49" }
     name_font: "font-family:'Nunito',sans-serif;font-weight:900"
     year: "2026"
+    updated: "2026-12-22"
     role: "Forward Deployed Engineer"
-    status: "live"
+    status: "launching"
     domain: "twitchmetrics.net"
     link: "https://twitchmetrics.net"
     facts:
@@ -349,6 +376,7 @@ projects:
     theme_muted: "rgba(255,255,255,.86)"
     name_font: "font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase"
     year: "2026"
+    updated: "2026-12-21"
     role: "Design and build"
     status: "live"
     domain: "clickmedia.group"
@@ -363,62 +391,68 @@ projects:
       - "JetBrains+Mono:wght@400;500"
     technologies: ["next.js", "typescript", "sanity", "gsap", "tailwind"]
 
+# The résumé is one printed page. After changing anything here, run script/resume_pdf to redraw the PDF;
+# it stops if the page no longer fits. `kind` says what sort of work a job is, in the reader's words.
 resume:
-  summary: "Technical founder and forward deployed engineer who works directly with operators to scope ambiguous workflows, then ships production software and AI agents end-to-end into the systems they already run: a factory scheduling system on ERP/MES data, a voice agent with thousands of collections calls, a human-in-the-loop browser and vision agent, and a mobile app built solo. Bilingual English/Spanish."
+  summary: "I work inside operations teams: I find the work that is still done by hand, then ship the software and AI agents that take it over. Finance degree, six online stores of my own, and three client systems delivered in 2026."
   experience:
-    - title: "Founder & AI Engineer at Noria"
-      date_label: "January 2026 – Present"
+    - title: "Founder and AI engineer"
+      company: "Noria"
+      kind: "My studio"
+      link: "https://www.noria-tech.com"
+      domain: "noria-tech.com"
+      date_label: "Jan 2026 – now"
       bullets:
-        - "AI implementation studio (noria-tech.com). Client-facing and embedded with operations teams from technical discovery to production hand-off."
-        - "Manufacturing: built in 8 weeks a production scheduling system that turns a plastics factory's orders, machine capacity, shifts and deadlines into the floor schedule from its ERP/MES data. In production; replaced a 4-person coordination team."
-        - "Collections: built and deployed a production AI voice agent (Retell) for accounts receivable that has placed thousands of outbound calls, logs and summarizes every call, and hands off to a person when a call goes off script."
-        - "Finance: delivered in 6 weeks an AI interface that answers a public company's finance questions in plain English, built on a two-way HubSpot and NetSuite sync that keeps CRM and ERP revenue records aligned."
-        - "Procurement: led technical discovery for an AI purchasing and approval assistant on a manufacturer's legacy ERP. Analyzed 7.3M rows of ERP data, prototyped 6 core screens and scoped a 26-week phased rollout; build now contracted to another Noria engineer."
-    - title: "Forward Deployed Engineer (Contract) at Hatchet, a GameSquare company"
-      date_label: "November 2025 – Present"
+        - { lead: "Factory scheduling, in production.", text: "Built in 8 weeks. Turns a plastics factory's orders, machine capacity, shifts and deadlines into the floor schedule, from its own ERP and MES data. Took over the work of a four-person coordination team." }
+        - { lead: "Collections voice agent, in production.", text: "Has placed thousands of outbound calls (Retell). Every call is logged and summarized, and a person takes over the conversations that need one." }
+        - { lead: "NetSuite and HubSpot sync, delivered in 6 weeks.", text: "Keeps a public company's ERP and CRM revenue records aligned, and answers finance's questions in plain English." }
+        - { lead: "Purchasing assistant, prototype.", text: "Led discovery on a manufacturer's legacy ERP: read 7.3M rows, prototyped 6 core screens, scoped a 26-week rollout." }
+    - title: "Forward deployed engineer"
+      company: "Hatchet, a GameSquare company"
+      kind: "Contract"
+      date_label: "Nov 2025 – now"
       bullets:
-        - "Lead engineer on the end-to-end rebuild of TwitchMetrics (twitchmetrics.net), a creator analytics product, from a Twitch-only site into one platform for Twitch, YouTube, TikTok, X and Kick; launching December 2026."
-        - "Built its data pipeline: ingestion, enrichment, daily snapshots and growth rollups run as Inngest and BullMQ jobs on Redis, keeping 32,000+ channels current."
-        - "Automated customer onboarding: every new Stripe payment creates the HubSpot contact, company and deal."
-        - "Redesigned and built hatchet.gg (audited 2,935 legacy URLs) and clickmedia.group (Next.js, Sanity, GSAP), keeping 504 legacy redirects so the agency site's search traffic survived the move."
-    - title: "Founder & Operator — Independent E-Commerce"
-      date_label: "October 2024 – Present"
+        - "Lead engineer on the rebuild of TwitchMetrics (pre-launch): one creator-analytics platform for Twitch, YouTube, TikTok, X and Kick."
+        - "Built its data pipeline on Inngest, BullMQ and Redis, which keeps 32,000+ channels current, and automated onboarding from Stripe payment to HubSpot deal."
+        - "Redesigned and built hatchet.gg (audited 2,935 old addresses) and clickmedia.group (Next.js, Sanity; carried over 504 redirects)."
+    - title: "Founder and operator"
+      company: "Six online stores"
+      kind: "My own business"
+      date_label: "Oct 2024 – now"
       bullets:
-        - "Built and run six online stores ($600K+ combined revenue) and an internal dashboard for revenue, email and financial data across every store; lead customer success (4.9/5 average satisfaction)."
-        - "Run an always-on browser and vision agent (Hermes Agent) that prepares print-on-demand orders for three Etsy stores twice a day and leaves each for human release. One day: 29 reviewed, 21 prepared, 8 held with a reason."
-        - "Designed its guardrails: it won't touch an order with any line it can't verify. State machine per order, single-writer lock, duplicate protection, no blind retries, regression tests built from past failures."
-    - title: "Software & Product Engineer at White Tiger"
-      date_label: "August 2024 – December 2025"
+        - "$600K+ in combined revenue, 4.9/5 average satisfaction, and one internal app that works out each store's true profit."
+        - "Run an always-on browser and vision agent (Hermes Agent) that prepares print-on-demand orders for three stores twice a day, then waits for a person to release them. One day: 29 reviewed, 21 prepared, 8 held with a reason."
+        - "Designed its guardrails: verify every line or hold the order, one state machine per order, no blind retries, and evals built from every past failure."
+    - title: "Software and product engineer"
+      company: "White Tiger"
+      date_label: "Aug 2024 – Dec 2025"
       bullets:
-        - "Co-developed a React dashboard turning airport Wi-Fi activity into impression, click-through and conversion KPIs."
+        - "Co-developed a React dashboard that turned airport Wi-Fi activity into impression, click-through and conversion figures for an advertising network."
   projects:
-    - title: "Goal Diggers — Solo build"
+    - title: "Goal Diggers"
       domain: "goaldiggers.fun"
       link: "https://goaldiggers.fun"
       award: "1st place worldwide, Supabase Builder Day 2026"
       award_link: "https://x.com/supabase/status/2131464203022073925"
       bullets:
-        - "A browser game about bad incentives. Players set six rewards and fines, then watch eight autonomous robots exploit them in a live 3D town."
-        - "Built from scratch in a 90-minute session. Judged 1st of 51 in Austin, then 1st of 42 in the global final across 14 cities. Daily forecasts and a second world came after."
-        - "Every score is checked by replaying the shift on the server. Next.js, TypeScript, React Three Fiber and Supabase Postgres."
-    - title: "Papayal — Founder & Engineer, solo build"
+        - "A browser game about bad incentives, built in a 90-minute session with my own team of OpenCode agents. First of 51 in Austin, then first of 42 in the global final across 14 cities. Next.js, React Three Fiber, Supabase."
+    - title: "Papayal"
       domain: "papayal.app"
       link: "https://papayal.app"
       bullets:
-        - "Designed, built and launched a gift-card app for people in the US supporting family in Ecuador, from zero to live on the App Store and Google Play, with Stripe checkout, in-store redemption and SMS/WhatsApp alerts."
+        - "A gift-card app for people in the US supporting family in Ecuador. Designed, built and launched alone, live on the App Store and Google Play. React Native, Stripe."
+  skills:
+    - { name: "Agents and AI", text: "Claude and OpenAI APIs, tool calling, RAG, evals, guardrails, voice agents (Retell), browser and vision agents, OpenCode, Hermes Agent, Claude Code, Codex" }
+    - { name: "Your systems", text: "NetSuite, HubSpot, ERP and MES data, Stripe, Twilio, Sanity, REST APIs, webhooks" }
+    - { name: "Code", text: "TypeScript, Python, SQL, Ruby, React, Next.js, React Native (Expo), Node.js, Rails, FastAPI, PostgreSQL, Redis, Supabase, Docker, Figma" }
   education:
-    - title: "Le Wagon — Intensive Full-Stack Development (Ruby on Rails)"
-      date_label: "April 2024 – July 2024"
-      bullets:
-        - "Completed a 9-week intensive software engineering bootcamp."
-        - "Gained proficiency in Ruby, Ruby on Rails, JavaScript ES6, SQL, Git, GitHub, Heroku, HTML, CSS, and Bootstrap."
-        - "Designed, implemented, and deployed a clone of Airbnb and a Rails prototype flight search mobile app."
-    - title: "Tulane University, A.B. Freeman School of Business"
-      date_label: "New Orleans, LA | May 2020"
-      subtitle: "B.S. Finance & Management"
-      details:
-        - "Majors: Finance and Management | Minor: Entrepreneurship"
-        - "Honors: Tulane Founders Scholarship"
+    - title: "B.S. Finance and Management"
+      company: "Tulane University, Freeman School of Business"
+      date_label: "2020"
+      note: "Minor in Entrepreneurship. Tulane Founders Scholarship."
+    - title: "Full-stack web development, Ruby on Rails"
+      company: "Le Wagon"
+      date_label: "2024"
   certifications:
     - title: "Tailwind CSS From Scratch"
       provider: "Udemy"
@@ -436,44 +470,6 @@ resume:
       provider: "Udemy"
       date_label: "Issued Jul 2023"
       credential_id: "UC-1094190-0221-41a3-b84c-845cb624b522"
-  technical_skills:
-    - "TypeScript"
-    - "Python"
-    - "SQL"
-    - "Ruby"
-    - "Node.js"
-    - "Rails"
-    - "FastAPI"
-    - "tRPC"
-    - "Prisma"
-    - "PostgreSQL"
-    - "Redis"
-    - "React"
-    - "Next.js"
-    - "React Native (Expo)"
-    - "Tailwind CSS"
-    - "Figma"
-    - "GSAP"
-    - "Sanity"
-    - "NetSuite"
-    - "HubSpot"
-    - "ERP/MES data"
-    - "Stripe"
-    - "Twilio"
-    - "REST APIs and webhooks"
-    - "Supabase"
-    - "Docker"
-    - "Vercel"
-  ai_skills:
-    - "LLM apps (Anthropic Claude, OpenAI APIs)"
-    - "AI agents and agentic workflows"
-    - "Tool calling"
-    - "Voice agents (Retell)"
-    - "Browser and vision agents"
-    - "RAG"
-    - "Prompt and context engineering"
-    - "Guardrails and human-in-the-loop"
-    - "Claude Code"
 
 contact:
   email_to: "contact@sebb.ai"

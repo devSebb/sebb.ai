@@ -13,7 +13,8 @@
 #papayal .stage em,#papayal .stage i,#papayal .specimens em,#papayal .specimens i{font-style:normal}
 #papayal .pp-sprite{position:absolute}
 #papayal .pp-i{width:var(--s,1em);height:var(--s,1em);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle;overflow:visible}
-#papayal .pp-egg{display:inline-block;width:1em;height:1.18em;flex:none;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;transform:rotate(24deg);background:radial-gradient(circle at 38% 34%,#FFC65C,#FCA50F 58%,#E98A00)}
+/* The Papayal logo, from the app's own artwork: a disc with a papaya cut out of it */
+#papayal .pp-logo{display:inline-block;width:1.36em;height:1.36em;flex:none;background:var(--or);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='15.2 15.2 507 507'%3E%3Cpath d='M268.723 15.2314C408.722 15.2314 522.215 128.723 522.215 268.723C522.215 408.722 408.722 522.215 268.723 522.215C128.723 522.215 15.2314 408.722 15.2314 268.723C15.2316 128.723 128.723 15.2316 268.723 15.2314ZM248.13 118.587C241.865 116.373 234.481 115.596 226.401 116.299C218.322 117.001 209.703 119.17 201.039 122.682C192.375 126.193 183.835 130.98 175.906 136.766C167.977 142.552 160.814 149.225 154.827 156.404C148.84 163.584 144.146 171.13 141.012 178.61C137.878 186.091 136.366 193.359 136.562 200.001C136.693 204.406 137.574 208.478 139.172 212.119L135.527 214.755C132.078 217.249 130.634 221.685 131.955 225.731L133.283 229.799C129.937 231.776 126.902 234.488 124.255 237.878C120.165 243.115 117.081 249.869 115.18 257.753C113.278 265.637 112.596 274.497 113.172 283.828C113.748 293.159 115.572 302.777 118.538 312.134C121.504 321.491 125.556 330.403 130.461 338.361C135.366 346.32 141.028 353.169 147.125 358.518C153.222 363.866 159.633 367.61 165.993 369.534C170.569 370.919 175.055 371.34 179.317 370.801L180.49 374.392C181.806 378.42 185.563 381.146 189.801 381.146H193.79C194.532 385.421 196.308 389.619 199.077 393.605C202.83 399.009 208.332 403.918 215.267 408.054C222.201 412.189 230.434 415.469 239.495 417.707C248.556 419.945 258.268 421.097 268.075 421.097C277.883 421.097 287.594 419.945 296.655 417.707C305.716 415.469 313.95 412.189 320.885 408.054C327.82 403.918 333.32 399.008 337.073 393.605C339.842 389.619 341.619 385.421 342.361 381.146H346.963C351.201 381.145 354.958 378.42 356.273 374.392L357.245 371.412C361.407 371.836 365.746 371.439 370.153 370.219C376.788 368.381 383.448 364.717 389.755 359.435C396.061 354.153 401.89 347.356 406.908 339.434C411.927 331.511 416.037 322.618 419.003 313.261C421.969 303.904 423.735 294.267 424.197 284.9C424.66 275.534 423.811 266.62 421.7 258.67C419.589 250.719 416.256 243.887 411.892 238.562C409.292 235.391 406.356 232.791 403.149 230.809L404.808 225.731C406.129 221.685 404.686 217.249 401.236 214.755L396.964 211.665C397.929 208.716 398.417 205.492 398.408 202.044C398.392 195.66 396.683 188.631 393.377 181.36C390.071 174.09 385.235 166.72 379.143 159.67C373.05 152.62 365.822 146.029 357.871 140.273C349.92 134.518 341.401 129.71 332.801 126.124C324.201 122.539 315.688 120.246 307.749 119.377C299.81 118.508 292.6 119.079 286.53 121.058C283.222 122.136 280.288 123.621 277.772 125.482L274.12 122.842C270.695 120.365 266.068 120.365 262.643 122.842L259.363 125.212C256.292 122.369 252.515 120.136 248.13 118.587Z'/%3E%3C/svg%3E")}
 
 /* ================= landing chrome ================= */
 #papayal .pp-nav{height:4em;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 3.4em;position:relative;z-index:5;color:var(--teal)}
@@ -31,7 +32,7 @@
 #papayal .pp-eyebrow{font-size:.8em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ord)}
 #papayal .pp-notif{position:relative;z-index:3;display:flex;align-items:center;gap:.7em;padding:.7em 1em .7em .7em;border-radius:1.1em;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1.1em 2.4em -.9em rgba(13,47,50,.35),0 0 0 1px rgba(13,47,50,.05);color:var(--teal);width:max-content;max-width:100%;align-self:flex-start}
 #papayal .pp-notif-ic{width:2.3em;height:2.3em;display:grid;place-items:center;border-radius:.6em;background:var(--cream);flex:none}
-#papayal .pp-notif-ic .pp-egg{font-size:1.2em}
+#papayal .pp-notif-ic .pp-logo{width:68%;height:auto;aspect-ratio:1}
 #papayal .pp-notif small{display:block;font-size:.72em;font-weight:700;color:var(--ink3);line-height:1.25}
 #papayal .pp-notif strong{display:block;font-size:.86em;font-weight:800;line-height:1.25}
 #papayal .pp-pill{position:relative;z-index:3;align-self:flex-end;padding:.45em 1.1em;border-radius:99em;background:var(--or);color:var(--teal);font-weight:800;box-shadow:0 .9em 1.9em -.75em rgba(233,138,0,.7)}
@@ -50,15 +51,16 @@
 #papayal .pp-sheen{position:absolute;inset:0;background:radial-gradient(38% 46% at 58% 42%,rgba(255,236,190,.14),rgba(255,236,190,0)),radial-gradient(22% 30% at 96% 98%,rgba(236,240,244,.35),rgba(236,240,244,0)),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 40%)}
 #papayal .pp-sweep{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 62%);mix-blend-mode:soft-light;transform:translateX(-70%)}
 #papayal .pp-wordmark{position:absolute;left:6.78%;top:10.05%;font-weight:900;font-size:11.57em;line-height:1;letter-spacing:-.005em;white-space:nowrap}
-#papayal .pp-emblem{position:absolute;left:86.8%;top:19.1%;font-size:9.4em;line-height:0;transform:translate(-50%,-50%);filter:drop-shadow(0 0 .1em rgba(255,244,222,.85)) drop-shadow(0 0 .3em rgba(255,236,200,.6))}
-#papayal .pp-emblem .pp-egg{background:radial-gradient(circle at 38% 34%,#FFFFFF,#FFF3D6 60%,#FFE2A8)}
+#papayal .pp-emblem{position:absolute;left:86.8%;top:19.1%;width:11.48em;height:11.48em;line-height:0;transform:translate(-50%,-50%);filter:drop-shadow(0 0 .9em rgba(255,244,222,.85)) drop-shadow(0 0 2.8em rgba(255,236,200,.6))}
+#papayal .pp-emblem .pp-logo,#papayal .pp-b-logo .pp-logo{width:100%;height:100%}
+#papayal .pp-emblem .pp-logo{background:currentColor}
 #papayal .pp-number{position:absolute;left:6.47%;bottom:21.9%;font-weight:500;font-size:5.72em;line-height:1;font-feature-settings:"lnum" 1;white-space:nowrap;color:#FFFCF3;letter-spacing:.1em}
 #papayal .pp-number span+span{margin-left:.55em}
 #papayal .pp-label{position:absolute;left:7.3%;bottom:10.07%;font-weight:700;font-size:4.04em;line-height:1;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;color:#FFFCF3}
 #papayal .pp-rings{position:absolute;inset:0;width:100%;height:100%}
-#papayal .pp-rings ellipse{fill:none;stroke:rgba(253,241,225,.075);stroke-width:9}
+#papayal .pp-rings use{fill:none;stroke:rgba(253,241,225,.07)}
 #papayal .pp-b-title{position:absolute;left:6.8%;top:10.6%;font-size:2.3em;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-#papayal .pp-b-logo{position:absolute;right:6.8%;top:6.4%;font-size:6em;line-height:0}
+#papayal .pp-b-logo{position:absolute;right:6.8%;top:6.4%;width:7em;height:7em;line-height:0}
 #papayal .pp-b-cats{position:absolute;left:0;right:0;top:25.5%;display:flex;justify-content:center;gap:5em}
 #papayal .pp-b-cats>span{width:21em;display:flex;flex-direction:column;align-items:center;gap:1.5em}
 #papayal .pp-b-cats .pp-i{width:8.4em;height:8.4em;stroke:var(--cream);stroke-width:1.5}
@@ -579,3 +581,16 @@
 #papayal .pp-w.soft{stroke:#39B66E}
 #papayal .pp-wl{font:500 9.5px "IBM Plex Mono",ui-monospace,monospace;fill:rgba(253,241,225,.8)}
 #papayal .pp-lane{font:500 9.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;fill:#FCA50F}
+
+/* ================= the way to papayal.app, and the diagram ================= */
+/* Same button as "Descargar" on papayal.app */
+#papayal .room-visit{border-radius:999px;background:var(--or);color:var(--teal);font-weight:800;box-shadow:0 8px 20px -8px rgba(233,138,0,.6);transition:transform .35s var(--spring),background-color .2s}
+#papayal .room-visit:hover{background:var(--or2);transform:translateY(-2px)}
+/* The halo keeps a label readable where a line passes behind it */
+#papayal .pp-wl,#papayal .pp-lane{font-size:11px;paint-order:stroke;stroke:var(--teal3);stroke-width:4px;stroke-linejoin:round}
+@media(max-width:1100px){#papayal .eng{grid-template-columns:1fr}}
+/* Shrunk to fit a phone, its text was 5px. Now it keeps its size and slides sideways */
+@media(max-width:620px){#papayal .eng-diagram{justify-items:start;overflow-x:auto}#papayal .pp-dia{width:720px}
+  /* Wider than the screen: it says so, and fades where it goes on */
+  #papayal .eng::before{content:"Slide the diagram sideways →";font:500 12px/1.4 var(--f-mono);letter-spacing:.05em;color:var(--m)}
+  #papayal .eng-diagram{padding-right:44px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}}

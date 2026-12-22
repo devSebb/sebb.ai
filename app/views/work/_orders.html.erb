@@ -1,0 +1,20 @@
+<figure class="section model orders" data-figure="orders">
+  <figcaption>
+    <h2><%= item[:figure_title] %></h2>
+    <p><%= item[:figure_text] %></p>
+  </figcaption>
+  <div class="model-tools" role="group" aria-label="The rules">
+    <button type="button" role="switch" aria-checked="true" data-rule="verify">Verify or hold</button>
+    <button type="button" role="switch" aria-checked="true" data-rule="once">No doubles</button>
+    <button type="button" role="switch" aria-checked="true" data-rule="release">A person releases</button>
+  </div>
+  <p class="model-read" data-read role="status"></p>
+  <div class="line" data-line aria-hidden="true">
+    <% %w[Read Match Verify Prepare Release].each_with_index do |step, index| %><span class="line-gate" style="--at:<%= index %>" data-gate><b><%= step %></b></span><% end %>
+    <span class="line-tray line-held">Held</span><span class="line-tray line-ready">Prepared</span><span class="line-tray line-sent">Sent</span>
+  </div>
+  <div class="model-tools">
+    <button type="button" data-send hidden>Release the orders</button>
+    <button type="button" data-again>Run the day again</button>
+  </div>
+</figure>

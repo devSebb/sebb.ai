@@ -1,0 +1,26 @@
+#!/usr/bin/env ruby
+# Prints /resume to config/content/resume.pdf, the file behind /resume.pdf.
+# Start the site first, then: bundle exec script/resume_pdf [http://localhost:3000]
+require "bundler/setup"
+require "selenium-webdriver"
+require "base64"
+
+site = ARGV.fetch(0, "http://localhost:3000")
+target = File.expand_path("../config/content/resume.pdf", __dir__)
+
+options = Selenium::WebDriver::Chrome::Options.new(args: %w[--headless=new --window-size=1200,1400 --force-prefers-reduced-motion])
+options.binary = ENV["CHROME"] if ENV["CHROME"]
+browser = Selenium::WebDriver.for(:chrome, options: options)
+begin
+  browser.navigate.to("#{site}/resume")
+  browser.execute_async_script("const done = arguments[0]; document.fonts.ready.then(() => done())")
+  # US Letter, in centimetres. The margins repeat the @page rule in application.tailwind.css
+  pdf = Base64.decode64(browser.print_page(page: { width: 21.59, height: 27.94 }, margin: { top: 1.27, bottom: 1.27, left: 1.52, right: 1.52 }))
+ensure
+  browser.quit
+end
+
+pages = pdf.b.scan(%r{/Type\s*/Page\b}).size
+abort "The resume takes #{pages} pages. It has to fit on one." unless pages == 1
+File.binwrite(target, pdf)
+puts "#{target} written, one page"

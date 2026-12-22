@@ -1,66 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Your browser is not supported (406)</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2A2925">
+  <title>This browser can't open the rooms · devSebb</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Syne:wght@800&display=swap">
   <style>
-  .rails-default-error-page {
-    background-color: #EFEFEF;
-    color: #2E2F30;
-    text-align: center;
-    font-family: arial, sans-serif;
-    margin: 0;
-  }
-
-  .rails-default-error-page div.dialog {
-    width: 95%;
-    max-width: 33em;
-    margin: 4em auto 0;
-  }
-
-  .rails-default-error-page div.dialog > div {
-    border: 1px solid #CCC;
-    border-right-color: #999;
-    border-left-color: #999;
-    border-bottom-color: #BBB;
-    border-top: #B00100 solid 4px;
-    border-top-left-radius: 9px;
-    border-top-right-radius: 9px;
-    background-color: white;
-    padding: 7px 12% 0;
-    box-shadow: 0 3px 8px rgba(50, 50, 50, 0.17);
-  }
-
-  .rails-default-error-page h1 {
-    font-size: 100%;
-    color: #730E15;
-    line-height: 1.5em;
-  }
-
-  .rails-default-error-page div.dialog > p {
-    margin: 0 0 1em;
-    padding: 1em;
-    background-color: #F7F7F7;
-    border: 1px solid #CCC;
-    border-right-color: #999;
-    border-left-color: #999;
-    border-bottom-color: #999;
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-    border-top-color: #DADADA;
-    color: #666;
-    box-shadow: 0 3px 8px rgba(50, 50, 50, 0.17);
-  }
+    *{box-sizing:border-box;margin:0}
+    body{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:2rem;padding:1.5rem clamp(1.25rem,4vw,5rem) 8vh;overflow-x:hidden;color:#F1EEE6;font:400 1.125rem/1.55 "Instrument Sans",system-ui,sans-serif;
+      background:linear-gradient(100deg,#2A292500 0 10%,#6B665B 14% 30%,#2A292500 33% 38%,#6B665B 42% 58%,#2A292500 61% 66%,#6B665B 70% 84%,#2A292500 88%),#2A2925;background-blend-mode:normal}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#2A2925,#2A292500 30% 70%,#2A2925)}
+    a{color:inherit}
+    .name{display:inline-flex;align-items:center;gap:.55em;min-height:44px;font:800 1.15rem "Syne",system-ui,sans-serif;text-decoration:none}
+    .name svg{width:1.5em}
+    div{align-self:end}
+    h1{max-width:16ch;font:800 clamp(1.75rem,1.1rem + 2.6vw,3.5rem)/1.05 "Syne",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+    p{max-width:38ch;margin-top:1rem}
+    .back{display:inline-flex;align-items:center;min-height:48px;margin-top:1.75rem;padding:0 1.4rem;border-radius:2px;background:#0ED762;color:#0A0A0A;font-weight:500;text-decoration:none}
+    a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    strong{font:800 min(29vw,56vh)/.8 "Syne",system-ui,sans-serif;letter-spacing:-.04em;text-shadow:0.0055em 0.0072em 0 #0F0E0C,0.011em 0.0144em 0 #0F0E0C,0.0165em 0.0216em 0 #0F0E0C,0.022em 0.0288em 0 #0F0E0C,0.0275em 0.036em 0 #0F0E0C,0.033em 0.0432em 0 #0F0E0C,0.0385em 0.0504em 0 #0F0E0C,0.044em 0.0576em 0 #0F0E0C,0.0495em 0.0648em 0 #0F0E0C,0.055em 0.072em 0 #0F0E0C,0.0605em 0.0792em 0 #0F0E0C,0.066em 0.0864em 0 #0F0E0C,0.0715em 0.0936em 0 #0F0E0C,0.077em 0.1008em 0 #0F0E0C,0.0825em 0.108em 0 #0F0E0C,0.088em 0.1152em 0 #0F0E0C,0.0935em 0.1224em 0 #0F0E0C,0.099em 0.1296em 0 #0F0E0C,0.1045em 0.1368em 0 #0F0E0C,0.11em 0.144em 0 #0F0E0C,0.1155em 0.1512em 0 #0F0E0C,0.121em 0.1584em 0 #0F0E0C,0.1265em 0.1656em 0 #0F0E0C,0.132em 0.1728em 0 #0F0E0C,0.1375em 0.18em 0 #0F0E0C,0.143em 0.1872em 0 #0F0E0C}
   </style>
 </head>
-
-<body class="rails-default-error-page">
-  <!-- This file lives in public/406-unsupported-browser.html -->
-  <div class="dialog">
-    <div>
-      <h1>Your browser is not supported.</h1>
-      <p>Please upgrade your browser to continue.</p>
-    </div>
+<body>
+  <a class="name" href="/"><svg viewBox="2 2 28 28" aria-hidden="true"><path d="M3 3L20 3L27.7 10.7L11.7 10.7L11.7 17.3L18.7 17.3L18.7 18.7L3 18.7Z" fill="currentColor"/><path d="M29 13.3L29 20L20 29L3 29L3 21.3L21.3 21.3L21.3 14.7L14.3 14.7L14.3 13.3Z" fill="#FFB052"/></svg>devSebb</a>
+  <div>
+    <h1>This browser can't open the rooms</h1>
+    <p>Update it and come back, and everything will be here. Or write to <a href="mailto:contact@sebb.ai">contact@sebb.ai</a>.</p>
+    <a class="back" href="/">Go to the start</a>
   </div>
+  <strong aria-hidden="true">406</strong>
 </body>
 </html>

@@ -1,0 +1,44 @@
+<%# How I work with agents: one evening of commits as a row of posts, then who does what. figures/evening.js reads the posts out %>
+<% evening = @agents[:evening] %>
+<% tallest = evening[:commits].map { |commit| commit[1] }.max; last = evening[:commits].last.first %>
+<section class="section agents" id="agents">
+  <h2 class="heading"><%= @agents[:heading] %></h2>
+  <p class="agents-lead"><%= @agents[:lead] %></p>
+
+  <figure class="evening" data-figure="evening">
+    <figcaption>
+      <h3><%= evening[:title] %></h3>
+      <p><%= evening[:text] %></p>
+    </figcaption>
+    <p class="model-read" data-read>The first playable version took 16 minutes.</p>
+    <ol class="posts" data-posts>
+      <% evening[:commits].each_with_index do |(minute, lines, text), index| %>
+        <% clock = (Time.utc(2026, 12, 10, 18, 40) + minute.minutes).strftime("%H:%M") %>
+        <li style="--x:<%= (minute / last.to_f).round(4) %>;--y:<%= Math.sqrt(lines / tallest.to_f).round(4) %><%= ";--nudge:-1" if evening[:commits][index + 1]&.first == minute %>">
+          <button type="button" data-post aria-label="<%= clock %>. <%= text %>. <%= pluralize number_with_delimiter(lines), "line" %>."></button>
+        </li>
+      <% end %>
+    </ol>
+    <p class="evening-ends data" aria-hidden="true"><span><%= evening[:from] %></span><span><%= evening[:to] %></span></p>
+  </figure>
+
+  <div class="crews">
+    <% @agents[:crews].each do |crew| %>
+      <article class="crew">
+        <h3><%= crew[:name] %></h3>
+        <p class="crew-role"><%= crew[:role] %></p>
+        <p><%= crew[:text] %></p>
+        <a href="<%= crew[:link].last %>" <%= tag.attributes(data: { turbo: false }) if crew[:link].last.start_with?("/projects") %>><%= crew[:link].first %></a>
+      </article>
+    <% end %>
+  </div>
+
+  <div class="materials">
+    <h3>Materials</h3>
+    <ul>
+      <% @tech_stack.each do |group| %>
+        <li><strong><%= group[:name] %></strong> <%= group[:items].map { |tool| tool[:name] }.join(", ") %></li>
+      <% end %>
+    </ul>
+  </div>
+</section>

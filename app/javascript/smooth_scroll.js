@@ -1,7 +1,7 @@
 // Smooth Scrolling with Lenis
 // This provides better performance and more control than CSS scroll-behavior
 
-import { prefersReducedMotion } from "utils/motion_library";
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Initialize Lenis smooth scrolling
 let lenis;
@@ -36,10 +36,6 @@ function initSmoothScroll() {
     }
 
     rafId = requestAnimationFrame(raf);
-
-    if (typeof ScrollTrigger !== "undefined") {
-      lenis.on("scroll", ScrollTrigger.update);
-    }
   }
 }
 
@@ -47,13 +43,13 @@ function initSmoothScroll() {
 function initAnchorSmoothScroll() {
   if (anchorHandler) return;
   anchorHandler = function(e) {
-    const target = e.target.closest('a[href^="#"]');
-    
-    if (target) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const target = e.target.closest('a[href*="#"]');
+
+    // "#contact" and "/#contact" both, as long as they lead to the page we are on
+    if (target && target.hash && target.pathname === window.location.pathname && target.origin === window.location.origin) {
       e.preventDefault();
-      const href = target.getAttribute('href');
-      
-      if (href === '#') return;
+      const href = target.hash;
       
       const targetElement = document.querySelector(href);
       
@@ -61,15 +57,13 @@ function initAnchorSmoothScroll() {
         if (lenis) {
           // Use Lenis for smooth scrolling
           lenis.scrollTo(targetElement, {
-            offset: -80, // Adjust offset as needed for fixed headers
             duration: 1.5,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
           });
         } else {
           // No Lenis (reduced motion, or library unavailable): jump to the
-          // target with the same fixed-nav offset — instantly when the user
-          // prefers reduced motion, smoothly otherwise.
-          const top = targetElement.getBoundingClientRect().top + window.scrollY - 80;
+          // target, instantly when the user prefers reduced motion, smoothly otherwise.
+          const top = targetElement.getBoundingClientRect().top + window.scrollY;
           window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         }
       }

@@ -520,3 +520,9 @@
 @keyframes hatchet-fall{0%{top:8%;opacity:0}10%,90%{opacity:1}100%{top:92%;opacity:0}}
 @keyframes hatchet-scroll{to{transform:translateY(-50%)}}
 @keyframes hatchet-grid{to{background-position:2.2em 2.2em,2.2em 2.2em}}
+
+/* Same button as "Book a Demo" on hatchet.gg */
+#hatchet .room-visit{border-radius:12px;background:var(--br);color:#fff;font-weight:500;transition:background-color .15s cubic-bezier(.4,0,.2,1)}
+#hatchet .room-visit:hover{background:var(--lo)}
+#hatchet .ln,#hatchet .nd i,#hatchet .jn{font-size:12px}
+#hatchet .ln{letter-spacing:.08em}

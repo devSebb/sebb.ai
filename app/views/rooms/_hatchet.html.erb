@@ -15,7 +15,8 @@
 
  <div class="wrap">
   <header class="room-head">
-    <div><span class="kicker">Nº <%= "%03d" % @position %> · Rebuild and redesign lead</span><h2 class="room-name">Hatchet</h2></div>
+    <div><span class="kicker">Nº <%= "%03d" % @position %> · Rebuild and redesign lead</span><h1 class="room-name">Hatchet</h1>
+      <a class="room-visit" href="https://hatchet.gg" target="_blank" rel="noopener">Visit hatchet.gg ↗</a></div>
     <div>
       <p class="standfirst">Hatchet is a creator-marketing and live-streaming analytics platform for gaming. Its marketing site has to explain a four-stage product to brands, game publishers, agencies and esports organisers, then get them to book a demo. I led the rebuild and the redesign: a new visual language, a static site with no server to maintain, and guardrails that let the marketing team edit it safely.</p>
       <dl class="facts">
@@ -29,7 +30,7 @@
     </div>
   </header>
 
-  <div class="film" data-film>
+  <div class="film" data-film data-nosnippet role="group" aria-label="Demonstration of <%= @project[:name] %>, with sample figures">
     <div class="stage">
 
       <!-- 1 · homepage hero -->
@@ -256,7 +257,7 @@
   <div class="specimens">
 
     <article class="spec" style="--span:7">
-      <div class="spec-live sp-circuit"><span class="spec-hint">Move · click</span>
+      <div data-nosnippet class="spec-live sp-circuit"><span class="spec-hint">Move · click</span>
         <svg class="board live" data-board="0" data-live aria-hidden="true"></svg>
         <div class="grain"></div>
         <div class="cf-ui"><span class="cf-read"><u></u><b data-cf-count>0</b> pulses routed</span><button type="button" class="cf-btn" data-cf-fire>Fire a surge</button></div>
@@ -265,7 +266,7 @@
     </article>
 
     <article class="spec" style="--span:5">
-      <div class="spec-live sp-stats"><span class="spec-hint">Hover · click</span>
+      <div data-nosnippet class="spec-live sp-stats"><span class="spec-hint">Hover · click</span>
         <p class="sp-eb">Hero data cards</p>
         <p class="sp-line">Ten years of verified data from streaming and social, across 30+ platforms.</p>
         <div class="statcards px">
@@ -278,7 +279,7 @@
     </article>
 
     <article class="spec" style="--span:5">
-      <div class="spec-live sp-orb"><span class="spec-hint">Click a station</span>
+      <div data-nosnippet class="spec-live sp-orb"><span class="spec-hint">Click a station</span>
         <div class="orb auto compact" data-orb="spec">
           <div class="orb-canvas">
             <div class="sweep"></div>
@@ -310,7 +311,7 @@
     </article>
 
     <article class="spec" style="--span:7">
-      <div class="spec-live sp-search"><span class="spec-hint">Pick a prompt · toggle</span>
+      <div data-nosnippet class="spec-live sp-search"><span class="spec-hint">Pick a prompt · toggle</span>
         <div class="vsp" data-search>
           <div class="vsp-bar"><span><u></u>AI Smart Search</span><i data-ss-meta>Combined</i></div>
           <div class="vsp-body">

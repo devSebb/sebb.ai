@@ -11,6 +11,16 @@ module ApplicationHelper
 
   DEFAULT_FLASH_STYLE = FLASH_STYLES.fetch("notice")
 
+  # A project's name as its own logo writes it, for places that set the name in the app's type
+  def room_name(project)
+    project[:slug] == "alias" ? tag.span("A", class: "wm-a") + "lias" : project[:name]
+  end
+
+  # The colours of a room's own page. Two apps stand on a different ground there than on their card
+  def room_paint(project)
+    { bg: project[:theme_bg], fg: project[:theme_fg], muted: project[:theme_muted], accent: project[:theme_color] }.merge(project[:room] || {})
+  end
+
   def flash_style(type)
     FLASH_STYLES.fetch(type.to_s, DEFAULT_FLASH_STYLE)
   end
@@ -54,9 +64,9 @@ module ApplicationHelper
   # Controllers set @meta; anything missing falls back to the site defaults.
   SITE_URL = "https://sebb.ai".freeze
   DEFAULT_META = {
-    title: "devSebb — Sebastian Burke, product engineer and designer",
-    description: "devSebb is Sebastian Burke: I design, build and ship products end to end. " \
-                 "Seven live products, shown as working rooms you can touch.",
+    title: "devSebb: Sebastian Burke, forward deployed engineer in Austin, Texas",
+    description: "devSebb is Sebastian Burke, a forward deployed and applied AI engineer in Austin. I design, build and ship " \
+                 "products end to end. Seven of them are here, as working rooms you can touch.",
     path: "/",
     image: "og/home.jpg",
     type: "website"
@@ -70,16 +80,47 @@ module ApplicationHelper
     "#{SITE_URL}#{path}"
   end
 
-  def person_structured_data(links = {})
+  # One person, one @id: every page that names him points at the same record
+  PERSON_ID = "#{SITE_URL}/#sebastian-burke".freeze
+
+  def profile_structured_data(links = {}, path: "/")
+    person = Portfolio::Content.identity[:person]
     {
       "@context" => "https://schema.org",
-      "@type" => "Person",
-      "name" => "Sebastian Burke",
-      "alternateName" => "devSebb",
-      "url" => SITE_URL,
-      "jobTitle" => "Forward Deployed Engineer",
-      "knowsLanguage" => %w[en es],
-      "sameAs" => links.values_at(:github, :linkedin, :x).compact
+      "@type" => "ProfilePage",
+      "url" => canonical_url(path),
+      "mainEntity" => {
+        "@type" => "Person",
+        "@id" => PERSON_ID,
+        "name" => person[:name],
+        "alternateName" => "devSebb",
+        "url" => SITE_URL,
+        "image" => "#{SITE_URL}#{asset_path("og/field-record.jpg")}",
+        "jobTitle" => person[:job_title],
+        "description" => person[:summary],
+        "email" => "contact@sebb.ai",
+        "address" => { "@type" => "PostalAddress", "addressLocality" => "Austin", "addressRegion" => "TX", "addressCountry" => "US" },
+        "worksFor" => { "@type" => "Organization", "name" => "Noria", "url" => "https://www.noria-tech.com" },
+        "alumniOf" => person[:schools].map { |school| { "@type" => "EducationalOrganization", "name" => school } },
+        "award" => person[:award],
+        "knowsAbout" => person[:knows_about],
+        "knowsLanguage" => %w[en es],
+        "sameAs" => links.values_at(:github, :linkedin, :x).compact
+      }
+    }
+  end
+
+  def case_structured_data(item)
+    {
+      "@context" => "https://schema.org",
+      "@type" => "Article",
+      "headline" => item[:title],
+      "name" => item[:name],
+      "description" => item[:description],
+      "url" => canonical_url("/work/#{item[:slug]}"),
+      "dateModified" => item[:updated],
+      "image" => "#{SITE_URL}#{asset_path("og/work-#{item[:slug]}.jpg")}",
+      "author" => { "@type" => "Person", "@id" => PERSON_ID, "name" => "Sebastian Burke", "alternateName" => "devSebb", "url" => SITE_URL }
     }
   end
 
@@ -92,7 +133,7 @@ module ApplicationHelper
       "description" => project[:description],
       "url" => canonical_url("/projects/#{project[:slug]}"),
       "dateCreated" => project[:year],
-      "creator" => { "@type" => "Person", "name" => "Sebastian Burke", "alternateName" => "devSebb", "url" => SITE_URL }
+      "creator" => { "@type" => "Person", "@id" => PERSON_ID, "name" => "Sebastian Burke", "alternateName" => "devSebb", "url" => SITE_URL }
     }
     data["sameAs"] = project[:link] if project[:link].present?
     data

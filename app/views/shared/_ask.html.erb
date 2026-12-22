@@ -1,0 +1,14 @@
+<%# The way in, at the foot of a case page and the hire page: one more wall, lit by that system's colour after dark %>
+<section class="section ask">
+  <div class="contact-wall ask-wall" data-relief <%= tag.attributes(data: { lights: local_assigns[:light] }) %>><h2 class="contact-heading" data-relief-letters><%= title %></h2></div>
+  <div class="ask-words">
+    <p>Tell me what it looks like. The first working session takes 90 minutes and ends in a yes or a no.</p>
+    <div>
+      <p class="ask-actions">
+        <a class="button button-send" href="<%= root_path %>#contact">Write to me</a>
+        <a class="button" href="<%= Portfolio::Content.hire[:book] %>" target="_blank" rel="noopener">Book a 30-minute call</a>
+      </p>
+      <p class="ask-mail"><a href="mailto:contact@sebb.ai">contact@sebb.ai</a></p>
+    </div>
+  </div>
+</section>

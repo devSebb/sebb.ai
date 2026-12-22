@@ -9,26 +9,16 @@ pin "controllers", to: "controllers/index.js", preload: true
 pin_all_from "app/javascript/controllers", under: "controllers"
 pin_all_from "app/javascript/animations", under: "animations"
 
-# Utility modules
-pin "utils/text_splitter", to: "utils/text_splitter.js"
-pin "utils/motion_library", to: "utils/motion_library.js"
+pin_all_from "app/javascript/light", under: "light"
+
+# The working models. Each loads only on a page that shows it
+pin_all_from "app/javascript/figures", under: "figures", preload: false
+
 pin "utils/lifecycle", to: "utils/lifecycle.js"
 
-# Animation modules
-pin "hero_animations", to: "hero_animations.js", preload: true
-pin "about_animations", to: "about_animations.js", preload: true
-pin "collection", to: "collection.js", preload: true
-pin "experience_animations", to: "experience_animations.js", preload: true
-pin "contact_animations", to: "contact_animations.js", preload: true
-pin "resume_animations", to: "resume_animations.js", preload: true
-pin "smooth_scroll", to: "smooth_scroll.js", preload: true
-pin "hero_grid", to: "hero_grid.js", preload: true
-
-# Advanced interaction modules
-pin "custom_cursor", to: "custom_cursor.js"
-pin "magnetic", to: "magnetic.js"
-pin "page_transitions", to: "page_transitions.js"
-pin "preloader", to: "preloader.js"
-pin "menu_animations", to: "menu_animations.js"
-pin "spotlight", to: "spotlight.js"
+pin "collection", to: "collection.js"
+pin "contact_form", to: "contact_form.js"
 pin "local_time", to: "local_time.js"
+pin "menu", to: "menu.js"
+pin "nav", to: "nav.js"
+pin "smooth_scroll", to: "smooth_scroll.js"

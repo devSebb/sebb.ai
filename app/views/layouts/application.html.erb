@@ -13,136 +13,94 @@
     <%= yield :head %>
 
     <link rel="manifest" href="/manifest.json">
-    <%= favicon_link_tag 'devSebb_logo.svg', type: 'image/svg+xml' %>
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <%= render "shared/icons" %>
 
-    <%# Google Fonts: Syne (display) + Instrument Sans (body) + IBM Plex Mono (labels) %>
+    <%# Syne (names, numbers, headings) + Instrument Sans (everything people read) + IBM Plex Mono (live data) %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&family=Syne:wght@800&display=swap" rel="stylesheet">
     <%# Product names on the home page, each in its own face: one request, only the letters used %>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Golos+Text:wght@800&family=Archivo:wdth,wght@75,800&family=Raleway:wght@900&family=Fraunces:ital@1&family=Bricolage+Grotesque:wght@800&family=Instrument+Serif&text=TwitchMeraspyoNCLIKlkHPGDg%20&display=swap" rel="stylesheet">
-
-    <%# GSAP + Plugins (CDN) %>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Observer.min.js" defer></script>
 
     <%# Lenis smooth scroll %>
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 
-    <%# GSAP initialization — runs before importmap modules %>
-    <script>
-      function initializeGSAPGlobals() {
-        if (typeof gsap !== 'undefined') {
-          gsap.registerPlugin(ScrollTrigger, Observer);
-          window.GSAP_READY = true;
-          window.dispatchEvent(new CustomEvent('gsapReady'));
-          window.dispatchEvent(new CustomEvent('gsapInitialized'));
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initializeGSAPGlobals);
-      } else {
-        initializeGSAPGlobals();
-      }
-
-      document.addEventListener('turbo:load', initializeGSAPGlobals);
-    </script>
-
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+    <%# Before the first paint: may the doors rise with the scroll, and does the opening play? Once per visit, home page only %>
+    <script>
+      (function (page) {
+        // Arriving at a section further down: paint nothing until the last lines of the body have gone there
+        if (location.hash.length > 1) {
+          var wait = document.createElement("link");
+          wait.rel = "expect"; wait.setAttribute("blocking", "render"); wait.href = "#page-end";
+          document.head.appendChild(wait);
+        }
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        page.classList.add("can-rise");
+        if (!<%= current_page?(root_path) %> || location.hash || !matchMedia("(min-height: 481px)").matches) return;
+        try { if (sessionStorage.getItem("sebb:opened") && !/[?&]open/.test(location.search)) return; } catch (error) { return; }
+        if (/[?&]t=/.test(location.search) && !/[?&]open/.test(location.search)) return;
+        page.classList.add("is-opening");
+        setTimeout(function () { page.classList.remove("is-opening"); }, 7000);
+      })(document.documentElement);
+    </script>
 
     <%# JavaScript via importmap %>
     <%= javascript_importmap_tags %>
+
+    <%# A room is fetched as soon as someone points at its door %>
+    <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"[data-door]"},"eagerness":"moderate"}]}</script>
 
     <script type="module">
       import "application"
     </script>
   </head>
 
-  <body class="bg-surface-black">
-    <%# Custom Cursor (hidden on touch devices via CSS) %>
-    <div class="cursor-dot hidden md:block" data-cursor="dot"></div>
-    <div class="cursor-ring hidden md:block" data-cursor="ring"></div>
-    <div class="cursor-label hidden md:flex" data-cursor-label aria-hidden="true"></div>
-    <div class="cursor-particle hidden md:block" data-cursor-particle></div>
-    <div class="cursor-particle hidden md:block" data-cursor-particle></div>
-    <div class="cursor-particle hidden md:block" data-cursor-particle></div>
+  <%# After dark one of the seven rooms lights every page that has no room of its own %>
+  <body data-rooms="<%= Portfolio::Content.projects.map { |room| room[:theme_color] == "#FFFFFF" ? room[:theme_bg] : room[:theme_color] }.join(",") %>">
+    <a class="skip" href="#main">Skip to the content</a>
 
-    <%# Preloader — exhibition ticket (initial load only) %>
-    <div class="preloader" id="preloader" data-preloader>
-      <div class="flex flex-col items-center gap-5 text-center">
-        <span class="font-display font-extrabold text-display-md text-surface-light" data-preloader-text>devSebb</span>
-        <span class="meta-label" data-preloader-sub>A Working Exhibition</span>
-        <span class="font-mono text-meta uppercase tracking-widest text-accent" data-preloader-counter>Nº 000</span>
+    <nav class="nav" data-nav aria-label="Site">
+      <a class="nav-name" href="<%= root_path %>"><%= render "shared/mark" %>devSebb</a>
+      <div class="nav-side">
+        <span class="nav-when"><%= Portfolio::Content.identity[:availability] %></span>
+        <a class="nav-link" href="<%= root_path %>#contact">Write to me</a>
+        <button type="button" class="nav-link" data-nav-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-overlay">Menu</button>
       </div>
-    </div>
-
-    <%# Fixed Navigation %>
-    <nav class="nav-fixed" data-nav>
-      <a href="<%= root_path %>" class="font-display font-bold text-lg text-white hover-underline" data-magnetic>
-        devSebb
-      </a>
-      <button class="nav-menu-logo inline-flex items-center justify-center h-10 w-10 md:h-14 md:w-14 text-white transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-black" data-nav-toggle data-magnetic aria-label="Toggle menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-overlay">
-        <%= render "shared/dev_sebb_logo" %>
-      </button>
     </nav>
 
-    <%# Menu Overlay %>
-    <div class="menu-overlay" id="menu-overlay" data-menu-overlay role="dialog" aria-modal="true" aria-label="Site menu" inert>
-      <div class="flex flex-col items-center gap-8">
+    <div class="menu" id="menu-overlay" data-menu-overlay role="dialog" aria-modal="true" aria-label="Site menu" inert>
+      <ul class="menu-links">
         <%# The field record has its own layout, so it opens as a full page load, not a Turbo visit %>
         <% [
-          ["01", "Home",         root_path],
-          ["02", "Projects",     "#{root_path}#projects"],
-          ["03", "Field record", field_record_path, { turbo: false }],
-          ["04", "About",        "#{root_path}#about"],
-          ["05", "Resume",       resume_path],
-          ["06", "Contact",      "#{root_path}#contact"]
-        ].each do |index, name, path, data| %>
-          <a href="<%= path %>" class="group flex items-baseline gap-4 font-display font-extrabold text-display-md text-white hover:text-accent transition-colors" data-menu-link <%= tag.attributes(data: data) %>>
-            <span class="font-mono text-meta tracking-widest text-accent/60"><%= index %></span>
-            <span class="menu-roll-mask">
-              <span class="menu-roll">
-                <span class="menu-roll-item"><%= name %></span>
-                <span class="menu-roll-item" aria-hidden="true"><%= name %></span>
-              </span>
-            </span>
-          </a>
+          ["Home",         root_path],
+          ["Hire me",      hire_path],
+          ["Projects",     "#{root_path}#projects"],
+          ["Field record", field_record_path, { turbo: false }],
+          ["About",        "#{root_path}#about"],
+          ["Resume",       resume_path],
+          ["Contact",      "#{root_path}#contact"]
+        ].each do |name, path, data| %>
+          <li><a href="<%= path %>" data-menu-link <%= tag.attributes(data: data) %>><%= name %></a></li>
         <% end %>
-
-        <div class="flex gap-8 mt-12">
-          <a href="https://github.com/devSebb" target="_blank" rel="noopener" class="meta-label hover:text-accent transition-colors" data-magnetic>GitHub</a>
-          <a href="https://linkedin.com/in/sebastian-burke" target="_blank" rel="noopener" class="meta-label hover:text-accent transition-colors" data-magnetic>LinkedIn</a>
-          <a href="https://x.com/dev_sebb" target="_blank" rel="noopener" class="meta-label hover:text-accent transition-colors" data-magnetic>X</a>
-        </div>
-      </div>
+      </ul>
+      <p class="menu-social">
+        <% Portfolio::Content.links.slice(:github, :linkedin, :x).each do |key, url| %>
+          <a href="<%= url %>" target="_blank" rel="noopener"><%= { github: "GitHub", linkedin: "LinkedIn", x: "X" }[key.to_sym] %></a>
+        <% end %>
+      </p>
     </div>
 
-    <%# Page Transition Overlay + destination room label %>
-    <div class="page-transition" data-page-transition></div>
-    <div class="page-transition-label" data-transition-label aria-hidden="true"></div>
-
-    <%# Flash notifications %>
     <%= render "shared/flash" %>
 
-    <%# Atmosphere — gallery lighting (aurora drift) behind the content %>
-    <div class="atmosphere-layer" data-atmosphere aria-hidden="true">
-      <div class="aurora-blob aurora-blob-a"></div>
-      <div class="aurora-blob aurora-blob-b"></div>
-    </div>
-
-    <%# Cursor spotlight — the visitor holds the flashlight (desktop only) %>
-    <div class="cursor-spotlight" data-spotlight aria-hidden="true"></div>
-
-    <%# Film grain — fixed texture over everything %>
-    <div class="grain-overlay" data-grain aria-hidden="true"></div>
-
-    <%# Main Content %>
-    <main class="relative" style="z-index: 2;">
+    <main id="main">
       <%= yield %>
     </main>
+
+    <script>
+      (function (place) { if (place) place.scrollIntoView({ behavior: "instant" }); })(location.hash.length > 1 && document.getElementById(location.hash.slice(1)));
+    </script>
+    <i id="page-end" hidden></i>
   </body>
 </html>

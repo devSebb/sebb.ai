@@ -42,3 +42,6 @@
 
 # Node modules (not used by the Rails build; importmap + tailwindcss-rails)
 /node_modules
+
+# Working notes, research and reference pictures for the redesign stay on this Mac
+/docs/redesign/

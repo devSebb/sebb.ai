@@ -7,21 +7,24 @@ body{background:var(--wall);color:var(--ink);font:400 16px/1.6 var(--f-body);-we
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 a{color:inherit}h1,h2,h3,h4,p,dl,dd,ul{margin:0}h1,h2,h3{text-wrap:balance}
 :focus-visible{outline:2px solid var(--xa,var(--lamp));outline-offset:3px}
-.label{font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.label{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 
 /* ---------- room chrome (rooms set --b --t --m --l --xa and fonts on their own #id) ---------- */
-.room{background:var(--b);color:var(--t);padding-block:clamp(64px,9vw,128px);position:relative;overflow:hidden}
+.room{background:var(--b);color:var(--t);padding-block:clamp(84px,9vw,128px) clamp(64px,9vw,128px);position:relative;overflow:hidden}
 .room .label{color:var(--m)}
 .room-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 64px;align-items:start;margin-bottom:40px}
-.kicker{font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--xa)}
+.kicker{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--xa)}
 .room-name{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;margin-top:14px}
+/* The way to the real app. Each room paints it like that app's own main button. */
+.room-visit{display:inline-flex;align-items:center;min-height:48px;margin-top:40px;padding:0 24px;font-size:16px;line-height:1;text-decoration:none}
 .standfirst{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.5;max-width:52ch}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:22px;border-top:1px solid var(--l)}
 .facts div{padding:12px 14px 0 0;min-width:0}
-.facts dt{font:500 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.facts dt{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
 .facts dd{margin-top:4px;font-weight:600;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.chips span{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--l);border-radius:99px;padding:5px 10px;color:var(--m)}
+.chips span{font:500 12px/1.5 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--l);border-radius:99px;padding:5px 10px;color:var(--m)}
+.room-head>*{min-width:0}
 @media(max-width:860px){.room-head{grid-template-columns:1fr}}
 
 /* ---------- film: rooms write .stage > .scene[data-title][data-cap]; core.js builds the controls ---------- */
@@ -35,7 +38,7 @@ a{color:inherit}h1,h2,h3,h4,p,dl,dd,ul{margin:0}h1,h2,h3{text-wrap:balance}
 .film-pp:hover{border-color:var(--xa)}
 .film-chaps{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;min-width:0}
 .film-chap{position:relative;text-align:left;border:0;border-top:2px solid var(--l);background:transparent;color:var(--m);padding:10px 2px 4px;
-  font:500 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  font:500 12px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .film-chap i{position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--xa)}
 .film-chap.on{color:var(--t)}.film-chap.done i{width:100%}
 .film-chap.on i{width:100%;animation:film-fill var(--dur,7s) linear both}
@@ -43,14 +46,17 @@ a{color:inherit}h1,h2,h3,h4,p,dl,dd,ul{margin:0}h1,h2,h3{text-wrap:balance}
 @keyframes film-fill{from{width:0}}
 .film-cap{margin-top:14px;min-height:3.3em;font-size:1.05rem;line-height:1.5;max-width:74ch}
 .film-cap b{font-weight:600;color:var(--xa)}
-@media(max-width:620px){.film-chap{font-size:0;padding-top:8px}.film-chap.on{font-size:9.5px;letter-spacing:.05em}}
+/* On a phone only the current chapter is named, and it takes the room its name needs */
+@media(max-width:620px){.film-pp{min-height:44px}.film-chaps{display:flex;gap:6px}.film-chap{flex:1 1 0;min-width:22px;min-height:44px;font-size:0;padding-top:8px}.film-chap.on{flex:0 1 auto;font-size:12px;letter-spacing:.02em}}
 
 /* ---------- story: three short columns of prose ---------- */
-.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--l);border:1px solid var(--l);margin-top:44px}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--l);border:1px solid var(--l);margin-top:44px}
 .story>div{background:var(--b);padding:24px}
-.story h3{font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--xa);margin-bottom:10px}
-.story p{font-size:.98rem;line-height:1.6}
+.story h3{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--xa);margin-bottom:10px}
+.story p{font-size:1.0625rem;line-height:1.6}
 .story p+p{margin-top:.7em}
+@media(max-width:860px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}.story>div:last-child:nth-child(odd){grid-column:1/-1}.story p{max-width:62ch}}
+@media(max-width:560px){.story{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- specimens: live interactive components with placards ---------- */
 .block-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:64px 0 18px}
@@ -61,7 +67,7 @@ a{color:inherit}h1,h2,h3,h4,p,dl,dd,ul{margin:0}h1,h2,h3{text-wrap:balance}
 .spec-note{padding:16px 18px 18px;border-top:1px solid var(--l)}
 .spec-note h4{font-size:1rem;font-weight:600}
 .spec-note p{font-size:.92rem;line-height:1.5;color:var(--m);margin-top:4px}
-.spec-hint{position:absolute;right:10px;top:10px;z-index:5;font:500 9.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--l);color:var(--m);background:color-mix(in srgb,var(--b) 70%,transparent);pointer-events:none}
+.spec-hint{position:absolute;right:10px;top:10px;z-index:5;font:500 12px/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--l);color:var(--m);background:color-mix(in srgb,var(--b) 70%,transparent);pointer-events:none}
 @media(max-width:900px){.spec{grid-column:span 12}}
 
 /* ---------- engineering: diagram + notes ---------- */
@@ -73,8 +79,22 @@ a{color:inherit}h1,h2,h3,h4,p,dl,dd,ul{margin:0}h1,h2,h3{text-wrap:balance}
 .eng-notes p{font-size:.92rem;line-height:1.5;color:var(--m);margin-top:4px}
 @media(max-width:900px){.eng{grid-template-columns:1fr}}
 
-.room-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--l);font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
-.room-foot a{color:var(--t);text-decoration:none;border-bottom:1px solid var(--xa)}
+.room-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--l);font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.room-foot a{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0;color:var(--t);text-decoration:underline;text-decoration-color:var(--xa);text-underline-offset:.4em}
+
+@media(max-width:620px){
+  .facts div:last-child:nth-child(odd){grid-column:1/-1}
+  .room-visit{margin-top:24px}
+  /* One row of tools that slides sideways, so the film stays near the first screen */
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:44px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips span{flex:none}
+}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+
+/* Alias spells its A with its mark, a doorway. The letter stays in the text; only the drawing replaces it */
+.wm-a{display:inline-block;width:.604em;height:.72em;margin-right:.035em;overflow:hidden;color:transparent;background:var(--mark,#EDE7DC);
+  -webkit-mask:var(--mark-shape) 50%/100% 100% no-repeat;mask:var(--mark-shape) 50%/100% 100% no-repeat;
+  --mark-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 6 156 186' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M22 192V120A160 160 0 0 1 100 6A160 160 0 0 1 178 120V192H132V152H68V192ZM68 118A110 110 0 0 1 100 46A110 110 0 0 1 132 118Z'/%3E%3C/svg%3E")}

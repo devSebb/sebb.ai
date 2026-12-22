@@ -8,7 +8,7 @@
 // Doors: any [data-door] link floods the screen with the room's colour from
 // the point that was clicked, then opens the room.
 
-const DEFAULTS = { bg: "#0A0A0A", fg: "#E8E8E8", muted: "#8A8A86", accent: "#0ED762" };
+const DEFAULTS = { bg: "#0A0A0A", fg: "#E8E8E8", muted: "#A3A3A0", accent: "#0ED762" };
 
 function reducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +43,6 @@ function init(section) {
   const stage = section.querySelector("[data-reel-stage]");
   const still = section.querySelector("[data-reel-still]");
   const frame = section.querySelector("[data-reel-frame]");
-  const tag = section.querySelector("[data-reel-tag]");
   const wide = window.matchMedia("(min-width: 1024px)");
   let active = null;
   let filmTimer = 0;
@@ -55,8 +54,20 @@ function init(section) {
     section.style.setProperty("--ra", colors.accent);
   }
 
+  // The nav bar stands on whatever is behind it
+  function paintBar(item) {
+    const root = document.documentElement.style;
+    if (item) {
+      root.setProperty("--nav-bg", item.dataset.bg);
+      root.setProperty("--nav-fg", item.dataset.fg);
+    } else {
+      root.removeProperty("--nav-bg");
+      root.removeProperty("--nav-fg");
+    }
+  }
+
   function loadFilm(item) {
-    if (!frame || !wide.matches || reducedMotion()) return;
+    if (!frame || !wide.matches || reducedMotion() || !touching.has(item)) return;
     frame.classList.remove("is-live");
     frame.onload = () => { if (active === item) frame.classList.add("is-live"); };
     frame.src = item.dataset.film;
@@ -76,26 +87,45 @@ function init(section) {
     paint({ bg: item.dataset.bg, fg: item.dataset.fg, muted: item.dataset.muted, accent: item.dataset.accent });
     if (stage) {
       stage.href = item.dataset.href;
-      stage.dataset.doorColor = item.dataset.bg;
+      stage.dataset.doorColor = item.dataset.doorBg;
     }
     if (still) still.src = item.dataset.still;
-    if (tag) tag.textContent = item.dataset.tag;
     if (frame) frame.classList.remove("is-live");
     // Wait until the visitor settles on a product before loading its film.
     filmTimer = window.setTimeout(() => loadFilm(item), 450);
   }
 
-  // A zero-height band across the middle of the viewport: at most one item
-  // touches it at a time, and none do once the section has scrolled away.
+  // A zero-height band across the middle of the viewport. On phones the cards slide
+  // over each other, so several can touch it: the last one is the one on top.
   const touching = new Set();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) touching.add(entry.target);
       else touching.delete(entry.target);
     });
-    activate(items.find((item) => touching.has(item)) || null);
+    choose();
   }, { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
   items.forEach((item) => observer.observe(item));
+
+  function choose() {
+    const item = items.filter((other) => touching.has(other)).pop() || null, last = items[items.length - 1];
+    // Below the last product the section keeps its colours, so its end never turns black on screen
+    const past = !item && last && last.getBoundingClientRect().bottom <= window.innerHeight / 2;
+    activate(past ? last : item);
+    paintBar(item);
+  }
+  // A link can jump right over the reel without any product touching the middle
+  const arrival = new IntersectionObserver(choose, { rootMargin: "-1px" }); // resting on the edge is not arriving
+  arrival.observe(section);
+
+  // Stacked cards stick to the top of the screen. One that is taller than the screen
+  // sticks when its end comes into view instead, so nothing in it is ever covered unseen.
+  const settle = () => items.forEach((item) => {
+    item.style.top = wide.matches ? "" : `${Math.min(0, window.innerHeight - item.offsetHeight)}px`;
+  });
+  const sizes = new ResizeObserver(settle);
+  items.forEach((item) => sizes.observe(item));
+  window.addEventListener("resize", settle);
 
   document.addEventListener("click", openDoor);
   window.addEventListener("pageshow", clearFloods);
@@ -103,10 +133,15 @@ function init(section) {
   return {
     destroy() {
       observer.disconnect();
+      arrival.disconnect();
+      sizes.disconnect();
+      window.removeEventListener("resize", settle);
       window.clearTimeout(filmTimer);
       document.removeEventListener("click", openDoor);
       window.removeEventListener("pageshow", clearFloods);
       if (frame) frame.removeAttribute("src");
+      paint(DEFAULTS);
+      paintBar(null);
     }
   };
 }

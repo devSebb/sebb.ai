@@ -1,0 +1,232 @@
+# The systems behind the field record, one page each, plus the hire page and "How I work with agents".
+# Rules for this file: client names stay out, and nothing here goes beyond what was really built.
+# The figures on these pages run on invented data, and each one says so.
+cases:
+  - slug: "factory-production-scheduling"
+    figure: "schedule"
+    light: "#FFB052"
+    updated: "2026-12-22"
+    name: "The factory schedule"
+    sector: "Manufacturing"
+    status: "In production"
+    stamp: "In production · built in 8 weeks"
+    title: "A factory schedule that re-plans itself"
+    seo_title: "Production scheduling system for a plastics factory, built in 8 weeks"
+    description: "How Sebastian Burke, a forward deployed engineer in Austin, built the system that turns a plastics factory's orders into its floor schedule, from its own ERP and MES data, in 8 weeks."
+    short: "Turns a plastics factory's orders into the floor schedule. Built in 8 weeks."
+    lead: "A plastics factory planned its floor by hand, across machines, shifts and deadlines. In 8 weeks I built the system that turns its orders into the schedule. It runs in production."
+    facts:
+      - ["Built in", "8 weeks"]
+      - ["Took over", "A four-person manual process"]
+      - ["Reads", "The plant's ERP and MES data"]
+    figure_title: "Stop a machine"
+    figure_text: "Twelve invented orders on six machines, planned in your browser by the same idea: the soonest deadline goes first, on whichever machine finishes it earliest. Press a machine's name to stop it."
+    sections:
+      - title: "The problem"
+        text:
+          - "Every order passes through several machines, and every machine has a queue. Four people worked out the sequence by hand. When a machine stopped or an urgent order came in, the plan was wrong and someone had to work it out again."
+      - title: "How it decides what runs next"
+        text:
+          - "It reads the open orders and the state of the floor. Work that is already on a machine stays there. Everything else is placed one step at a time: ready and urgent first, then the soonest deadline, on the machine that will finish it earliest."
+          - "It plans with the speed each machine really runs at, measured from past production. The speed on the data sheet is only the fallback."
+      - title: "What made it hard"
+        points:
+          - ["The supervisor has to win", "People on the floor know things no database does. They can lock a job to a machine, hold an order or move it up, and the plan is rebuilt around that decision. Every change is kept."]
+          - ["A plan can't jump around", "A schedule that reshuffles all day is no use to the people following it. The current shift stays as it was planned, unless something urgent comes in."]
+          - ["It reads, and never writes", "The plant's ERP stays the source of truth. If my system stopped tomorrow, nothing in theirs would be damaged."]
+      - title: "How I know it works"
+        text:
+          - "Closed orders from the last 90 days are replayed through the scheduler. Its plan is compared with what the factory really shipped, and with the best that was possible. I'd build that check first again: it tells you when to trust the plan and when not to."
+    link: ["Try the demo", "https://showcase.noria-tech.com/en/plant"]
+    ask: "Still planning by hand?"
+
+  - slug: "collections-voice-agent"
+    figure: "calls"
+    light: "#FF7A66"
+    updated: "2026-12-22"
+    name: "The collections voice agent"
+    sector: "Financial services"
+    status: "In production"
+    stamp: "In production · thousands of calls"
+    title: "A voice agent for the calls nobody gets to"
+    seo_title: "AI voice agent for debt collection: thousands of outbound calls"
+    description: "How Sebastian Burke, a forward deployed engineer in Austin, built an AI voice agent that has placed thousands of collections calls, logs every one and hands real conversations to a person."
+    short: "Has placed thousands of outbound calls, logs every one, and hands over to a person."
+    lead: "A collections team could only reach as many people as it could dial. I built an AI voice agent that places the calls, logs and summarizes every one, and hands over to a person. It has placed thousands."
+    facts:
+      - ["Volume", "Thousands of calls"]
+      - ["Voice", "Retell, in Spanish"]
+      - ["Safeguard", "A person takes over"]
+    figure_title: "Open more lines"
+    figure_text: "One invented hour of calls. Each strip is a phone line, each burst is a call, and a light at the end means a real conversation, passed to a person. One line is one person dialling."
+    sections:
+      - title: "The problem"
+        text:
+          - "Most collections calls end in nothing: no answer, voicemail, a number that changed hands. People spent their day on those, and the team was capped by how many it could place."
+      - title: "How a campaign runs"
+        text:
+          - "The team writes the script, picks the accounts and sets the hours. Before anything dials, the system checks the list: every person needs the details that the script will say out loud. If one is missing, nothing starts."
+          - "Then it calls, only during working hours where the person lives, and never more often than the daily limit."
+      - title: "What made it hard"
+        points:
+          - ["Most calls aren't conversations", "Every call ends in one of seven results, and each has its own next step. Busy: try again soon. No answer: another time of day. Wrong number or \"don't call me\": never again."]
+          - ["Knowing when to stop", "When someone really answers, dialling for that person stops everywhere, even if they are on three lists. A person takes it from there."]
+          - ["The phone network repeats itself", "Results can arrive late or twice. Each call counts once, so nobody gets an extra call because of a duplicate message."]
+      - title: "What it changed"
+        text:
+          - "The agent works the list and the team works the answers. Every call leaves a recording, a transcript and a summary, so anyone can check what was said."
+    link: ["Try the demo", "https://showcase.noria-tech.com/en/dispatch"]
+    ask: "A call list longer than the day?"
+
+  - slug: "netsuite-hubspot-sync"
+    figure: "ledgers"
+    light: "#7FB2FF"
+    updated: "2026-12-22"
+    name: "The finance sync"
+    sector: "Public company, finance"
+    status: "Delivered"
+    stamp: "Delivered · 6 weeks"
+    title: "Two ledgers that finally agree"
+    seo_title: "NetSuite and HubSpot revenue sync with plain-English questions"
+    description: "How Sebastian Burke, a forward deployed engineer in Austin, built a NetSuite and HubSpot revenue sync for a public company in 6 weeks, with an interface that answers questions in plain English."
+    short: "Keeps NetSuite and HubSpot revenue aligned, and answers questions in plain English."
+    lead: "A public company kept its revenue in two systems, and finance matched them by hand. In 6 weeks I built the sync that keeps NetSuite and HubSpot aligned, and a way to ask it questions in plain English."
+    facts:
+      - ["Delivered in", "6 weeks"]
+      - ["Connects", "NetSuite and HubSpot"]
+      - ["Questions", "Plain English, no SQL"]
+    figure_title: "Change an invoice"
+    figure_text: "Invented records. Press an invoice on the left to correct it and watch the deal on the right follow. Or ask a question."
+    sections:
+      - title: "The problem"
+        text:
+          - "Sales looked at deals in the CRM. Finance looked at recognized revenue in the ERP. The two only lined up when someone sat down with both open."
+      - title: "How the two stay aligned"
+        text:
+          - "The ERP is the source of truth. The system reads an accounting period once it is locked, puts every line into one shape, converts it to dollars at that period's rate, finds the deal it belongs to and writes it there."
+      - title: "What made it hard"
+        points:
+          - ["Some revenue has no deal", "When a line has no clear match, the system doesn't guess. It goes on a short list for a person to decide."]
+          - ["Running it twice must change nothing", "Syncs get repeated. The same period can be loaded again without duplicating a record."]
+          - ["Finance has to be able to prove it", "Each step records what came in and what went out, so a number in the CRM can be followed back to its line in the ERP."]
+      - title: "Questions in plain English"
+        text:
+          - "On top of the matched records sits an interface that answers questions the way people ask them. Nobody has to write SQL, or wait for someone who can."
+    ask: "Two systems that never agree?"
+
+  - slug: "order-preparation-agent"
+    figure: "orders"
+    light: "#0ED762"
+    updated: "2026-12-22"
+    name: "The order agent"
+    sector: "My own stores"
+    status: "Runs twice a day"
+    stamp: "Runs twice a day · a person releases"
+    title: "An agent that waits for a person"
+    seo_title: "A browser agent that prepares orders and waits for human release"
+    description: "How Sebastian Burke, a forward deployed engineer in Austin, runs a human-in-the-loop browser agent that prepares orders for three online stores twice a day and holds anything it can't verify."
+    short: "Prepares orders for three stores twice a day, holds what it can't verify, and waits."
+    lead: "Three of my online stores print to order. Twice a day an AI agent opens the browser, reads the new orders and prepares each one. Then it stops, and a person releases them."
+    facts:
+      - ["One real day", "29 orders reviewed"]
+      - ["Prepared", "21"]
+      - ["Held", "8, each with a reason"]
+    figure_title: "Break a rule"
+    figure_text: "The 29 orders of one real day. Switch a rule off and run the day again to see what it was there for."
+    sections:
+      - title: "The problem"
+        text:
+          - "Print-on-demand orders look simple. Then a customer asks for a name, a date or another colour, and a wrong guess becomes a printed mistake."
+      - title: "How a run works"
+        text:
+          - "The agent reads the open orders, matches each product by its picture and its text, and checks every line. If all of them hold up, it prepares the order. If one doesn't, it holds the whole order and says why."
+          - "It is built on Hermes Agent, an open-source agent that works in a real browser."
+      - title: "The rules it can't break"
+        points:
+          - ["Verify or hold", "It won't touch an order with any line it can't verify."]
+          - ["One state at a time", "Each order moves through fixed steps, and only one run may write at a time."]
+          - ["No doubles", "It checks for duplicates, and it never retries blindly."]
+          - ["A person releases", "Nothing goes to print until someone approves it."]
+      - title: "How I know it works"
+        text:
+          - "Every failure so far has become a test that the next version has to pass. That is what people mean by evals: not a benchmark, but your own worst days, replayed."
+    ask: "Ready to trust an agent?"
+
+hire:
+  updated: "2026-12-22"
+  title: "Forward deployed engineer for hire in Austin, Texas"
+  seo_title: "Forward deployed engineer for hire in Austin, Texas: Sebastian Burke (devSebb)"
+  description: "Hire Sebastian Burke, a forward deployed engineer in Austin, Texas. AI agents, voice agents and internal systems, shipped into the ERP, CRM or phone lines you already run. On site in Austin or remote, in English and Spanish."
+  lead: "I'm Sebastian Burke. I go into your operation, find the work that is still done by hand, and ship the software and AI agents that take it over, inside the systems you already run."
+  terms:
+    - ["Where", "On site in Austin, remote everywhere else"]
+    - ["Languages", "English and Spanish"]
+    - ["From", "January 2027"]
+  fit:
+    yes_title: "A good fit"
+    "yes":
+      - "You run a floor, a back office or a call list, and people still do the joining-up by hand."
+      - "The data exists, even if it's in an old ERP, a CRM and somebody's spreadsheet."
+      - "You want one person who sits with the team, designs it, builds it and stays until it's used."
+      - "Or you're an AI company that needs an engineer inside a customer's operation."
+    no_title: "Not a fit"
+    "no":
+      - "You want a report about AI."
+      - "You need ten engineers next month."
+      - "The people who do the work can't spare time to show me how it's done."
+  steps:
+    - { name: "Validate", length: "90 minutes", weeks: 0.1, text: "A working session with the people who run it. You leave with an ROI model and a go or a no-go." }
+    - { name: "Diagnose", length: "2 weeks", weeks: 2, text: "I sit with each team, map the work and rank what it costs you." }
+    - { name: "Map", length: "1 week", weeks: 1, text: "Each bottleneck gets a design and a build estimate." }
+    - { name: "Build", length: "6 to 12 weeks", weeks: 12, at_least: 6, text: "Working software every week or two, in priority order, measured against the model from day one." }
+  ways:
+    - ["A project", "One system, from the first session to the day your team runs it. Through Noria, my studio."]
+    - ["A contract", "Inside your team as your forward deployed engineer, the way I work with Hatchet."]
+    - ["Fractional", "A set part of each week, when the work doesn't fill a full one."]
+  questions:
+    - ["What does a forward deployed engineer do?", "Works inside the customer's operation, not from a spec. I watch how the work is done, build against your real data, and stay until people use it."]
+    - ["How is that different from a solutions engineer or a consultant?", "A solutions engineer shows you what a product could do. A consultant tells you what to build. A forward deployed engineer builds it in your systems and puts it in production."]
+    - ["How soon would we see something?", "Working software every week or two. The factory schedule took 8 weeks and the finance sync took 6."]
+    - ["Can you work with our old ERP?", "Probably. I've built on NetSuite and HubSpot, planned a factory from its ERP and MES data, and read 7.3 million rows out of a manufacturer's legacy system."]
+    - ["How do you stop an AI agent from making an expensive mistake?", "It gets a short list of things it may do, proof it must have first, and a person who releases the result. On one real day my own agent held 8 of 29 orders rather than guess."]
+    - ["Does it have to be AI?", "No. If a script or a better form fixes it, that's what you get."]
+    - ["What does it cost?", "It depends on the system. The first session ends with the numbers, so you see them before you commit."]
+  book: "https://www.noria-tech.com/en/book-demo"
+
+agents:
+  heading: "How I work with agents"
+  lead: "I treat them like a crew: clear jobs, someone checking the work, and a person who signs it off."
+  crews:
+    - name: "OpenCode"
+      role: "My engineering team"
+      text: "Eighteen agents, each with one job. One leads, several write, the reviewers can only read, and one looks for security holes. I set the team up on 9 December 2026. The next evening it built Goal Diggers with me, and we won."
+      link: ["Goal Diggers", "/projects/goal-diggers"]
+    - name: "Hermes Agent"
+      role: "My back office"
+      text: "It prepares orders for three online stores twice a day, holds whatever it can't verify, and waits for a person to release them."
+      link: ["The order agent", "/work/order-preparation-agent"]
+    - name: "Claude Code and Codex"
+      role: "My daily tools"
+      text: "I build with both. At Hatchet, the marketing team publishes its own site through Claude Code, behind five checks."
+      link: ["Hatchet", "/projects/hatchet"]
+  # The game's own history for the evening of 10 December 2026: minutes after 18:40, lines added (lockfiles left out)
+  evening:
+    title: "One evening, 14 commits"
+    text: "The night OpenCode and I built Goal Diggers, from the game's own history. Each post is a commit. The taller it is, the more lines it added."
+    from: "18:40"
+    to: "19:57"
+    commits:
+      - [0, 322, "An empty Next.js app"]
+      - [4, 367, "The rules of the simulation, and the look"]
+      - [8, 1, "One line, so that it can deploy"]
+      - [16, 3481, "Version 1: a live 3D town, the engine and the leaderboard"]
+      - [21, 1596, "Panels that stay readable over the town"]
+      - [24, 27, "Locking down the API"]
+      - [32, 153, "Fixes that the reviewer asked for"]
+      - [47, 1449, "A bigger town, and funnier robots"]
+      - [64, 1079, "The design round"]
+      - [68, 146, "A warehouse door that rolls up"]
+      - [70, 513, "Engine 2, and a coach after each shift"]
+      - [74, 84, "Clearer words on the first page"]
+      - [74, 370, "A safer leaderboard"]
+      - [77, 3, "The last change"]

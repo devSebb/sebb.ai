@@ -1,147 +1,76 @@
-<%# Resume Page — Editorial grid layout %>
-<div data-animate="resume">
-  <%# Header %>
-  <section class="section-room py-24 md:py-32">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-      <div>
-        <span class="meta-label block mb-6">Resume</span>
-        <h1 class="font-display font-extrabold text-display-xl text-surface-light resume-title">
-          <%= @identity[:name] %>
-        </h1>
-        <p class="text-body-lg text-surface-light mt-6">Sebastian Burke · <%= @identity[:role_line] %></p>
-        <p class="meta-label mt-3"><%= @identity[:location_label] %> · <%= @identity[:availability] %></p>
-        <p class="text-body-lg text-muted resume-copy leading-relaxed max-w-3xl mt-8"><%= @resume[:summary] %></p>
-        <p class="text-body text-surface-light mt-6 print:hidden">The same systems on one page, with their numbers: <a href="<%= field_record_path %>" class="text-accent hover-underline" data-turbo="false">Read the field record →</a></p>
-      </div>
-      <button type="button"
-              class="btn-magnetic self-start md:self-auto print:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-black"
-              data-magnetic
-              data-controller="print"
-              data-action="print#now">
-        Save as PDF
-      </button>
-    </div>
-  </section>
+<%# The résumé: one sheet lying on the wall. The same sheet, printed, is /resume.pdf (script/resume_pdf) %>
+<div class="daylight cv-wall">
+  <aside class="cv-side">
+    <p class="cv-heading">Resume</p>
+    <p>One page. The PDF is this same sheet.</p>
+    <p class="cv-actions">
+      <a class="button button-send" href="/resume.pdf" download="Sebastian-Burke-Forward-Deployed-Engineer-Resume.pdf" data-turbo="false">Download the PDF</a>
+      <a class="button" href="<%= root_path %>#contact">Write to me</a>
+    </p>
+    <p class="cv-more">
+      <a href="<%= hire_path %>">How to hire me</a>
+      <a href="<%= field_record_path %>" data-turbo="false">The field record: each system with its numbers</a>
+    </p>
+  </aside>
 
-  <%# Experience %>
-  <section class="section-room py-16 md:py-24 border-t border-border">
-    <span class="meta-label block mb-12">Experience</span>
-    <div class="space-y-0">
-      <% @resume[:experience].each_with_index do |item, index| %>
-        <div class="resume-item grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 <%= 'border-t border-border' unless index == 0 %>">
-          <div class="md:col-span-3">
-            <span class="meta-label"><%= item[:date_label] %></span>
-          </div>
-          <div class="md:col-span-9">
-            <h3 class="font-display font-bold text-display-md text-surface-light mb-4"><%= item[:title] %></h3>
-            <ul class="space-y-2">
-              <% item[:bullets].each do |bullet| %>
-                <li class="text-body text-muted resume-copy leading-relaxed flex gap-3">
-                  <span class="text-accent mt-2 flex-shrink-0">&#8226;</span>
-                  <span><%= bullet %></span>
-                </li>
-              <% end %>
-            </ul>
-          </div>
+  <article class="cv">
+    <header class="cv-top">
+      <h1><%= @person[:name] %></h1>
+      <p class="cv-role"><%= @identity[:role_line] %></p>
+      <p><%= @person[:city] %> · English and Spanish · <%= @identity[:availability] %></p>
+      <ul class="cv-reach">
+        <li><a href="mailto:contact@sebb.ai">contact@sebb.ai</a></li>
+        <li><a href="<%= root_url(protocol: "https", host: "sebb.ai", port: nil) %>">sebb.ai</a></li>
+        <li><a href="<%= @links[:github] %>"><%= @links[:github].delete_prefix("https://") %></a></li>
+        <li><a href="<%= @links[:linkedin] %>"><%= @links[:linkedin].delete_prefix("https://www.").chomp("/") %></a></li>
+      </ul>
+    </header>
+    <p class="cv-summary"><%= @resume[:summary] %></p>
+
+    <section>
+      <h2>Experience</h2>
+      <% @resume[:experience].each do |job| %>
+        <div class="cv-item">
+          <h3><%= job[:title] %>, <span><%= job[:company] %></span></h3>
+          <p class="cv-when"><% if job[:kind] %><b><%= job[:kind] %></b> <% end %><%= job[:date_label] %></p>
+          <ul>
+            <% job[:bullets].each do |bullet| %>
+              <li><% if bullet.is_a?(Hash) %><strong><%= bullet[:lead] %></strong> <%= bullet[:text] %><% else %><%= bullet %><% end %></li>
+            <% end %>
+          </ul>
         </div>
       <% end %>
-    </div>
-  </section>
+    </section>
 
-  <%# Projects %>
-  <section class="section-room py-16 md:py-24 border-t border-border">
-    <span class="meta-label block mb-12">Projects</span>
-    <div class="space-y-0">
-      <% @resume[:projects].each_with_index do |item, index| %>
-        <div class="resume-item grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 <%= 'border-t border-border' unless index == 0 %>">
-          <div class="md:col-span-3">
-            <a href="<%= item[:link] %>" target="_blank" rel="noopener" class="meta-label hover:text-accent transition-colors"><%= item[:domain] %> ↗</a>
-          </div>
-          <div class="md:col-span-9">
-            <h3 class="font-display font-bold text-display-md text-surface-light mb-4"><%= item[:title] %></h3>
-            <% if item[:award] %>
-              <p class="mb-4"><a href="<%= item[:award_link] %>" target="_blank" rel="noopener" class="text-body-lg text-accent hover-underline"><%= item[:award] %> ↗</a></p>
-            <% end %>
-            <ul class="space-y-2">
-              <% item[:bullets].each do |bullet| %>
-                <li class="text-body text-muted resume-copy leading-relaxed flex gap-3">
-                  <span class="text-accent mt-2 flex-shrink-0">&#8226;</span>
-                  <span><%= bullet %></span>
-                </li>
-              <% end %>
-            </ul>
-          </div>
+    <section>
+      <h2>Projects</h2>
+      <% @resume[:projects].each do |project| %>
+        <div class="cv-item">
+          <h3><%= project[:title] %><% if project[:award] %>, <a href="<%= project[:award_link] %>" target="_blank" rel="noopener"><%= project[:award] %></a><% end %></h3>
+          <p class="cv-when"><a href="<%= project[:link] %>" target="_blank" rel="noopener"><%= project[:domain] %></a></p>
+          <% project[:bullets].each do |bullet| %><p class="cv-text"><%= bullet %></p><% end %>
         </div>
       <% end %>
-    </div>
-  </section>
+    </section>
 
-  <%# Education %>
-  <section class="section-room py-16 md:py-24 border-t border-border">
-    <span class="meta-label block mb-12">Education</span>
-    <div class="space-y-0">
-      <% @resume[:education].each_with_index do |item, index| %>
-        <div class="resume-item grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 <%= 'border-t border-border' unless index == 0 %>">
-          <div class="md:col-span-3">
-            <span class="meta-label"><%= item[:date_label] %></span>
-          </div>
-          <div class="md:col-span-9">
-            <h3 class="font-display font-bold text-display-md text-surface-light mb-2"><%= item[:title] %></h3>
-            <% if item[:subtitle] %>
-              <p class="text-body text-muted resume-copy mb-4"><%= item[:subtitle] %></p>
-            <% end %>
-            <% if item[:bullets] %>
-              <ul class="space-y-2">
-                <% item[:bullets].each do |bullet| %>
-                  <li class="text-body text-muted resume-copy leading-relaxed flex gap-3">
-                    <span class="text-accent mt-2 flex-shrink-0">&#8226;</span>
-                    <span><%= bullet %></span>
-                  </li>
-                <% end %>
-              </ul>
-            <% end %>
-            <% if item[:details] %>
-              <% item[:details].each do |detail| %>
-                <p class="text-body text-muted resume-copy mt-2"><%= detail %></p>
-              <% end %>
-            <% end %>
-          </div>
+    <section>
+      <h2>Skills</h2>
+      <dl>
+        <% @resume[:skills].each do |group| %>
+          <div><dt><%= group[:name] %></dt><dd><%= group[:text] %></dd></div>
+        <% end %>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <% @resume[:education].each do |school| %>
+        <div class="cv-item">
+          <h3><%= school[:title] %>, <span><%= school[:company] %></span></h3>
+          <p class="cv-when"><%= school[:date_label] %></p>
+          <% if school[:note] %><p class="cv-text"><%= school[:note] %></p><% end %>
         </div>
       <% end %>
-    </div>
-  </section>
-
-  <%# Skills %>
-  <section class="section-room py-16 md:py-24 border-t border-border">
-    <span class="meta-label block mb-12">Skills</span>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-      <div>
-        <h3 class="font-display font-bold text-display-md text-surface-light mb-6">Technical</h3>
-        <div class="flex flex-wrap gap-3">
-          <% @resume[:technical_skills].each do |skill| %>
-            <span class="resume-item px-4 py-2 bg-surface-dark rounded text-body text-surface-light border border-transparent transition-colors duration-300 hover:border-accent/40 cursor-default"><%= skill %></span>
-          <% end %>
-        </div>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-display-md text-surface-light mb-6">AI and agents</h3>
-        <ul class="space-y-3">
-          <% @resume[:ai_skills].each do |skill| %>
-            <li class="resume-item text-body text-muted resume-copy flex gap-3">
-              <span class="text-accent flex-shrink-0">&#8226;</span>
-              <span><%= skill %></span>
-            </li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <%# Footer %>
-  <section class="section-room py-8 border-t border-border">
-    <div class="flex items-center justify-between">
-      <span class="meta-label">&copy; <%= @identity[:footer_copyright_year] %> <%= @identity[:name] %></span>
-      <span class="meta-label">Built with Rails, GSAP & too much mate</span>
-    </div>
-  </section>
+    </section>
+  </article>
 </div>

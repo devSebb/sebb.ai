@@ -1,0 +1,14 @@
+<figure class="section model schedule" data-figure="schedule">
+  <figcaption>
+    <h2><%= item[:figure_title] %></h2>
+    <p><%= item[:figure_text] %></p>
+  </figcaption>
+  <div class="model-tools" role="group" aria-label="How the orders are sequenced">
+    <button type="button" data-sequence="due" aria-pressed="true">Planned</button>
+    <button type="button" data-sequence="arrival" aria-pressed="false">First come, first served</button>
+  </div>
+  <p class="model-read" data-read role="status"></p>
+  <div class="sched" data-board></div>
+  <div class="sched-orders" role="group" aria-label="The twelve orders" data-orders></div>
+  <p class="model-note data" data-note></p>
+</figure>

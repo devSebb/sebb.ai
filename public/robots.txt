@@ -1,5 +1,6 @@
+# Everyone is welcome: search engines, AI assistants and the agents people send here.
+# A plain-text version of the site is at https://sebb.ai/llms.txt
 User-agent: *
 Allow: /
-Disallow: /projects/*/film
 
 Sitemap: https://sebb.ai/sitemap.xml

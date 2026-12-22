@@ -3,6 +3,7 @@ require "yaml"
 module Portfolio
   class Content
     FILE_PATH = Rails.root.join("config/content/portfolio.yml").freeze
+    WORK_PATH = Rails.root.join("config/content/work.yml").freeze
 
     class << self
       def data
@@ -15,8 +16,20 @@ module Portfolio
         symbolized
       end
 
+      # The case pages, the hire page and the section on agents
+      def work
+        return @work if !Rails.env.development? && @work
+
+        @work = YAML.safe_load_file(WORK_PATH, aliases: false).deep_symbolize_keys
+      end
+
+      def cases = work.fetch(:cases)
+      def case_by_slug(slug) = cases.find { |item| item[:slug] == slug.to_s }
+      def hire = work.fetch(:hire)
+      def agents = work.fetch(:agents)
+
       def reload!
-        @data = nil
+        @data = @work = nil
         data
       end
 

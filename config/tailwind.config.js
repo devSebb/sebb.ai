@@ -22,7 +22,7 @@ module.exports = {
           light: '#E8E8E8',
           white: '#F5F5F0',
         },
-        muted: '#6B6B6B',
+        muted: '#A3A3A0',
         border: '#2A2A2A',
       },
       fontFamily: {

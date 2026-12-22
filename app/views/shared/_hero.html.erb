@@ -1,49 +1,47 @@
-<%# Entrance — the lobby. Quiet and dark; the only colour is the lit windows. %>
-<section class="section-room flex flex-col justify-between min-h-screen relative" id="hero" data-animate="hero">
-  <%# Architectural floor grid — canvas dot field behind the hero content %>
-  <canvas class="absolute inset-0 w-full h-full pointer-events-none" data-hero-grid aria-hidden="true"></canvas>
+<%# The wall. The name stands off it, and the real sun over Austin throws its shadow.
+    After dark one of the seven rooms lights it instead. See app/javascript/light. %>
+<div class="entrance" data-entrance>
+<section class="wall" id="hero" data-wall <%= "data-tools" unless Rails.env.production? %>>
+  <canvas class="wall-canvas" data-wall-canvas aria-hidden="true"></canvas>
 
-  <%# Top: wall label %>
-  <div class="relative pt-28 md:pt-36 hero-meta">
-    <span class="meta-label block"><%= @about[:hero_description] %></span>
-  </div>
-
-  <%# Center: the name, with a ghost layer for depth, and one fixed line %>
-  <div class="flex-grow flex flex-col justify-center relative">
-    <div class="relative">
-      <div class="heading-display hero-title-back absolute inset-0 flex items-center opacity-[0.08] select-none pointer-events-none" aria-hidden="true">
-        <%= @identity[:name] %>
-      </div>
-      <h1 class="heading-display hero-title-front relative" data-hero-title>
-        <%= @identity[:name] %>
-      </h1>
+  <div class="wall-top">
+    <p class="wall-status" data-wall-status data-wall-text></p>
+    <div class="day-side" data-wall-text>
+      <label for="day-track">Drag the day</label>
+      <button type="button" class="day-now" data-wall-now hidden>Back to now</button>
     </div>
-
-    <p class="hero-role relative mt-6 text-body-lg md:text-[1.6rem] md:leading-snug text-surface-light max-w-2xl">
-      <%= @about[:hero_line] %>
-    </p>
-  </div>
-
-  <%# Bottom row: lit windows into the rooms, and the scroll cue %>
-  <div class="relative flex items-end justify-between gap-8 pb-10 md:pb-14">
-    <div class="hero-tagline min-w-0 flex-1">
-      <span class="meta-label block mb-3">Now showing</span>
-      <div class="hero-windows">
-        <% @projects.each_with_index do |project, index| %>
-          <a href="<%= project_path(project[:slug]) %>" class="hero-window" data-door data-turbo="false"
-             data-door-color="<%= project[:theme_bg] %>" data-cursor-text="Enter"
-             style="--c:<%= project[:theme_color] == "#FFFFFF" ? project[:theme_bg] : project[:theme_color] %>"
-             aria-label="<%= project[:name] %>: <%= project[:tagline] %>">
-            <%= image_tag "rooms/#{project[:slug]}.jpg", alt: "", width: 320, height: 200, loading: "eager", decoding: "async" %>
-            <span class="hero-window-label"><%= "%03d" % (index + 1) %></span>
-          </a>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="hidden sm:flex flex-col items-center gap-3 hero-scroll-cue">
-      <span class="meta-label">Scroll</span>
-      <div class="w-[1px] h-12 bg-accent animate-scroll-line"></div>
+    <div class="day">
+      <input class="day-track" id="day-track" type="range" min="0" max="1439" step="1" value="720" data-wall-day>
     </div>
   </div>
+
+  <div class="wall-mid">
+    <h1>
+      <span class="wall-line" data-wall-text><%= @about[:hero_line] %></span>
+      <span class="wall-name" data-wall-letters><% @identity[:name].split(/(?=[A-Z])/, 2).each do |part| %><span><%= part %></span><% end %></span>
+    </h1>
+  </div>
+
+  <p class="wall-room" data-wall-room data-wall-text><%= @about[:hero_description] %></p>
+
+  <%# The floor keeps the space that the doors' tops stand in %>
+  <div class="floor" data-floor></div>
+  <nav class="doors" aria-label="The seven rooms" data-wall-doors>
+    <% @projects.each_with_index do |project, index| %>
+      <% light = project[:theme_color] == "#FFFFFF" ? project[:theme_bg] : project[:theme_color] %>
+      <a class="door door-<%= project[:slug] %>" href="<%= project_path(project[:slug]) %>" style="--c:<%= light %>;--bg:<%= project[:theme_bg] %>;--fg:<%= project[:theme_fg] %>"
+         data-wall-door data-slug="<%= project[:slug] %>" data-name="<%= project[:name] %>" data-light="<%= light %>"
+         data-door data-turbo="false" data-door-color="<%= room_paint(project)[:bg] %>"
+         aria-label="<%= project[:name] %>: <%= project[:tagline] %>">
+        <span class="door-in">
+          <%= door_art project[:slug] %>
+          <span class="door-label"><%= project[:name] %></span>
+          <span class="door-name" style="<%= project[:name_font] %>;--len:<%= project[:name].length %>"><%= room_name(project) %></span>
+        </span>
+      </a>
+    <% end %>
+  </nav>
+  <%# Seven rooms, seven letters. Only the opening uses them; the heading above is the real name %>
+  <p class="letters" aria-hidden="true"><% @projects.zip(@identity[:name].chars).each do |project, letter| %><span data-letter style="--fg:<%= project[:theme_fg] %>"><%= letter %></span><% end %></p>
 </section>
+</div>

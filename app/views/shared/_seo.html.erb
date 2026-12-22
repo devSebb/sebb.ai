@@ -3,8 +3,9 @@
 <% image_url = "#{ApplicationHelper::SITE_URL}#{asset_path(meta[:image])}" %>
 <title><%= meta[:title] %></title>
 <meta name="description" content="<%= meta[:description] %>">
-<link rel="canonical" href="<%= canonical_url %>">
+<% unless meta[:noindex] %><link rel="canonical" href="<%= canonical_url %>"><% end %>
 <% if meta[:noindex] %><meta name="robots" content="noindex"><% end %>
+<% if meta[:markdown] %><link rel="alternate" type="text/markdown" href="<%= meta[:markdown] %>"><% end %>
 <meta property="og:site_name" content="devSebb">
 <meta property="og:type" content="<%= meta[:type] %>">
 <meta property="og:title" content="<%= meta[:title] %>">

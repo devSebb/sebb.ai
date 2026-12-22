@@ -1,0 +1,6 @@
+<%# Windows onto the systems (helpers/system_art_helper.rb). The whole card is one link %>
+<ul class="case-links" data-figure="windows">
+  <% cases.each do |item| %>
+    <li style="--lamp:<%= item[:light] %>"><a href="<%= work_path(item[:slug]) %>"><span class="case-window"><%= system_art(item[:figure]) %></span><span class="case-words"><strong><%= item[:name] %></strong><span><%= item[:short] %></span></span></a></li>
+  <% end %>
+</ul>

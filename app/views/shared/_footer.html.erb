@@ -1,0 +1,7 @@
+<%# The last line of a page that has no contact section of its own %>
+<% identity = Portfolio::Content.identity %>
+<footer class="section footer">
+  <p>&copy; <%= identity[:footer_copyright_year] %> <%= identity[:name] %></p>
+  <p><%= identity[:availability] %></p>
+  <p><%= identity[:location_label] %></p>
+</footer>

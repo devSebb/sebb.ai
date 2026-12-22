@@ -297,7 +297,7 @@
 #noria .sp-field canvas{position:absolute;inset:0;width:100%;height:100%}
 #noria .sp-field .ring{position:absolute;left:50%;top:50%;width:min(92%,520px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.6;pointer-events:none}
 #noria .fl-ui{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-#noria .fl-read{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
+#noria .fl-read{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
 #noria .fl-read span:first-child,#noria .fl-read b{color:#00e5ff;font-weight:500}
 #noria .fl-ui button{flex:none;border:1px solid rgba(242,242,240,.2);background:rgba(10,10,10,.7);border-radius:99px;padding:8px 14px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 #noria .fl-ui button:hover{border-color:#00e5ff;color:#00e5ff}
@@ -314,7 +314,7 @@
 #noria .lg-tog button[aria-pressed="true"]{color:var(--on)}
 #noria .lg-url{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 22px;padding:8px 0;border-block:1px solid var(--hl);font:400 11px var(--mono);letter-spacing:.06em;color:var(--mu)}
 #noria .lg-url b{color:var(--ac);font-weight:500}
-#noria .lg-url button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hl);background:none;border-radius:99px;padding:6px 12px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+#noria .lg-url button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hl);background:none;border-radius:99px;padding:6px 12px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 #noria .lg-url button i{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
 #noria .lg-url button:hover{border-color:var(--ac)}
 #noria .lg-tag{font:400 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
@@ -327,18 +327,18 @@
 @keyframes noria-swap{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
 /* slots */
 #noria .sp-slot{padding:22px;display:flex;flex-direction:column;background-image:radial-gradient(rgba(242,242,240,.1) 1px,transparent 1.5px);background-size:26px 26px}
-#noria .sl-lab{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a3a3a0;margin-bottom:8px;padding-right:120px}
+#noria .sl-lab{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a3a3a0;margin-bottom:8px;padding-right:120px}
 #noria .sl-lab em{display:block;font-style:normal;letter-spacing:.06em;text-transform:none;color:#8f8f8c;margin-top:3px}
 #noria .sl-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 #noria .sl-row button{border:1px solid rgba(242,242,240,.14);background:#0a0a0a;border-radius:12px;padding:8px 12px;font-size:13px}
 #noria .sl-row button:hover{border-color:rgba(242,242,240,.4)}
 #noria .sl-row button[aria-pressed="true"]{border-color:#00e5ff;background:rgba(0,229,255,.1);color:#00e5ff}
 #noria .sl-read{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 14px;background:#0a0a0a;border:1px solid rgba(242,242,240,.12);border-radius:14px;padding:12px 14px;margin-bottom:14px}
-#noria .sl-read dt{font:400 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
+#noria .sl-read dt{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
 #noria .sl-read dd{font:500 12.5px var(--mono);margin-top:3px;color:#f2f2f0}
 #noria .sl-read div:last-child dd{color:#00e5ff}
 #noria .sl-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;align-content:start;flex:1}
-#noria .sl-out h5{grid-column:1/-1;margin:4px 0 0;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
+#noria .sl-out h5{grid-column:1/-1;margin:4px 0 0;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
 #noria .sl-out button{border:1px solid rgba(242,242,240,.12);background:#0a0a0a;border-radius:12px;padding:8px 2px;font-size:12.5px;font-variant-numeric:tabular-nums;animation:noria-chip .4s var(--ease) calc(var(--i)*18ms) backwards}
 #noria .sl-out button:hover{border-color:#00e5ff;background:rgba(0,229,255,.1)}
 #noria .sl-out button[aria-pressed="true"]{border-color:#00e5ff;background:rgba(0,229,255,.16);color:#00e5ff}
@@ -349,7 +349,7 @@
 #noria .crew{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 #noria .pc{border:1px solid rgba(242,242,240,.12);border-radius:24px;background:#0a0a0a;padding:14px;display:flex;flex-direction:column;transition:border-color .3s;min-width:0}
 #noria .pc:hover,#noria .pc:focus-within{border-color:var(--ca)}
-#noria .pc-top{display:flex;justify-content:space-between;font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#a3a3a0;margin-bottom:10px}
+#noria .pc-top{display:flex;justify-content:space-between;font:400 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#a3a3a0;margin-bottom:10px}
 #noria .pc-top span:last-child{color:var(--ca);display:inline-flex;align-items:center;gap:6px}
 #noria .pc-top span:last-child::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ca);animation:noria-pulse 1.6s ease-in-out infinite}
 #noria .av{position:relative;display:block;width:100%;aspect-ratio:1;border:1px solid rgba(242,242,240,.12);border-radius:16px;background:#0d0e0d;overflow:hidden;padding:0}
@@ -366,21 +366,21 @@
 #noria .pc:hover .av svg,#noria .av:focus-visible svg{animation:noria-glitch .32s steps(1,end) infinite;filter:drop-shadow(1.5px 0 rgba(255,59,31,.75)) drop-shadow(-1.5px 0 rgba(0,229,255,.75))}
 @keyframes noria-glitch{0%{transform:translate(0,0)}20%{transform:translate(-3px,1px);clip-path:inset(12% 0 55% 0)}40%{transform:translate(3px,-1px);clip-path:inset(60% 0 8% 0)}60%{transform:translate(-1px,0);clip-path:none}80%{transform:translate(2px,1px);clip-path:inset(30% 0 30% 0)}100%{transform:translate(0,0)}}
 #noria .pc h5{margin:14px 0 0;font-size:22px;font-weight:400;letter-spacing:-.03em;line-height:1.05}
-#noria .pc-role{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ca);margin-top:6px}
+#noria .pc-role{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ca);margin-top:6px}
 #noria .pc ul{list-style:none;margin:12px 0 12px;padding:12px 0 0;border-top:1px solid rgba(242,242,240,.12);display:grid;gap:7px}
-#noria .pc li{display:grid;grid-template-columns:68px 1fr;align-items:center;gap:8px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a3a3a0}
+#noria .pc li{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a3a3a0}
 #noria .pc li span{display:flex;gap:2px}
 #noria .pc li i{flex:1;height:9px;background:rgba(242,242,240,.12)}
 #noria .pc li i.f{background:var(--ca)}
 #noria .pc.boot li i{animation:noria-boot .15s var(--d) backwards}
 #noria .pc-sp{margin-top:auto;padding-top:10px;border-top:1px solid rgba(242,242,240,.12)}
-#noria .pc-sp span{font:400 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a3a3a0}
+#noria .pc-sp span{font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a3a3a0}
 #noria .pc-sp p{font:italic 400 16px/1.25 var(--serif);margin-top:4px}
 
 /* ============ UNDER THE FLOOR ============ */
 #noria .eng-diagram{background:#0a0a0a;background-image:radial-gradient(rgba(242,242,240,.09) 1px,transparent 1.5px);background-size:26px 26px}
 #noria .dg{padding:20px;display:flex;flex-direction:column;gap:18px;height:100%}
-#noria .dg-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
+#noria .dg-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a0}
 #noria .dg-leg span{display:inline-flex;align-items:center;gap:7px}
 #noria .dg-leg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 #noria .dg-leg em{margin-left:auto;font-style:normal;color:#27e0a2}
@@ -393,11 +393,11 @@
 #noria .dg-nodes li:last-child::after{display:none}
 @keyframes noria-wire{to{background-position:8px 0}}
 @keyframes noria-node{0%,9%{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}13%,100%{border-color:rgba(242,242,240,.14);box-shadow:none}}
-#noria .dg-nodes span{font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+#noria .dg-nodes span{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 #noria .dg-nodes b{display:block;font:500 11.5px/1.3 var(--mono);margin-top:6px;overflow-wrap:anywhere}
 #noria .dg-nodes p{font-size:12.5px;line-height:1.45;color:#a3a3a0;margin-top:6px}
 #noria .dg-trace{border-top:1px solid rgba(242,242,240,.12);padding-top:14px}
-#noria .dg-trace .tag{font-size:10px;color:#a3a3a0}
+#noria .dg-trace .tag{font-size:11px;color:#a3a3a0}
 #noria .dg-trace div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
 #noria .dg-trace code{font:400 11.5px var(--mono);border:1px solid rgba(242,242,240,.14);border-radius:99px;padding:6px 11px;background:#0a0a0a}
 #noria .dg-trace code.hi{border-color:#00e5ff;color:#00e5ff}
@@ -415,3 +415,8 @@
   #noria .sl-read{grid-template-columns:1fr 1fr}
   #noria .fl-ui{flex-direction:column;align-items:flex-start}
 }
+
+/* Same button as "Book a call" on noria-tech.com */
+#noria .room-visit{border-radius:99px;background:#00e5ff;color:#0a0a0a;font-weight:500;letter-spacing:-.025em;transition:background-color .2s}
+#noria .room-visit:hover{background:#5ceeff}
+#noria .dg-leg,#noria .dg-trace .tag{font-size:11.5px;letter-spacing:.08em}

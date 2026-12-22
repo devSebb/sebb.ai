@@ -1,7 +1,8 @@
 <section class="room" id="click">
  <div class="wrap">
   <header class="room-head">
-    <div><span class="kicker">Nº <%= "%03d" % @position %> · Design and build</span><h2 class="room-name">Click</h2></div>
+    <div><span class="kicker">Nº <%= "%03d" % @position %> · Design and build</span><h1 class="room-name">Click</h1>
+      <a class="room-visit" href="https://www.clickmedia.group" target="_blank" rel="noopener">Visit clickmedia.group ↗</a></div>
     <div>
       <p class="standfirst">An influencer-marketing and talent-management agency needed one site for two audiences: brands who want campaigns and creators who want representation. I designed and built it around the agency's idea of audience intelligence, which means mapping where a brand's audience and a creator's community overlap before any money is spent.</p>
       <dl class="facts">
@@ -15,7 +16,7 @@
     </div>
   </header>
 
-  <div class="film" data-film>
+  <div class="film" data-film data-nosnippet role="group" aria-label="Demonstration of <%= @project[:name] %>, with sample figures">
     <div class="stage">
 
       <!-- 1 · HERO -->
@@ -184,7 +185,7 @@
 
   <div class="block-title"><h3>Specimens</h3><span class="label">Live components. Touch them.</span></div>
   <div class="specimens">
-    <article class="spec" style="--span:7"><div class="spec-live sp-sig"><span class="spec-hint">Move the cursor · switch modes</span>
+    <article class="spec" style="--span:7"><div data-nosnippet class="spec-live sp-sig"><span class="spec-hint">Move the cursor · switch modes</span>
         <canvas class="sig" aria-hidden="true"></canvas>
         <div class="sg-copy"><p class="eb pill"><i>●</i> data-signal</p><p class="disp sg-mode" data-sg-name>Overlap</p><p class="sg-desc" data-sg-desc></p><p class="eb sg-cfg" data-sg-cfg></p></div>
         <div class="sg-btns" role="group" aria-label="Particle mode">
@@ -192,20 +193,20 @@
         </div></div>
       <div class="spec-note"><h4>Signal canvas</h4><p>One particle simulation sits behind the entire site. Each section declares a mode and the field re-forms to match: a tilted nebula behind the hero, a faint scatter behind case studies. Particles step away from the cursor.</p></div></article>
 
-    <article class="spec" style="--span:5"><div class="spec-live sp-jr"><span class="spec-hint">Hover or focus</span>
+    <article class="spec" style="--span:5"><div data-nosnippet class="spec-live sp-jr"><span class="spec-hint">Hover or focus</span>
         <div class="jr" data-jr>
           <button type="button" class="jp ja" data-side="a"><span class="eb pill"><i>01</i> For brands</span><span class="disp jh">I'm a <span class="circ">Brand<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M148 8C86 6 22 26 10 58c-11 30 44 54 128 55 79 1 148-19 152-51 4-27-46-49-118-53"/></svg></span></span><span class="jb">Make smarter creator decisions before a dollar is spent.</span><span class="jl2"><span>▸ Audience mapping</span><span>▸ Creator selection</span><span>▸ Measurement</span></span><span class="btn gh">Plan a Campaign <i>→</i></span></button>
           <button type="button" class="jp jbx" data-side="b"><span class="eb pill"><i>02</i> For creators</span><span class="disp jh ol">I'm a Creator</span><span class="jb">Build a business that outlasts the algorithm.</span><span class="jl2"><span>▸ Representation</span><span>▸ Brand partnerships</span><span>▸ Ventures</span></span><span class="btn gh">Join the Roster <i>→</i></span></button>
         </div></div>
       <div class="spec-note"><h4>Journey doors</h4><p>Two full-height buttons share one grid. The grid's column sizes change when either side is hovered or focused, so the split works with a keyboard and needs no script. Brands get the hand-drawn circle and creators get outlined capitals.</p></div></article>
 
-    <article class="spec" style="--span:5"><div class="spec-live sp-loop"><span class="spec-hint">Step through</span>
+    <article class="spec" style="--span:5"><div data-nosnippet class="spec-live sp-loop"><span class="spec-hint">Step through</span>
         <div class="dia" data-dia="spec"></div>
         <div class="lp-read frame" aria-live="polite"><p class="eb"><i>◉</i> <span data-lp-n>01</span> · <span data-lp-sub></span></p><p class="disp lp-t" data-lp-t></p><p class="lp-b" data-lp-b></p></div>
         <div class="lp-ctl"><button type="button" class="chip" data-lp="prev">← Back</button><span class="lp-nums" role="group" aria-label="Step"></span><button type="button" class="chip" data-lp="next">Next →</button></div></div>
       <div class="spec-note"><h4>Intelligence loop</h4><p>The six-step cycle from the home page. Lines and dots are SVG, and both read their positions from the same constants, so a label can never drift from its dot. On the site, scroll position drives the same steps.</p></div></article>
 
-    <article class="spec" style="--span:7"><div class="spec-live sp-dir"><span class="spec-hint">Type · filter · sort</span>
+    <article class="spec" style="--span:7"><div data-nosnippet class="spec-live sp-dir"><span class="spec-hint">Type · filter · sort</span>
         <div class="dir-url"><span class="dots"><i></i><i></i><i></i></span><code data-dir-url>/talent</code></div>
         <input class="dir-q" type="search" placeholder="Search handle, niche, region…" aria-label="Search sample creators" data-dir-q>
         <div class="fr"><span class="eb fl">Category</span><div class="chs" data-dir-cat></div></div>

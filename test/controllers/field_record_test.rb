@@ -12,8 +12,9 @@ class FieldRecordTest < ActionDispatch::IntegrationTest
     assert_select "link[rel=canonical][href=?]", "https://sebb.ai/field-record"
     assert_select "meta[property='og:image'][content=?]", "https://sebb.ai#{ActionController::Base.helpers.asset_path("og/field-record.jpg")}"
     assert_select "script[type='application/ld+json']" do |scripts|
-      person = JSON.parse(scripts.first.text)
-      assert_equal "Person", person["@type"]
+      profile = JSON.parse(scripts.first.text)
+      person = profile["mainEntity"]
+      assert_equal %w[ProfilePage Person], [ profile["@type"], person["@type"] ]
       assert_equal "Sebastian Burke", person["name"]
     end
     assert_select "script[defer][src*='field_record']"
@@ -93,16 +94,16 @@ class FieldRecordTest < ActionDispatch::IntegrationTest
 
   test "the menu, practice, resume and sitemap lead to the field record" do
     get root_url
-    assert_select "[data-menu-link]", count: 6
-    assert_select "[data-menu-link][href=?][data-turbo=false]", field_record_path, text: /03\s+Field record/
+    assert_select "[data-menu-link]", count: 7
+    assert_select "[data-menu-link][href=?][data-turbo=false]", field_record_path, text: "Field record"
     assert_select "#practice a[data-door][data-door-color='#D6D6D2'][data-turbo=false][href=?]", field_record_path, text: "Read the field record"
     assert_select "#contact", text: /Available from January 2027/
 
     get resume_url
-    assert_select "p", text: "Austin, TX · Available from January 2027"
-    assert_select "p[class~='print:hidden'] a[href=?][data-turbo=false]", field_record_path, text: "Read the field record →"
+    assert_select ".cv-top p", text: "Austin, Texas · English and Spanish · Available from January 2027"
+    assert_select ".cv-side a[href=?][data-turbo=false]", field_record_path, text: /The field record/
 
     get "/sitemap.xml"
-    assert_includes response.body, "<loc>https://sebb.ai/field-record</loc><priority>0.8</priority>"
+    assert_includes response.body, "<loc>https://sebb.ai/field-record</loc><lastmod>"
   end
 end

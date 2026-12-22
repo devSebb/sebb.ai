@@ -1,26 +1,33 @@
-<%# About — short on purpose %>
-<section class="section-room py-24 md:py-32 !min-h-0" id="about" data-animate="about">
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-    <div class="md:col-span-5">
-      <span class="meta-label about-label"><span class="text-accent">03</span> — About</span>
-      <h2 class="font-display font-extrabold text-display-md text-surface-light mt-6 about-heading"><%= @about[:heading] %></h2>
-
-      <div class="group flex items-center gap-4 pt-10 about-profile">
-        <%= image_tag "profile.JPG", alt: "Sebastian Burke", class: "w-20 h-20 rounded-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105", loading: "lazy", width: 80, height: 80 %>
-        <div>
-          <span class="text-surface-light font-body font-medium">Sebastian Burke</span>
-          <span class="meta-label block mt-1">devSebb · English / Spanish</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="md:col-span-6 md:col-start-7 space-y-6">
-      <% @about[:paragraphs].each_with_index do |paragraph, index| %>
-        <p class="<%= index.zero? ? "text-[1.5rem] leading-snug text-surface-light" : "text-body-lg text-[#A3A3A0] leading-relaxed" %> about-paragraph">
-          <%= paragraph %>
-        </p>
-      <% end %>
-      <a href="#contact" class="btn-magnetic about-paragraph !mt-10" data-magnetic>Write to me</a>
-    </div>
+<%# About. The field record above already carries the portrait, so this one shows time instead:
+    every day since the first one spent learning to code, drawn as daylight over Austin (light/years.js) %>
+<section class="section about" id="about">
+  <h2 class="heading about-heading"><%= @about[:heading] %></h2>
+  <div class="about-words">
+    <% @about[:paragraphs].each do |paragraph| %>
+      <p><%= paragraph %></p>
+    <% end %>
+    <a href="#contact" class="button">Write to me</a>
   </div>
+
+  <figure class="years" data-years data-from="<%= @about[:learning_since] %>">
+    <figcaption>
+      <span class="years-title"><strong data-days></strong> days since I started learning to code</span>
+      <span class="years-note">Each column is one day in Austin, bright from sunrise to sunset. The steps are the clocks changing.</span>
+      <span class="years-read data" data-read></span>
+    </figcaption>
+    <div class="years-field" data-field aria-hidden="true">
+      <svg preserveAspectRatio="none" viewBox="0 0 1000 1000">
+        <defs><linearGradient id="years-light" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E8622C"/><stop offset=".16" stop-color="#FFB05C"/><stop offset=".42" stop-color="#FFF0D6"/>
+          <stop offset=".6" stop-color="#FFF0D6"/><stop offset=".86" stop-color="#FFA24D"/><stop offset="1" stop-color="#D9452B"/>
+        </linearGradient></defs>
+        <path data-band fill="url(#years-light)"/>
+      </svg>
+      <% @about[:years].each do |span| %>
+        <span class="years-bar <%= "years-point" if span[:point] %>" data-span data-a="<%= span[:from] %>" data-b="<%= span[:to] %>" style="--row:<%= span[:row] %>;--c:<%= span[:colour] %>"><b><%= span[:label] %></b></span>
+      <% end %>
+      <i class="years-line" data-line></i>
+    </div>
+    <div class="years-ends" aria-hidden="true"><span><%= Date.parse(@about[:learning_since]).strftime("%B %Y") %></span><span>Today</span></div>
+  </figure>
 </section>

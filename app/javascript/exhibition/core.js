@@ -53,11 +53,39 @@
         cap.innerHTML = scenes[i].getAttribute('data-cap') || '';
         f.dispatchEvent(new CustomEvent('scenechange', {detail:{index:i, scene:scenes[i]}}));
       }
+      /* The caption keeps room for its longest text, so the page below stays still when the scene changes. */
+      var width = 0;
+      function reserve(){
+        var probe = document.createElement('p'), tallest = 0;
+        probe.className = 'film-cap'; probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + cap.clientWidth + 'px';
+        f.appendChild(probe);
+        scenes.forEach(function(s){ probe.innerHTML = s.getAttribute('data-cap') || ''; tallest = Math.max(tallest, probe.offsetHeight); });
+        f.removeChild(probe); width = innerWidth; cap.style.minHeight = tallest + 'px';
+      }
+      if (cap.clientWidth) {
+        reserve();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+        addEventListener('resize', function(){ if (innerWidth !== width) reserve(); });
+      }
       pp.addEventListener('click', function(){ want = !want; sync(); });
       E.visible(f, function(v){ seen = v; sync(); }, .3);
       show(parseInt(q.get('scene') || '0', 10) || 0); sync();
     });
   }
   E.films = films;
+  /* A link with data-flood fills the screen with the next room's colour before it opens */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-flood]');
+    if (!a || reduce || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    var f = document.createElement('div'), b = a.getBoundingClientRect(), key = !e.clientX && !e.clientY;
+    f.className = 'door-flood'; f.style.background = a.getAttribute('data-flood');
+    f.style.setProperty('--x', (key ? b.left + b.width / 2 : e.clientX) + 'px'); f.style.setProperty('--y', (key ? b.top + b.height / 2 : e.clientY) + 'px');
+    document.body.appendChild(f);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.classList.add('is-open'); }); });
+    setTimeout(function(){ location.href = a.href; }, 560);
+  });
+  addEventListener('pageshow', function(){ document.querySelectorAll('.door-flood').forEach(function(f){ f.remove(); }); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', films); else films();
 })();

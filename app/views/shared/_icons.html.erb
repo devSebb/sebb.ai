@@ -1,0 +1,6 @@
+<%# Tab, phone and search icons, at fixed addresses. All are written by script/icons.rb; a room lights the mark in its own colour %>
+<% lit = local_assigns[:room] ? "/icons/#{room[:slug]}.svg" : "/icon.svg" %>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="<%= lit %>" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
